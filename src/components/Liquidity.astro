@@ -1,0 +1,86 @@
+---
+// Sticky story: the F A I R boxes stay on screen while the text moves; the active step drives them.
+const steps = [
+  { label: "FAIR", title: "FAIR is necessary.", text: "Findable, Accessible, Interoperable, Reusable: the principles that made research data shareable across Europe." },
+  { label: "Reusable?", title: "It tells us if an asset can be reused.", text: "It does not tell us how much work that reuse takes, and AI asks much more of data and models: structured, annotated and ready for AI/ML workflows." },
+  { label: "+ Liquidity", title: "Liquidity tells us how easy it is.", text: "FLUID-AI4EOSC introduces Data and Models Liquidity, building on and extending FAIR to meet the demands of AI-ready data and models." },
+  { label: "In practice", title: "Found, combined, reused.", text: "Liquid data, models and platforms can be found, combined and reused quickly and easily, across platforms and scientific disciplines." },
+];
+---
+<section class="liquidity ice" id="liquidity" data-step="0" aria-label="From FAIR to Liquidity">
+  <div class="stage" aria-hidden="true">
+    <div class="formula">
+      <div class="fair">{[..."FAIR"].map((c, i) => <span style={`--i:${i}`}>{c}</span>)}</div>
+      <div class="plus">+</div>
+      <div class="liquid" style="--i:4.5">Liquidity</div>
+    </div>
+  </div>
+  <ol class="story">
+    {steps.map((s, i) => (
+      <li data-index={i}>
+        <p class="label">{s.label}</p>
+        <h2>{s.title}</h2>
+        <p class="lead">{s.text}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const section = document.getElementById("liquidity");
+    if (!section) return;
+    // The step crossing the lower-middle band of the viewport is the active one.
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        if (e.isIntersecting) section.dataset.step = (e.target as HTMLElement).dataset.index;
+      }),
+      { rootMargin: "-60% 0px -39% 0px" },
+    );
+    section.querySelectorAll("[data-index]").forEach((el) => io.observe(el));
+  });
+</script>
+<style>
+  .stage { position: sticky; top: 0; z-index: 1; height: max(48svh, 22rem); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1rem; padding: 5rem var(--gutter) 1rem; background: var(--ice); border-bottom: 1px solid var(--line); }
+  .formula { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; --box: clamp(2.5rem, min(12vw, 6.5svh), 4rem); }
+  .fair { display: flex; gap: calc(var(--box) * 0.18); }
+  .fair span, .liquid { display: grid; place-items: center; height: var(--box); border: 1px solid var(--line); color: var(--navy); font-size: calc(var(--box) * 0.5); transition: border-color 0.6s, color 0.6s, translate 0.8s var(--ease), opacity 0.8s; transition-delay: calc(var(--i, 0) * 70ms); }
+  .fair span { width: var(--box); }
+  .plus { color: var(--pink); font-size: calc(var(--box) * 0.55); line-height: 1; opacity: 0; transition: opacity 0.6s; }
+  .liquid { padding: 0 calc(var(--box) * 0.5); border-color: var(--pink); color: var(--pink); opacity: 0; translate: 0 1.5rem; }
+
+  .liquidity:not([data-step="0"]) .fair span { border-color: var(--teal); color: var(--teal); }
+  .liquidity:is([data-step="2"], [data-step="3"]) :is(.plus, .liquid) { opacity: 1; translate: 0 0; }
+
+
+  /* the last step: FAIR turns liquid. Each box fills to the brim, one after another. The surface is an
+     irregular wave, longer than the box and offset from one box to the next, so no pattern shows. */
+  .fair span, .liquid { position: relative; isolation: isolate; overflow: hidden; }
+  .fair span::after, .liquid::after {
+    --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 16' preserveAspectRatio='none'%3E%3Cpath d='M0 8C11 10 21 13 37 11S58 3 76 5S96 12 112 9S128 2 145 4S176 5 190 8V16H0Z'/%3E%3C/svg%3E");
+    --x: calc(var(--i) * -71px);
+    content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 100%; height: calc(100% + 16px); background: var(--teal);
+    mask: var(--wave) var(--x) 0 / 190px 16px repeat-x, linear-gradient(#000 0 0) bottom / 100% calc(100% - 15px) no-repeat;
+    transition: translate 1.9s cubic-bezier(0.45, 0, 0.25, 1) calc(var(--i) * 0.16s);
+    animation: slosh 3.1s linear infinite;
+  }
+  .liquid::after { background: var(--pink); }
+  .liquidity[data-step="3"] :is(.fair span, .liquid)::after { translate: 0 -100%; }
+  .liquidity[data-step="3"] .fair span, .liquidity[data-step="3"] .liquid { color: #fff; transition-delay: calc(var(--i) * 0.16s + 0.7s); }
+  @keyframes slosh { from { mask-position: var(--x) 0, bottom; } to { mask-position: calc(var(--x) + 190px) 0, bottom; } }
+
+  .story { margin: 0; padding: 0 var(--gutter); }
+  .story li { min-height: 58svh; display: flex; flex-direction: column; justify-content: center; gap: 1.25rem; }
+  .story h2 { font-size: clamp(1.75rem, 3vw, 3rem); max-width: 11em; }
+
+  @media (min-width: 62rem) {
+    .liquidity { display: grid; grid-template-columns: 7fr 5fr; align-items: start; }
+    .stage { height: 100svh; justify-content: center; gap: 3rem; border: 0; padding: 0 3vw 0 var(--gutter); }
+    .formula { flex-direction: row; gap: 1.25vw; --box: clamp(3rem, 4.4vw, 5.5rem); }
+    .story { padding-left: 0; }
+    .story li { min-height: 100svh; opacity: 0.25; transition: opacity 0.5s; }
+    .liquidity[data-step="0"] li[data-index="0"],
+    .liquidity[data-step="1"] li[data-index="1"],
+    .liquidity[data-step="2"] li[data-index="2"],
+    .liquidity[data-step="3"] li[data-index="3"] { opacity: 1; }
+  }
+</style>

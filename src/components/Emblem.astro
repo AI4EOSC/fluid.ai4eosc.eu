@@ -1,0 +1,12 @@
+---
+// EU emblem, white version, for navy surfaces. Lettering is Arial bold by European Commission rules.
+import { Image } from "astro:assets";
+import flag from "../assets/eu-flag-white.png";
+---
+<div class="emblem">
+  <Image src={flag} alt="" width={66} densities={[1, 2]} />
+  <span>Funded by<br />the European Union</span>
+</div>
+<style>
+  .emblem { display: flex; align-items: center; gap: 0.75rem; font: 700 0.95rem/1.2 Arial, sans-serif; color: #fff; }
+</style>

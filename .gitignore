@@ -1,0 +1,10 @@
+dist/
+.astro/
+node_modules/
+.env
+.DS_Store
+# raw brand sources (heavy); the web-ready copies live in src/assets and public/
+/00 - project branding*/
+/90 - zoom backgrounds*/
+/*.pdf
+/*.zip

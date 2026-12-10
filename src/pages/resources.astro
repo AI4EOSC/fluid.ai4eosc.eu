@@ -1,0 +1,83 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import { site } from "../data/site";
+const texts = [
+  { title: "Describing the project", text: `FLUID-AI4EOSC (FAIR Liquidity Unifying Interoperable Data and AI) is a Horizon Europe project (grant agreement ${site.grant}) that makes the European Open Science Cloud AI-ready. Building on the FAIR principles, it adds liquidity: data, models and platforms that can be found, combined and reused quickly and easily for AI. Over 36 months (October 2026 – September 2029), 28 partners from 12 countries, coordinated by CSIC, work with eight use cases from Research Infrastructures.` },
+  { title: "Acknowledging the funding", text: `FLUID-AI4EOSC (FAIR Liquidity Unifying Interoperable Data and AI) has received funding from the European Union's Horizon Europe programme under grant agreement No. ${site.grant}.` },
+];
+const logos = [
+  { file: "/brand/logo.svg", name: "Colour, for light backgrounds" },
+  { file: "/brand/logo-neg.svg", name: "Negative, for dark backgrounds", dark: true },
+];
+---
+<Layout title="Resources" description="Logo, project description, funding acknowledgement and results of FLUID-AI4EOSC.">
+  <PageHero label="Resources" facts={[["Logo", "colour and negative, plus the full set"], ["Texts", "description and funding line, ready to paste"], ["101292610", "grant agreement number"]]} title="Press and project kit" lead="The logo, ready-made texts and, as they are released, the project's deliverables and publications.">
+    Writing about the project? Take the <em>logo, the description and the grant number</em> from here and you are done.
+  </PageHero>
+
+  <section class="section" id="kit">
+    <header class="stack">
+      <p class="label">Logo</p>
+      <h2>Two versions, one rule: never redraw it</h2>
+    </header>
+    <ul class="logos">
+      {logos.map((l) => (
+        <li data-reveal>
+          <div class:list={["tile", { dark: l.dark }]}><img src={l.file} alt={`FLUID-AI4EOSC logo. ${l.name}`} width="368" height="48" /></div>
+          <p>{l.name}. <a href={l.file} download>Download SVG</a></p>
+        </li>
+      ))}
+    </ul>
+    <p><a class="arrow" href="/brand/FLUID-AI4EOSC_logo_set.zip" download>Full logo set and icons (ZIP, 2 MB)</a></p>
+  </section>
+
+  <section class="section ice split">
+    <div class="pin stack">
+      <p class="label">Texts</p>
+      <h2>Ready to paste</h2>
+    </div>
+    <ul class="rows">
+      {texts.map((t) => (
+        <li class="stack" data-reveal>
+          <h3>{t.title}</h3>
+          <p>{t.text}</p>
+          <p><button type="button" class="copy" data-copy={t.text}>Copy text</button></p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section split">
+    <div class="pin stack">
+      <p class="label accent">Deliverables and publications</p>
+      <h2>Open results</h2>
+    </div>
+    <div class="stack">
+      <p class="lead">The project runs until September 2029. Public deliverables and publications will be listed here as they are released.</p>
+      <p><a class="arrow" href={site.cordis}>Project record on CORDIS</a></p>
+    </div>
+  </section>
+</Layout>
+<script>
+  document.addEventListener("astro:page-load", () => {
+    document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy!);
+        button.textContent = "Copied";
+      } catch {
+        button.textContent = "Select the text to copy it";
+      }
+    }));
+  });
+</script>
+<style>
+  .logos { display: grid; gap: 2rem 3vw; margin: clamp(2.5rem, 6vw, 4rem) 0 2.5rem; padding: 0; list-style: none; }
+  .tile { display: grid; place-items: center; min-height: clamp(10rem, 22vw, 16rem); padding: 2rem; border: 1px solid var(--line); }
+  .tile.dark { background: var(--navy); border-color: var(--navy); }
+  .tile img { width: min(100%, 22rem); }
+  .logos p { margin-top: 0.9rem; font-size: 0.95rem; color: var(--slate); }
+  @media (min-width: 48rem) { .logos { grid-template-columns: 1fr 1fr; } }
+  .copy { padding: 0.5rem 1.25rem; font: inherit; font-size: 0.95rem; color: var(--navy); background: transparent; border: 1px solid var(--navy); cursor: pointer; transition: background 0.3s, color 0.3s; }
+  .copy:hover { background: var(--navy); color: #fff; }
+</style>

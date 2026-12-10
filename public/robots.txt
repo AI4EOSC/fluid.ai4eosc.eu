@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fluid.ai4eosc.eu/sitemap-index.xml

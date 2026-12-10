@@ -1,0 +1,128 @@
+/* Colours and type: FLUID-AI4EOSC Style Guide v1.0. One visual direction, light. */
+:root {
+  --navy: #0b2a4a;
+  --teal: #1e9aa0;
+  --pink: #e9557a;
+  --ocean: #0e7fb0;
+  --slate: #4c5b68;
+  --ice: #eaf5fb;
+  --ink: #24313d;
+  --line: #bfdcea;
+
+  --sans: "Roboto Variable", sans-serif;
+  --mono: "Roboto Mono Variable", monospace;
+
+  /* Backgrounds run edge to edge; content stays in a central column, 75rem wide at most.
+     Every section pads itself with --gutter, so this one token frames the whole site. */
+  --gutter: max(clamp(1.75rem, 5.5vw, 7rem), (100vw - 75rem) / 2);
+  --space: clamp(5rem, 14vh, 11rem);
+  --display: clamp(2.75rem, 6vw, 6.75rem);
+  --h2: clamp(1.9rem, 3.4vw, 3.5rem);
+  --h3: clamp(1.3rem, 1.8vw, 1.75rem);
+  --lead: clamp(1.05rem, 1.25vw, 1.3rem);
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+@media (max-width: 40rem) { :root { --display: clamp(2.5rem, 12.5vw, 3.75rem); } }
+
+/* Page changes: the tide comes in. Three sheets of water rise one behind another and cover the screen;
+   the page changes underneath, and as the water moves on, the new one is there. Only the water moves,
+   and only by translation, which the browser can do without repainting anything. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(site-header) { display: none; }
+::view-transition-new(site-header) { animation: none; }
+.water { position: fixed; z-index: 30; top: 0; left: 0; width: 100vw; height: 160vh; visibility: hidden; pointer-events: none; }
+.water.far { view-transition-name: water-far; }
+.water.mid { view-transition-name: water-mid; }
+.water.near { view-transition-name: water-near; }
+::view-transition-group(water-far), ::view-transition-group(water-mid), ::view-transition-group(water-near) { animation: none; }
+::view-transition-old(water-far), ::view-transition-old(water-mid), ::view-transition-old(water-near) { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html:active-view-transition .water { visibility: visible; }
+  /* the swap happens when the last sheet is half way, with the whole screen under water */
+  ::view-transition-old(root) { animation: page-hide 1ms linear 0.62s forwards; }
+  ::view-transition-new(root) { animation: page-show 1ms linear 0.62s both; }
+  ::view-transition-new(water-far) { animation: water 1s cubic-bezier(0.6, 0, 0.4, 1) both; }
+  ::view-transition-new(water-mid) { animation: water 1s cubic-bezier(0.6, 0, 0.4, 1) 0.06s both; }
+  ::view-transition-new(water-near) { animation: water 1s cubic-bezier(0.6, 0, 0.4, 1) 0.12s both; }
+}
+@keyframes water { from { translate: 0 100vh; } to { translate: 0 -160vh; } }
+@keyframes page-hide { to { opacity: 0; } }
+@keyframes page-show { from { opacity: 0; } to { opacity: 1; } }
+
+@media (min-width: 62rem) {
+  .rows > li:has(> .figure) { display: grid; grid-template-columns: 7.5rem 1fr; column-gap: 2.5rem; row-gap: 0.75rem; align-content: start; }
+  .rows > li:has(> .figure) > * { grid-column: 2; margin: 0; }
+  .rows > li > .figure:first-child { grid-area: 1 / 1 / span 3; align-self: center; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 300 clamp(1rem, 0.2vw + 0.95rem, 1.1rem) / 1.55 var(--sans);
+  overflow-x: clip;
+}
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul[class], ol[class] { list-style: none; padding: 0; }
+h1, h2, h3 { color: var(--navy); font-weight: 300; line-height: 1.07; letter-spacing: -0.02em; text-wrap: balance; }
+h1 { font-size: var(--display); letter-spacing: -0.035em; }
+h2 { font-size: var(--h2); }
+h3 { font-size: var(--h3); line-height: 1.15; }
+p { text-wrap: pretty; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-underline-offset: 0.25em; text-decoration-thickness: 1px; text-decoration-color: var(--teal); }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--ocean); outline-offset: 4px; }
+::selection { background: var(--line); }
+
+.label { font: 400 0.85rem/1.4 var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); }
+.label.accent { color: var(--pink); }
+.lead { font-size: var(--lead); color: var(--slate); max-width: 36em; line-height: 1.45; }
+.hl { color: var(--teal); font-weight: 400; }
+
+.section { padding: var(--space) var(--gutter); position: relative; }
+.ice { background: var(--ice); }
+.stack > * + * { margin-top: 1.5rem; }
+
+/* Asymmetric editorial grid: head on the left, body offset to the right. */
+.split { display: grid; gap: 3rem; }
+@media (min-width: 62rem) {
+  .split { grid-template-columns: 5fr 7fr; gap: 6vw; }
+  .split > .pin { position: sticky; top: 8rem; align-self: start; }
+}
+
+/* Rail and node: the guide's section opener. */
+.rail { position: relative; height: 1px; background: var(--line); }
+.rail::before {
+  content: ""; position: absolute; left: 0; top: -5px;
+  width: 11px; height: 11px; border-radius: 50%; background: var(--teal);
+}
+.rail.accent::before { background: var(--pink); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 1rem 2.25rem; align-items: center; }
+.btn {
+  display: inline-flex; align-items: center; gap: 0.9rem;
+  min-height: 3.25rem; padding: 0 1.75rem;
+  background: var(--navy); color: #fff; border: 1px solid var(--navy);
+  text-decoration: none; transition: background 0.3s, color 0.3s;
+}
+.btn:hover { background: transparent; color: var(--navy); text-decoration: none; }
+.arrow::after { content: "→"; display: inline-block; margin-left: 0.5em; transition: translate 0.35s var(--ease); }
+.arrow:hover::after { translate: 0.35em 0; }
+
+/* Hairline list rows */
+.rows > li { border-top: 1px solid var(--line); padding: 1.75rem 0; }
+.rows > li:last-child { border-bottom: 1px solid var(--line); }
+
+/* Reveal on entry. Only hides when JS is running. */
+.js [data-reveal] { opacity: 0; translate: 0 2.5rem; transition: opacity 0.9s var(--ease), translate 0.9s var(--ease); transition-delay: var(--delay, 0s); }
+.js [data-reveal].in { opacity: 1; translate: 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .js [data-reveal] { opacity: 1; translate: none; }
+}

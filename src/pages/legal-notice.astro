@@ -1,0 +1,17 @@
+---
+import LegalPage from "../components/LegalPage.astro";
+import { site } from "../data/site";
+---
+<LegalPage title="Legal notice" description="Who publishes this website and the terms for using its content." updated="10 December 2026">
+  <h2>Publisher</h2>
+  <p>This website is published by the {site.name} consortium, coordinated by the Spanish National Research Council (CSIC). Contact: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+
+  <h2>Funding and disclaimer</h2>
+  <p>{site.name} has received funding from the European Union's Horizon Europe programme under grant agreement No. {site.grant}. Views and opinions expressed are however those of the authors only and do not necessarily reflect those of the European Union or the European Research Executive Agency. Neither the European Union nor the granting authority can be held responsible for them.</p>
+
+  <h2>Content and logos</h2>
+  <p>The project logo and press material can be used to refer to the project, without altering them: see <a href="/resources/">Resources</a>. The logos of partners and related initiatives, and the European Union emblem, belong to their owners and follow their own rules of use.</p>
+
+  <h2>Accuracy and links</h2>
+  <p>We try to keep the information here correct and up to date, but we cannot guarantee it. We are not responsible for the content of external websites we link to.</p>
+</LegalPage>

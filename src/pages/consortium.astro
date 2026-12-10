@@ -1,0 +1,85 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import { partners } from "../data/site";
+import { logoSize, partnerNudge } from "../lib/logoSize";
+const files = import.meta.glob<{ default: ImageMetadata }>("../assets/partners/*.png", { eager: true });
+const sized = await Promise.all(partners.map(async (p) => {
+  const img = files[`../assets/partners/${p.logo}.png`].default;
+  return { ...p, img, size: await logoSize(`src/assets/partners/${p.logo}.png`, img.width / img.height, 14, partnerNudge[p.logo]) };
+}));
+// the country with most partners first, then alphabetically
+const countries = [...new Set(sized.map((p) => p.country))]
+  .map((name) => ({ name, id: name.toLowerCase().replaceAll(" ", "-"), members: sized.filter((p) => p.country === name) }))
+  .sort((a, b) => b.members.length - a.members.length || a.name.localeCompare(b.name));
+---
+<Layout title="Consortium" description="The 28 partners from 12 countries behind FLUID-AI4EOSC, coordinated by CSIC.">
+  <PageHero label="Consortium" facts={[["28", "partners"], ["12", "countries"], ["CSIC", "coordinates the project"]]} title="28 partners, 12 countries" lead="Research centres, universities, Research Infrastructures and companies, coordinated by the Spanish National Research Council (CSIC).">
+    Some partners bring the research data, others the computing or the standards. This consortium exists to make them <em>work as one</em>.
+  </PageHero>
+
+  <section class="section">
+    <nav class="index" aria-label="Partners by country">
+      {countries.map((c) => <a href={`#${c.id}`}>{c.name} <span>{c.members.length}</span></a>)}
+    </nav>
+    <ol class="countries">
+      {countries.map((c) => (
+        <li id={c.id} data-reveal>
+          <div class="country">
+            <h2>{c.name}</h2>
+            <p class="label">{c.members.length} {c.members.length === 1 ? "partner" : "partners"}</p>
+          </div>
+          <ul>
+            {c.members.map((p) => (
+              <li>
+                <a href={p.url}>
+                <span class="logo"><Image src={p.img} alt="" width={320} style={p.size} /></span>
+                <span class="name">{p.name}{p.logo === "csic" && <b class="label accent">Coordinator</b>}<small>{new URL(p.url).hostname.replace("www.", "")}</small></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Layout>
+<style>
+  ol, ul { margin: 0; padding: 0; list-style: none; }
+  .index { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+  .index a { padding: 0.5rem 1rem; border: 1px solid var(--line); text-decoration: none; font-size: 0.95rem; color: var(--navy); transition: border-color 0.3s, background 0.3s; }
+  .index a:hover { border-color: var(--teal); background: var(--ice); }
+  .index span { margin-left: 0.4rem; font-family: var(--mono); color: var(--teal); }
+  .countries > li { display: grid; gap: 2rem; padding: clamp(2rem, 3.5vw, 3rem) 0; border-top: 1px solid var(--navy); scroll-margin-top: 6rem; }
+  h2 { font-size: var(--h3); margin-bottom: 0.4rem; }
+  /* every partner is the same row: the logo in a fixed column, the name beside it */
+  ul { --u: clamp(0.68rem, 1.15vw, 1.1rem); display: grid; column-gap: 4vw; align-content: start; }
+  ul li { display: grid; align-items: center; padding: 1.75rem 0; }
+  ul a { display: grid; grid-template-columns: calc(var(--u) * 13) 1fr; gap: 1.75rem; align-items: center; text-decoration: none; }
+  .name { min-width: 0; overflow-wrap: anywhere; transition: color 0.3s; }
+  /* narrow phones: smaller logos, so the long names have room */
+  @media (max-width: 26rem) {
+    ul { --u: 0.5rem; }
+    ul a { gap: 1rem; }
+  }
+  small { display: block; margin-top: 0.35rem; font-size: 0.8rem; color: var(--slate); opacity: 0.8; overflow-wrap: anywhere; }
+  ul a:hover .name { color: var(--ocean); text-decoration: underline; text-underline-offset: 0.25em; }
+  ul li:first-child { padding-top: 0; }
+  ul li:last-child { padding-bottom: 0; }
+  /* a hairline only between rows, so a country with a single row has none */
+  ul li + li { border-top: 1px solid var(--line); }
+  .logo { display: flex; align-items: center; justify-content: center; height: calc(var(--u) * 5.2); }
+  .logo :global(img) { width: calc(var(--u) * var(--w)); height: calc(var(--u) * var(--h)); max-width: 100%; max-height: 100%; object-fit: contain; }
+  .name { color: var(--navy); font-size: 1rem; line-height: 1.35; }
+  b { display: block; margin-top: 0.35rem; font-weight: 400; font-size: 0.75rem; }
+  @media (min-width: 62rem) {
+    .countries > li { grid-template-columns: 3fr 9fr; gap: 3vw; }
+    .country { padding-top: 1rem; }
+    ul { grid-template-columns: 1fr 1fr; }
+    /* two per row: the first two share the first row */
+    ul li + li:nth-child(2) { padding-top: 0; border-top: 0; }
+    ul li:nth-last-child(2):nth-child(odd) { padding-bottom: 0; }
+  }
+</style>

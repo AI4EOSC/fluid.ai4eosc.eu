@@ -1,0 +1,48 @@
+  <section class="section figures">
+    <header class="stack">
+      <p class="label">The project</p>
+      <h2>What makes it happen</h2>
+      <p class="lead">Opening that path for European research is a joint effort over three years.</p>
+    </header>
+    <dl>
+      <div data-reveal style="--delay:0.00s"><dt class="label accent">EU contribution</dt><dd><b>€<span data-count>7.5</span>M</b>Horizon Europe Research and Innovation Action</dd></div>
+      <div data-reveal style="--delay:0.15s"><dt class="label">Months</dt><dd><b><span data-count>36</span></b>October 2026 to September 2029</dd></div>
+      <div data-reveal style="--delay:0.30s"><dt class="label">Partners</dt><dd><b><span data-count>28</span></b>organisations in 12 countries</dd></div>
+      <div data-reveal style="--delay:0.45s"><dt class="label">Use cases</dt><dd><b><span data-count>8</span></b><a class="arrow" href="/use-cases/">with Research Infrastructures</a></dd></div>
+    </dl>
+  </section>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    // Key figures count up when they come into view. The real value is in the HTML, so without JS nothing is lost.
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const io = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }, i) => {
+        if (!isIntersecting) return;
+        io.unobserve(target);
+        const el = target as HTMLElement;
+        const end = Number(el.textContent);
+        const decimals = el.textContent!.split(".")[1]?.length ?? 0;
+        let start = 0;
+        const tick = (now: number) => {
+          start ||= now + i * 150;
+          const t = Math.min(Math.max((now - start) / 1800, 0), 1);
+          el.textContent = (end * (1 - (1 - t) ** 3)).toFixed(decimals);
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }), { threshold: 1 });
+      document.querySelectorAll("[data-count]").forEach((el) => io.observe(el));
+    }
+  });
+</script>
+
+<style>
+  .figures header { margin-bottom: clamp(2.5rem, 6vh, 4rem); }
+  .figures dl { display: grid; gap: 3.5rem 4vw; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+  .figures dl > div { border-left: 1px solid var(--line); padding-left: 1.5rem; }
+  .figures dd { color: var(--slate); }
+  .figures b { display: block; font-weight: 200; font-size: clamp(3.25rem, 5.5vw, 5.75rem); line-height: 1.05; letter-spacing: -0.04em; color: var(--navy); font-variant-numeric: tabular-nums; }
+  @media (min-width: 62rem) {
+    .figures dl { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>

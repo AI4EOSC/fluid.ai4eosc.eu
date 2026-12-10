@@ -1,0 +1,116 @@
+---
+// A story with its own page (any news file without externalUrl): headline, a thin sea, the text with
+// its facts and sharing links beside it, and three more stories.
+import { render } from "astro:content";
+import type { GetStaticPaths } from "astro";
+import Layout from "../../layouts/Layout.astro";
+import Wave from "../../components/Wave.astro";
+import NewsCard from "../../components/NewsCard.astro";
+import { calendarUrl, eventTime, getNews, longDate, type Story } from "../../lib/news";
+
+export const getStaticPaths = (async () =>
+  (await getNews()).filter((s) => !s.data.externalUrl).map((story) => ({ params: { slug: story.id }, props: { story } }))
+) satisfies GetStaticPaths;
+
+const { story } = Astro.props as { story: Story };
+const { data } = story;
+const { Content } = await render(story);
+const related = (await getNews()).filter((s) => s.id !== story.id).slice(0, 3);
+const minutes = Math.max(1, Math.round((story.body ?? "").split(/\s+/).length / 200));
+const url = new URL(`/news/${story.id}/`, Astro.site).href;
+const upcoming = data.type === "Event" && data.date.toISOString().slice(0, 10) >= new Date().toISOString().slice(0, 10);
+---
+<Layout title={data.title} description={data.excerpt}>
+  <header class="head">
+    <div class="copy stack">
+      <a class="back" href="/news/">← All news</a>
+      <p class="label">{data.type} · <time datetime={data.date.toISOString().slice(0, 10)}>{longDate(data.date)}</time></p>
+      <h1>{data.title}</h1>
+      <p class="standfirst">{data.excerpt}</p>
+    </div>
+    <div class="sea"><Wave into="#fff" /></div>
+  </header>
+
+  <div class="body">
+    <aside>
+      <dl>
+        <div><dt class="label">{data.type === "Event" ? "Event date" : "Published"}</dt><dd>{longDate(data.date)}</dd></div>
+        {eventTime(data) && <div><dt class="label">Time</dt><dd>{eventTime(data)}</dd></div>}
+        <div><dt class="label">Reading time</dt><dd>{minutes} min</dd></div>
+      </dl>
+      <p class="share">
+        {upcoming && <a href={calendarUrl(story)} target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>}
+        <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} target="_blank" rel="noopener noreferrer">Share on LinkedIn</a>
+        <button type="button" data-copy={url}>Copy link</button>
+      </p>
+    </aside>
+    <article>
+      {data.image && <img class="cover" src={data.image} alt="" />}
+      <Content />
+    </article>
+  </div>
+
+  {related.length > 0 && (
+    <section class="section ice">
+      <div class="more">
+        <p class="label">More news</p>
+        <a class="arrow" href="/news/">All news</a>
+      </div>
+      <ul class="grid">
+        {related.map((s) => <li data-reveal><NewsCard story={s} /></li>)}
+      </ul>
+    </section>
+  )}
+</Layout>
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const button = document.querySelector<HTMLButtonElement>(".share button[data-copy]");
+    button?.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(button.dataset.copy!);
+      button.textContent = "Link copied";
+    });
+  });
+</script>
+<style>
+  .head { position: relative; --crest: min(clamp(7rem, 14vw, 13rem), 24svh); padding: 8.5rem var(--gutter) var(--crest); background: linear-gradient(transparent 65%, #fff 98%), linear-gradient(105deg, #d8eefd, #fff 75%); }
+  .copy { position: relative; z-index: 1; align-items: flex-start; max-width: 60rem; }
+  .back { margin-bottom: 1rem; text-decoration: none; }
+  .back:hover { text-decoration: underline; }
+  h1 { font-size: clamp(2.2rem, 4.4vw, 4.25rem); line-height: 1.08; max-width: 17em; text-wrap: balance; }
+  .standfirst { max-width: 36em; font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.45; color: var(--slate); }
+  .sea { position: absolute; inset: auto 0 0; height: var(--crest); pointer-events: none; -webkit-mask-image: linear-gradient(#000 60%, transparent 98%); mask-image: linear-gradient(#000 60%, transparent 98%); }
+  .sea :global(.wave) { height: 100%; }
+
+  .body { display: grid; gap: 3rem 6vw; padding: 3rem var(--gutter) var(--space); background: #fff; }
+  aside { align-self: start; }
+  dl { display: flex; flex-wrap: wrap; gap: 1.25rem 2.5rem; margin: 0; }
+  dt { margin-bottom: 0.35rem; }
+  dd { margin: 0; color: var(--navy); }
+  .share { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .share a, .share button { padding: 0; font: inherit; font-size: 0.95rem; color: var(--navy); background: none; border: 0; border-bottom: 1px solid var(--teal); text-decoration: none; cursor: pointer; }
+  .share a:hover, .share button:hover { color: var(--ocean); }
+
+  article { max-width: 42rem; font-size: var(--lead); line-height: 1.7; }
+  .cover { display: block; width: 100%; margin-bottom: 2.5rem; }
+  article :global(h2) { font-size: var(--h3); margin: 3rem 0 1.25rem; }
+  article :global(h2:first-child) { margin-top: 0; }
+  article :global(h3) { font-size: 1.25rem; margin: 2rem 0 0.75rem; }
+  article :global(p), article :global(ul), article :global(ol) { margin-bottom: 1.25rem; }
+  article :global(ul) { list-style: none; padding: 0; }
+  article :global(ul li) { position: relative; padding-left: 1.5rem; margin-bottom: 0.5rem; }
+  article :global(ul li)::before { content: ""; position: absolute; left: 0; top: 0.75em; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
+  article :global(strong) { font-weight: 500; color: var(--navy); }
+  article :global(blockquote) { margin: 2rem 0; padding-left: 1.5rem; border-left: 2px solid var(--teal); font-size: var(--h3); line-height: 1.35; color: var(--navy); }
+  article :global(img) { max-width: 100%; margin: 2rem 0; }
+
+  @media (min-width: 62rem) {
+    .body { grid-template-columns: 15rem 1fr; }
+    aside { position: sticky; top: 7rem; }
+    dl { flex-direction: column; }
+    .share { flex-direction: column; align-items: flex-start; }
+  }
+
+  .more { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .grid { display: grid; gap: 3rem 3vw; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); margin: 2.5rem 0 0; padding: 0; list-style: none; }
+  .ice :global(.media) { background: #fff; }
+</style>

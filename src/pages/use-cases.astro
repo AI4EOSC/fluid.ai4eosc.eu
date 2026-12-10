@@ -1,0 +1,70 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import PillarFigure from "../components/PillarFigure.astro";
+const questions = [
+  { pillar: "Skills", title: "Can a research team learn to do it?", text: "With the support and training of the EOSC AI/ML Competence Centre, without building that knowledge from zero." },
+  { pillar: "Interoperability", title: "Can data and models be combined?", text: "Across platforms and scientific disciplines, using shared semantics and technical standards." },
+  { pillar: "Accessibility", title: "Can a non-specialist run it?", text: "On platforms extended from AI4EOSC, so the effort goes into the science and not into the tooling." },
+];
+// eight columns, all meeting in the middle
+const streams = Array.from({ length: 8 }, (_, i) => (i + 0.5) * 12.5);
+---
+<Layout title="Use cases" description="Eight use cases from European Research Infrastructures validate FLUID-AI4EOSC.">
+  <PageHero label="Use cases" facts={[["8", "use cases from Research Infrastructures"], ["3", "questions asked of each one"], ["1", "framework that learns from all"]]} title="Eight real tests" lead="Research Infrastructures bring their own research problems to try Data and Models Liquidity in practice.">
+    Each one starts with different data and asks the same thing: can it be <em>found, combined and reused</em> without writing everything from scratch?
+  </PageHero>
+
+  <section class="section split">
+    <div class="pin stack">
+      <p class="label">What they put to the test</p>
+      <h2>Three questions for every use case</h2>
+    </div>
+    <ol class="rows">
+      {questions.map((q, i) => (
+        <li class="stack" data-reveal>
+          <PillarFigure kind={i} />
+          <p class="label">{q.pillar}</p>
+          <h3>{q.title}</h3>
+          <p>{q.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section ice eight">
+    <header class="stack" data-reveal>
+      <p class="label">Validation</p>
+      <h2>Eight streams, one framework</h2>
+      <p class="lead">What each use case learns flows back into the Data and Models Liquidity framework, so it works beyond the project.</p>
+    </header>
+    <div class="streams" data-reveal aria-hidden="true">
+      <ol>{streams.map((_, i) => <li>0{i + 1}</li>)}</ol>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none">{streams.map((x) => <path d={`M${x} 0C${x} 60 50 40 50 100`} />)}</svg>
+      <i></i>
+    </div>
+    <div class="soon stack" data-reveal>
+      <p class="label accent">Coming soon</p>
+      <p>The description of each use case will be published here as the work gets under way.</p>
+      <p class="actions">
+        <a class="btn" href="/contact/">Bring your own</a>
+        <a class="arrow" href="/news/">Follow the news</a>
+      </p>
+    </div>
+  </section>
+</Layout>
+<style>
+  .eight { text-align: center; }
+  .eight .lead { margin-inline: auto; }
+  .streams { display: flex; flex-direction: column; align-items: center; margin-top: clamp(3rem, 7vw, 5rem); }
+  .streams ol { display: grid; grid-template-columns: repeat(8, 1fr); width: 100%; margin: 0 0 1rem; padding: 0; list-style: none; font: 400 0.85rem var(--mono); color: var(--teal); }
+  svg { width: 100%; height: clamp(7rem, 18vw, 14rem); fill: none; stroke: var(--teal); stroke-width: 1.5px; }
+  path { vector-effect: non-scaling-stroke; }
+  i { width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--pink); }
+  @media (prefers-reduced-motion: no-preference) {
+    svg { transition: clip-path 1.8s cubic-bezier(0.5, 0, 0.3, 1) 0.2s; }
+    :global(.js) .streams:not(.in) svg { clip-path: inset(0 0 100% 0); }
+  }
+  .soon { margin-top: 3rem; }
+  .soon .actions { justify-content: center; }
+</style>

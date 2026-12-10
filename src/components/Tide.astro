@@ -1,0 +1,18 @@
+---
+// The water of the page transition (animated in global.css). Each sheet is 160vh tall with a wave on
+// its leading and trailing edges, and at least 100vh of solid water between them.
+const sheets = [
+  ["far", "M0 110C240 20 480 20 720 110S1200 200 1440 110V1490C1200 1400 960 1400 720 1490S240 1580 0 1490Z", "#bfe6fd", "#bfe6fd"],
+  ["mid", "M0 100C180 180 540 180 720 100S1260 20 1440 100V1500C1260 1580 900 1580 720 1500S180 1420 0 1500Z", "#6fcbf2", "#6fcbf2"],
+  ["near", "M0 90C300 10 420 10 720 90S1140 170 1440 90V1510C1140 1430 1020 1430 720 1510S300 1590 0 1510Z", "#1786b2", "#0b2a4a"],
+];
+---
+{sheets.map(([layer, d, from, to]) => (
+  <svg class={`water ${layer}`} viewBox="0 0 1440 1600" preserveAspectRatio="none" aria-hidden="true">
+    <linearGradient id={`tide-${layer}`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color={from} />
+      <stop offset="0.45" stop-color={to} />
+    </linearGradient>
+    <path d={d} fill={`url(#tide-${layer})`} />
+  </svg>
+))}

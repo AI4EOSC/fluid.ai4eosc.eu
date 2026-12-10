@@ -1,0 +1,57 @@
+---
+import { longDate, type Story } from "../lib/news";
+interface Props { story: Story }
+const { id, data } = Astro.props.story;
+const href = data.externalUrl ?? `/news/${id}/`;
+const video = data.externalUrl?.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/)?.[1];
+const image = data.image ?? (video && `https://img.youtube.com/vi/${video}/maxresdefault.jpg`);
+// without a picture: an event shows its date; anything else gets one of three seas, always the same for a story
+const sea = [...id].reduce((n, c) => n + c.charCodeAt(0), 0) % 3;
+const month = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }).format(data.date);
+const site = data.externalUrl && new URL(data.externalUrl).hostname.replace("www.", "");
+---
+<a class="card" href={href}>
+  <span class="media">
+    {image
+      ? <img src={image} alt="" loading="lazy" />
+      : data.type === "Event"
+        ? <span class="date" aria-hidden="true"><b>{data.date.getUTCDate()}</b>{month}</span>
+        : <svg class={`sea-${sea}`} viewBox="0 0 400 225" preserveAspectRatio="none" aria-hidden="true">
+            <path class="back" d={["M0 128C60 98 120 92 200 120S330 160 400 112V225H0Z", "M0 96C90 140 150 150 230 110S340 70 400 104V225H0Z", "M0 140C70 150 130 70 210 90S320 150 400 130V225H0Z"][sea]} />
+            <path class="mid" d={["M0 160C80 182 130 128 220 140S340 190 400 158V225H0Z", "M0 150C60 118 140 190 230 164S340 130 400 150V225H0Z", "M0 172C90 132 170 160 240 148S350 118 400 162V225H0Z"][sea]} />
+            <path class="front" d={["M0 190C70 162 150 200 230 188S350 160 400 184V225H0Z", "M0 180C80 206 160 168 250 190S350 202 400 176V225H0Z", "M0 198C60 188 140 168 220 190S340 204 400 172V225H0Z"][sea]} />
+          </svg>}
+    {data.type === "Video" && <span class="play" aria-hidden="true"></span>}
+  </span>
+  <span class="body">
+    <span class="label">{data.type} · <time datetime={data.date.toISOString().slice(0, 10)}>{longDate(data.date)}</time></span>
+    <h3>{data.title}</h3>
+    <span class="excerpt">{data.excerpt}</span>
+    <span class="arrow">{site ? `${data.type === "Video" ? "Watch" : "Read"} on ${site}` : "Read story"}</span>
+  </span>
+</a>
+<style>
+  .card { display: flex; flex-direction: column; gap: 1.25rem; height: 100%; text-decoration: none; }
+  .media { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ice); }
+  .media > :not(.play) { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 0.6s var(--ease); }
+  .card:hover .media > :not(.play) { scale: 1.05; }
+  .play { position: absolute; inset: 0; margin: auto; width: 3.75rem; height: 3.75rem; border-radius: 50%; background: rgb(11 42 74 / 0.85); }
+  .play::after { content: ""; position: absolute; top: 50%; left: 54%; translate: -50% -50%; border-block: 0.6rem solid transparent; border-left: 1rem solid #fff; }
+  .back { fill: #bfe6fd; }
+  .mid { fill: #6fcbf2; }
+  .front { fill: var(--navy); }
+  .media > .sea-1 { background: var(--navy); }
+  .sea-1 .back { fill: #1786b2; opacity: 0.55; }
+  .sea-1 .mid { fill: #1e9aa0; }
+  .sea-1 .front { fill: #bfe6fd; }
+  .sea-2 .mid { fill: var(--teal); }
+  .media > .date { display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem; background: linear-gradient(135deg, #1786b2, var(--navy) 75%); color: var(--line); font-size: 1rem; }
+  .date b { font-size: clamp(4rem, 7vw, 6.5rem); font-weight: 200; line-height: 0.95; color: #fff; }
+  .body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+  /* pushed to the foot, so the links of a row line up whatever the length of the text above */
+  .body .arrow { margin-top: auto; }
+  .label { font-size: 0.75rem; }
+  h3 { font-size: clamp(1.25rem, 1.9vw, 1.6rem); line-height: 1.25; transition: color 0.3s; }
+  .card:hover h3 { color: var(--ocean); }
+  .excerpt { color: var(--slate); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+</style>

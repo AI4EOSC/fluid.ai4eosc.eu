@@ -1,0 +1,109 @@
+---
+// The brand wave as vector layers, animated natively (CSS drift + SVG path morphing).
+// The water level never moves: crests grow and subside, and that growth travels from crest to crest.
+// `into` is the colour of the block below: a last swell in that colour runs straight into it.
+// Only for page heroes (as the way into the next block) and the footer.
+// `rising` goes the other way, from a navy block into a light one: upside down, and with its own shapes
+// and timing, so that it never moves as a reflection of the wave that leads into the same block.
+interface Props { class?: string; into: string; rising?: boolean }
+const { into, rising } = Astro.props;
+
+type Layer = {
+  base: number; waves: [amp: number, k: number, phase: number][];
+  drift: number; swell: number; back?: boolean;
+};
+
+const TAU = 2 * Math.PI;
+const FRAMES = 8;
+const STEP = 120;
+const NAVY = "#0b2a4a";
+
+// Height at x when the growth pulse is at `pulse` (0..1). Everything repeats every 1440 units.
+const y = (l: Layer, x: number, pulse: number) => {
+  const gain = 1 + 0.7 * Math.sin(TAU * (x / 1440 - pulse - (rising ? 0.45 : 0)));
+  return l.base + gain * l.waves.reduce((sum, [a, k, p]) => sum + a * Math.sin((TAU * k * x) / 1440 + p), 0);
+};
+const n = (v: number) => Math.round(v * 10) / 10;
+// Smooth cubic segments that follow the slope of the curve, so few points are enough.
+const line = (l: Layer, pulse: number) => {
+  const slope = (x: number) => (y(l, x + 1, pulse) - y(l, x - 1, pulse)) / 2;
+  let d = `M0 ${n(y(l, 0, pulse))}`;
+  for (let x = 0; x < 2880; x += STEP) {
+    const end = x + STEP;
+    d += `C${x + STEP / 3} ${n(y(l, x, pulse) + (slope(x) * STEP) / 3)} ${end - STEP / 3} ${n(y(l, end, pulse) - (slope(end) * STEP) / 3)} ${end} ${n(y(l, end, pulse))}`;
+  }
+  return d;
+};
+// One full cycle of a shape, ending where it started.
+const cycle = (shape: (pulse: number) => string) =>
+  Array.from({ length: FRAMES + 1 }, (_, i) => shape((i % FRAMES) / FRAMES)).join(";");
+
+const motion = (l: Layer) => `--drift:${l.drift}s;--way:${l.back ? "reverse" : "normal"}`;
+
+const other = <T extends Layer>(l: T): T => rising
+  ? { ...l, waves: l.waves.map(([a, k, p]) => [a, k, p + 1.7 * k + 1.1]), drift: Math.round(l.drift * 1.35), swell: l.swell + 5, back: !l.back }
+  : l;
+
+const sea = [
+  { base: 125, waves: [[46, 1, 0], [9, 3, 1]], drift: 90, swell: 16, from: "#bfe6fd", to: "#d3eefe", opacity: 0.7 },
+  { base: 180, waves: [[40, 2, 2], [8, 3, 4]], drift: 70, swell: 13, back: true, from: "#6fcbf2", to: "#9edcf9", opacity: 0.6 },
+  { base: 224, waves: [[44, 1, 3.4], [9, 2, 0.5]], drift: 56, swell: 17, from: "#1786b2", to: "#0b3d63", opacity: 0.92 },
+  { base: 270, waves: [[19, 2, 5], [5, 3, 2]], drift: 76, swell: 14, back: true, from: rising ? NAVY : into, to: rising ? NAVY : into, opacity: 1 },
+].map((l) => other(l as Layer & { from: string; to: string; opacity: number }));
+
+// Fine data threads in the palette colours; pink stays the single accent.
+const threads = [
+  { base: 135, waves: [[40, 1, 0.9], [8, 2, 3]], drift: 82, swell: 14, color: "#1e9aa0", nodes: [330, 1010] },
+  { base: 190, waves: [[32, 2, 4.2], [5, 3, 1]], drift: 62, swell: 16, back: true, color: "#e9557a", nodes: [760] },
+  { base: 105, waves: [[34, 2, 2.4], [7, 3, 4]], drift: 96, swell: 19, back: true, color: "#0e7fb0", nodes: [140, 880] },
+  { base: 165, waves: [[44, 1, 3.9], [9, 3, 0.4]], drift: 72, swell: 12, color: "#1e9aa0", nodes: [560] },
+  { base: 215, waves: [[28, 2, 1.1], [8, 3, 2.7]], drift: 52, swell: 15, color: "#ffffff", nodes: [1230] },
+].map((l) => other(l as Layer & { color: string; nodes: number[] }));
+// unique per wave: a page can hold several of the same colour
+const id = `${rising ? "rise" : "sea"}-${Math.random().toString(36).slice(2, 8)}`;
+// mirrored: the light colour shows behind, and 3px of navy close the seam with the block above
+const mirror = rising ? `transform:scaleY(-1);background:linear-gradient(${into} calc(100% - 3px), ${NAVY} 0)` : undefined;
+const both = (nodes: number[]) => nodes.flatMap((x) => [x, x + 1440]);
+
+---
+<div class:list={["wave", Astro.props.class]} style={mirror} aria-hidden="true">
+  {sea.map((l, i) => (
+    <svg viewBox="0 0 2880 320" preserveAspectRatio="none" style={motion(l)}>
+      <linearGradient id={`${id}-${i}`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0.25" stop-color={l.from} />
+        <stop offset="1" stop-color={l.to} />
+      </linearGradient>
+      <path d={`${line(l, 0)}V320H0Z`} fill={`url(#${id}-${i})`} opacity={l.opacity}>
+        <animate attributeName="d" dur={`${l.swell}s`} repeatCount="indefinite" values={cycle((p) => `${line(l, p)}V320H0Z`)} />
+      </path>
+    </svg>
+  ))}
+  {threads.map((l) => (
+    <svg viewBox="0 0 2880 320" preserveAspectRatio="none" style={motion(l)}>
+      <path class="stroke" d={line(l, 0)} stroke={l.color} opacity="0.4">
+        <animate attributeName="d" dur={`${l.swell}s`} repeatCount="indefinite" values={cycle((p) => line(l, p))} />
+      </path>
+      {/* a zero-length round-capped stroke stays a circle however the SVG is stretched */}
+      {both(l.nodes).map((x) => (
+        <path class="node" d={`M${x} ${n(y(l, x, 0))}h0.01`} stroke={l.color}>
+          <animate attributeName="d" dur={`${l.swell}s`} repeatCount="indefinite" values={cycle((p) => `M${x} ${n(y(l, x, p))}h0.01`)} />
+        </path>
+      ))}
+    </svg>
+  ))}
+</div>
+<script>
+  document.addEventListener("astro:page-load", () => {
+    // CSS cannot pause SVG animations, so reduced motion needs these two lines.
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches)
+      document.querySelectorAll<SVGSVGElement>(".wave svg").forEach((svg) => svg.pauseAnimations());
+  });
+</script>
+<style>
+  .wave { position: absolute; left: 0; bottom: 0; width: 100%; overflow: hidden; pointer-events: none; }
+  svg { position: absolute; left: 0; bottom: 0; width: max(200%, 100rem); height: 100%; animation: drift var(--drift) linear infinite var(--way); will-change: transform; }
+  .stroke, .node { fill: none; }
+  .stroke { stroke-width: 1px; vector-effect: non-scaling-stroke; }
+  .node { stroke-width: 7px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  @keyframes drift { to { transform: translateX(-50%); } }
+</style>

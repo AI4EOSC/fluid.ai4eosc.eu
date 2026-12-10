@@ -1,0 +1,121 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import FlowSteps from "../components/FlowSteps.astro";
+import Figures from "../components/Figures.astro";
+import PillarFigure from "../components/PillarFigure.astro";
+import { pillars, outcomes, site } from "../data/site";
+// one small line icon per outcome, in the same order, on a 64 × 64 grid
+const outcomeIcons = [
+  // liquidity: a drop with water in it
+  ["M32 7C24 19 15 29 15 40a17 17 0 0 0 34 0C49 29 40 19 32 7z", "M21 41c4-3 7 3 11 0s7-3 11 0"],
+  // tools and platforms: layers
+  ["M32 9l24 12-24 12L8 21z", "M8 32l24 12 24-12", "M8 43l24 12 24-12"],
+  // guidelines and training: an open book
+  ["M32 18c-6-5-14-6-24-4v34c10-2 18-1 24 4 6-5 14-6 24-4V14c-10-2-18-1-24 4z", "M32 18v34"],
+  // a trustworthy blueprint: a checked shield
+  ["M32 7l21 8v16c0 13-9 22-21 26-12-4-21-13-21-26V15z", "M22 31l7 7 13-14"],
+];
+// the three figures people look for, then the rest of the record
+const keyFacts = [
+  ["€7,499,643.76", "EU contribution"],
+  ["36 months", "1 October 2026 to 30 September 2029"],
+  [site.grant, "Grant agreement"],
+];
+const facts = [
+  ["Coordinator", "Consejo Superior de Investigaciones Científicas (CSIC), Spain"],
+  ["Programme", "Horizon Europe, Research Infrastructures"],
+  ["Type of action", "Research and Innovation Action (RIA)"],
+  ["Call topic", "HORIZON-INFRA-2025-01-EOSC-03: Advancing AI-readiness and machine-actionability in the EOSC ecosystem"],
+];
+---
+<Layout title="The project" description="Objectives, approach, expected outcomes and key facts of the FLUID-AI4EOSC project.">
+  <PageHero label="The project" facts={[["36", "months, from October 2026"], ["3", "action pillars"], ["8", "use cases to test them"]]} title="From FAIR to AI-ready" lead="FLUID-AI4EOSC aims to transform the EOSC into a dynamic, AI-ready ecosystem, significantly enhancing the interoperability, machine-actionability and AI readiness of data and models across European Research Infrastructures.">
+    In 36 months: a Competence Centre for AI on EOSC, shared standards for data and models, and platforms that <em>do not require an AI specialist</em>.
+  </PageHero>
+
+  <section class="section split">
+    <div class="pin stack">
+      <p class="label">Ambition</p>
+      <h2>Data and Models Liquidity</h2>
+    </div>
+    <div class="stack">
+      <p class="lead">Data, AI/ML models and solutions within the EOSC do not yet work together. We introduce the concept of Data and Models Liquidity, building on and extending the FAIR principles to address the unique demands of AI-ready data and models: structured, annotated and ready for AI/ML workflows.</p>
+      <p class="lead">The work extends <a href="https://ai4eosc.eu">AI4EOSC</a> and is validated through <a href="/use-cases/">eight real-world use cases</a> from representative Research Infrastructures.</p>
+    </div>
+  </section>
+
+  <section class="section ice split">
+    <div class="pin stack">
+      <p class="label">Methodology</p>
+      <h2>Three action pillars</h2>
+    </div>
+    <ol class="rows">
+      {pillars.map((p, i) => (
+        <li class="stack" data-reveal>
+          <PillarFigure kind={i} />
+          <p class="label">0{i + 1} · {p.gap}</p>
+          <h3>{p.title}</h3>
+          <p>{p.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <FlowSteps />
+
+  <section class="section ice split">
+    <div class="pin stack">
+      <p class="label accent">Expected outcomes</p>
+      <h2>Open to the whole EOSC, beyond the project</h2>
+    </div>
+    <ul class="rows outcomes">
+      {outcomes.map((o, i) => (
+        <li data-reveal>
+          <svg viewBox="0 0 64 64" aria-hidden="true">{outcomeIcons[i].map((d) => <path d={d} pathLength="1" />)}</svg>
+          <h3>{o.title}</h3><p>{o.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <Figures />
+
+  <section class="section ice sheet">
+    <header>
+      <div class="stack">
+        <p class="label">Fact sheet</p>
+        <h2>The project on paper</h2>
+      </div>
+      <a class="btn" href={site.cordis}>See it on CORDIS</a>
+    </header>
+    <ul class="key">
+      {keyFacts.map(([value, text]) => <li data-reveal><b>{value}</b><span>{text}</span></li>)}
+    </ul>
+    <dl>
+      {facts.map(([k, v]) => <div data-reveal><dt class="label">{k}</dt><dd>{v}</dd></div>)}
+    </dl>
+  </section>
+</Layout>
+<style>
+  .outcomes li { display: grid; grid-template-columns: auto 1fr; column-gap: 1.5rem; align-content: start; }
+  .outcomes svg { grid-row: span 2; width: 2.75rem; height: 2.75rem; fill: none; stroke: var(--teal); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+  /* each icon draws itself as its row arrives */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .outcomes path { stroke-dasharray: 1 2; stroke-dashoffset: 1.01; transition: stroke-dashoffset 1.6s var(--ease) 0.25s; }
+    :global(.js) .outcomes li.in path { stroke-dashoffset: 0; }
+  }
+  .sheet header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem; }
+  .key { display: grid; gap: 2rem 3vw; margin: clamp(2.5rem, 6vw, 4rem) 0 0; padding: 0; list-style: none; }
+  .key li { display: grid; gap: 0.6rem; align-content: start; padding-top: 1.5rem; border-top: 2px solid var(--navy); }
+  .key li:first-child { border-color: var(--pink); }
+  .key b { font-weight: 200; font-size: clamp(2.2rem, 4.2vw, 3.75rem); line-height: 1; letter-spacing: -0.03em; color: var(--navy); }
+  .key span { color: var(--slate); }
+  dl { display: grid; gap: 0 3vw; margin: clamp(3rem, 6vw, 4rem) 0 0; }
+  dl > div { display: grid; gap: 0.6rem; align-content: start; padding: 1.5rem 0; border-top: 1px solid var(--line); }
+  dd { margin: 0; color: var(--navy); font-size: var(--lead); line-height: 1.4; }
+  @media (min-width: 48rem) {
+    .key { grid-template-columns: repeat(3, 1fr); }
+    dl { grid-template-columns: 1fr 1fr; }
+  }
+</style>

@@ -1,0 +1,55 @@
+---
+import { flow } from "../data/site";
+
+// One line icon per step of the flow, in the same order, as paths on a 64 × 64 grid.
+const icons = [
+  // data you can find: a repository under a magnifier
+  ["M8 15c0-4 8-7 17-7s17 3 17 7-8 7-17 7-17-3-17-7z", "M8 15v30c0 4 8 7 17 7h4", "M42 15v11", "M8 30c0 4 8 7 17 7h4", "M44 31a10 10 0 1 1 0 20 10 10 0 1 1 0-20z", "M51 48l8 8"],
+  // described to a standard: a record with its fields, checked
+  ["M14 7h26l12 12v38H14z", "M40 7v12h12", "M22 27h13", "M22 36h21", "M22 46h8", "M36 46l5 5 8-9"],
+  // connected: tools linked to one another
+  ["M32 7a7 7 0 1 1 0 14 7 7 0 1 1 0-14z", "M14 40a7 7 0 1 1 0 14 7 7 0 1 1 0-14z", "M50 40a7 7 0 1 1 0 14 7 7 0 1 1 0-14z", "M28 20L18 41", "M36 20l10 21", "M21 47h22"],
+  // tried on real science: a flask that passes the test
+  ["M24 8h16", "M27 8v18L13 50c-2 3 0 6 4 6h30c4 0 6-3 4-6L37 26V8", "M20 39c4-3 8 2 12 0s8-2 12 0", "M25 48l5 4 9-8"],
+];
+---
+  <section class="section flow">
+    <header class="stack">
+      <p class="label">Data and Models Liquidity</p>
+      <h2>How research assets flow</h2>
+      <p class="lead">With those gaps closed, a dataset can travel all the way to a model that others can trust and reuse.</p>
+    </header>
+    <ol class="steps">
+      {flow.map((s, i) => (
+        <li data-reveal style={`--delay:${i * 0.18}s`}>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true">
+            {icons[i].map((d) => <path d={d} pathLength="1" />)}
+          </svg>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+<style>
+  .steps { display: grid; gap: 0; margin: clamp(3rem, 8vh, 6rem) 0 0; }
+  .steps li { position: relative; padding: 0 0 2.75rem 2rem; border-left: 1px solid var(--line); }
+  .steps li::before { content: ""; position: absolute; left: -6px; top: 0.55rem; width: 11px; height: 11px; border-radius: 50%; background: var(--teal); }
+  .steps li:last-child { border-color: transparent; padding-bottom: 0; }
+  .icon { display: block; width: clamp(3.25rem, 4.6vw, 4.25rem); height: auto; margin-bottom: 1.25rem; overflow: visible; fill: none; stroke: var(--teal); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: translate 0.4s var(--ease); }
+  .steps li:hover .icon { translate: 0 -4px; }
+  /* the one pink accent: the flow ends validated */
+  .steps li:last-child .icon path:last-child { stroke: var(--pink); stroke-width: 2.5; }
+  /* each icon draws itself as its step arrives */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .steps .icon path { stroke-dasharray: 1 2; stroke-dashoffset: 1.01; transition: stroke-dashoffset 1.6s var(--ease) calc(var(--delay) + 0.25s); }
+    :global(.js) .steps li.in .icon path { stroke-dashoffset: 0; }
+  }
+  .steps p { margin-top: 0.6rem; color: var(--slate); max-width: 17em; }
+  @media (min-width: 62rem) {
+    .steps { grid-template-columns: repeat(4, 1fr); }
+    .steps li { border-left: 0; border-top: 1px solid var(--line); padding: 2.5rem 2rem 0 0; }
+    .steps li:last-child { border-color: var(--line); }
+    .steps li::before { left: 0; top: -6px; }
+  }
+</style>

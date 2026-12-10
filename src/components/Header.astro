@@ -1,0 +1,94 @@
+---
+import { nav } from "../data/site";
+const path = Astro.url.pathname;
+const current = (href: string) => (path.startsWith(href) ? "page" : undefined);
+---
+<header>
+  <a href="/" class="logo" aria-label="FLUID-AI4EOSC, home">
+    <img src="/brand/logo.svg" alt="" width="368" height="48" />
+  </a>
+  <nav class="inline" aria-label="Main">
+    {nav.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
+  </nav>
+  <button class="toggle" popovertarget="menu" aria-label="Menu"><span></span><span></span><span></span></button>
+  <nav id="menu" popover aria-label="Main">
+    <a href="/" aria-current={path === "/" ? "page" : undefined}>Home</a>
+    {nav.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
+  </nav>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const header = document.querySelector("header")!;
+    const menu = document.getElementById("menu")!;
+    menu.addEventListener("click", (e) => { if ((e.target as Element).closest("a")) menu.hidePopover(); });
+    // A 1px sentinel instead of a scroll listener.
+    const mark = document.body.appendChild(document.createElement("div"));
+    mark.style.cssText = "position:absolute;top:0;height:40px;width:1px;pointer-events:none";
+    new IntersectionObserver(([e]) => header.classList.toggle("solid", !e.isIntersecting)).observe(mark);
+  });
+</script>
+<style>
+  header {
+    position: fixed; inset: 0 0 auto; z-index: 20;
+    view-transition-name: site-header;
+    display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+    padding: 2rem var(--gutter);
+    border-bottom: 1px solid transparent;
+    transition: padding 0.4s var(--ease), background 0.4s, border-color 0.4s;
+  }
+  header.solid { background: #fff; border-color: var(--line); padding-block: 1.15rem; }
+  .logo img { width: clamp(min(200px, 54vw), 19vw, 292px); transition: width 0.4s var(--ease); }
+  header.solid .logo img { width: clamp(min(185px, 50vw), 16vw, 245px); }
+  .inline { display: flex; gap: clamp(1.5rem, 2.4vw, 3rem); font-size: clamp(1.15rem, 1.35vw, 1.35rem); }
+  .inline a { text-decoration: none; color: var(--navy); background: linear-gradient(var(--teal), var(--teal)) left bottom / 0 1px no-repeat; padding-bottom: 0.25rem; transition: background-size 0.35s var(--ease); }
+  .inline a:hover { background-size: 100% 1px; }
+  /* the current page sits on a small wave, with no straight line under it, hovered or not */
+  .inline a { position: relative; }
+  .inline a[aria-current] { color: var(--ocean); font-weight: 400; background: none; }
+  .inline a[aria-current]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -0.35rem; height: 7px; background: var(--teal); -webkit-mask: var(--ripple) repeat-x 0 0 / 22px 7px; mask: var(--ripple) repeat-x 0 0 / 22px 7px; }
+  .inline { --ripple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='7'%3E%3Cpath d='M0 3.500Q5.500 0 11 3.500T22 3.500' fill='none' stroke='%23000' stroke-width='1.800'/%3E%3C/svg%3E"); }
+  /* hamburger: three bars, the outer two cross into an X while the middle one fades */
+  .toggle { display: none; position: relative; width: 2.75rem; height: 2.75rem; margin-right: -0.6rem; background: none; border: 0; color: var(--navy); cursor: pointer; }
+  .toggle span { position: absolute; left: 0.6rem; right: 0.6rem; top: calc(50% - 1px); height: 2px; border-radius: 2px; background: currentColor; transition: translate 0.35s var(--ease), rotate 0.35s var(--ease), opacity 0.2s, scale 0.35s var(--ease); }
+  .toggle span:first-child { translate: 0 -7px; }
+  .toggle span:last-child { translate: 0 7px; }
+  header:has(#menu:popover-open) .toggle span:first-child { translate: 0 0; rotate: 45deg; }
+  header:has(#menu:popover-open) .toggle span:nth-child(2) { opacity: 0; scale: 0 1; }
+  header:has(#menu:popover-open) .toggle span:last-child { translate: 0 0; rotate: -45deg; }
+  /* the menu opens under the bar, so the button stays in reach to close it */
+  #menu {
+    inset: var(--bar-h) 0 auto; width: 100%; height: calc(100dvh - var(--bar-h)); max-width: none; max-height: none; margin: 0; border: 0;
+    padding: 1rem var(--gutter) 2rem; background: var(--ice); overflow: auto;
+    opacity: 0; translate: 0 -1rem;
+    transition: opacity 0.3s, translate 0.45s var(--ease), display 0.3s allow-discrete, overlay 0.3s allow-discrete;
+  }
+  #menu:popover-open { display: flex; flex-direction: column; opacity: 1; translate: 0 0; }
+  @starting-style { #menu:popover-open { opacity: 0; translate: 0 -1rem; } }
+  /* links arrive one after another */
+  #menu a { font-size: 1.9rem; color: var(--navy); text-decoration: none; padding: 0.65rem 0; border-bottom: 1px solid var(--line); transition: opacity 0.4s, translate 0.5s var(--ease); }
+  @starting-style { #menu:popover-open a { opacity: 0; translate: 0 1rem; } }
+  #menu:popover-open a:nth-child(2) { transition-delay: 0.04s; }
+  #menu:popover-open a:nth-child(3) { transition-delay: 0.08s; }
+  #menu:popover-open a:nth-child(4) { transition-delay: 0.12s; }
+  #menu:popover-open a:nth-child(5) { transition-delay: 0.16s; }
+  #menu:popover-open a:nth-child(6) { transition-delay: 0.2s; }
+  #menu:popover-open a:nth-child(7) { transition-delay: 0.24s; }
+  #menu a[aria-current] { display: flex; align-items: center; gap: 0.75rem; color: var(--ocean); }
+  #menu a[aria-current]::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--teal); }
+  @media (max-width: 70rem) {
+    .inline { display: none; }
+    .toggle { display: block; }
+    /* a slim bar of fixed height */
+    header, header.solid { --bar-h: 3.75rem; height: var(--bar-h); padding-block: 0; }
+    .logo img, header.solid .logo img { width: min(165px, 48vw); }
+    header:has(#menu:popover-open) { background: var(--ice); border-color: var(--line); }
+  }
+  /* Reading progress along the header's hairline. */
+  .progress { display: none; }
+  @supports (animation-timeline: scroll()) {
+    .progress { display: block; position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--teal); transform-origin: left; animation-name: read; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: scroll(); opacity: 0; transition: opacity 0.4s; }
+    header.solid .progress { opacity: 1; }
+  }
+  @keyframes read { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+</style>

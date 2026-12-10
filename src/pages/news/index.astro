@@ -1,0 +1,119 @@
+---
+// Events still to come are listed first, soonest on top. Everything else is a card; the newest one takes a
+// full row. With JavaScript they can be filtered by type and appear nine at a time.
+import Layout from "../../layouts/Layout.astro";
+import PageHero from "../../components/PageHero.astro";
+import NewsCard from "../../components/NewsCard.astro";
+import { calendarUrl, eventTime, getNews, longDate } from "../../lib/news";
+const news = await getNews();
+const types = (["News", "Event", "Video"] as const).filter((t) => news.some((n) => n.data.type === t));
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+// as of the build; the browser drops the ones that have passed since
+const today = iso(new Date());
+const upcoming = news.filter((n) => n.data.type === "Event" && iso(n.data.date) >= today).reverse();
+const month = new Intl.DateTimeFormat("en-GB", { month: "short", timeZone: "UTC" });
+---
+<Layout title="News" description="News and events from the FLUID-AI4EOSC project.">
+  <PageHero label="News and events" title="Where we have been" lead="Events, talks and milestones of FLUID-AI4EOSC since it started in October 2026.">
+    Conferences, stands and talks: <em>where the project has been</em> and what it took there.
+  </PageHero>
+
+  <section class="section">
+    {upcoming.length > 0 && (
+      <div class="upcoming">
+        <h2 class="label">Upcoming events</h2>
+        <ul>
+          {upcoming.map((e) => (
+            <li data-date={iso(e.data.date)} data-reveal>
+              <time class="day" datetime={iso(e.data.date)} aria-label={longDate(e.data.date)}><b>{e.data.date.getUTCDate()}</b>{month.format(e.data.date)} {e.data.date.getUTCFullYear()}</time>
+              <div>
+                <h3><a href={e.data.externalUrl ?? `/news/${e.id}/`}>{e.data.title}</a></h3>
+                <p>{e.data.excerpt}</p>
+                <p class="links">
+                  {eventTime(e.data) && <span>{eventTime(e.data)}</span>}
+                  <a href={calendarUrl(e)} target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+    {types.length > 1 && (
+      <div class="filters" role="group" aria-label="Filter stories">
+        <button type="button" data-filter="all" aria-pressed="true">All <small>{news.length - upcoming.length}</small></button>
+        {types.map((t) => <button type="button" data-filter={t} aria-pressed="false">{t === "News" ? t : `${t}s`} <small>{news.filter((n) => n.data.type === t && !upcoming.includes(n)).length}</small></button>)}
+      </div>
+    )}
+    <ol class="grid">
+      {news.map((story) => <li data-type={story.data.type} data-date={iso(story.data.date)} class:list={{ featured: story === news.find((n) => !upcoming.includes(n)) }} hidden={upcoming.includes(story)} data-reveal><NewsCard story={story} /></li>)}
+    </ol>
+    <p class="more"><button type="button" class="btn" id="more" hidden>Show more</button></p>
+  </section>
+</Layout>
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const items = [...document.querySelectorAll<HTMLElement>(".grid > li[data-type]")];
+    const more = document.getElementById("more");
+    if (!more) return;
+    const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+    const step = 9;
+    let type = "all";
+    let limit = step;
+    const today = new Date().toISOString().slice(0, 10);
+    const rows = [...document.querySelectorAll<HTMLElement>(".upcoming li")];
+    rows.forEach((li) => (li.hidden = li.dataset.date! < today));
+    document.querySelector(".upcoming")?.toggleAttribute("hidden", rows.every((li) => li.hidden));
+    // an event still to come is already at the top, so it stays out of the grid
+    const isUpcoming = (li: HTMLElement) => li.dataset.type === "Event" && li.dataset.date! >= today;
+    const apply = () => {
+      let matches = 0;
+      for (const li of items) {
+        li.hidden = isUpcoming(li) || !(type === "all" || li.dataset.type === type) || ++matches > limit;
+        li.classList.toggle("featured", !li.hidden && matches === 1);
+      }
+      more.hidden = matches <= limit;
+    };
+    buttons.forEach((b) => b.addEventListener("click", () => {
+      type = b.dataset.filter!;
+      limit = step;
+      buttons.forEach((other) => other.setAttribute("aria-pressed", String(other === b)));
+      apply();
+    }));
+    more.addEventListener("click", () => { limit += step; apply(); });
+    apply();
+  });
+</script>
+<style>
+  .upcoming { margin-bottom: clamp(4rem, 8vw, 6rem); }
+  .upcoming[hidden], .upcoming li[hidden] { display: none; }
+  /* navy blocks, so that what is still to come stands apart from what has happened */
+  .upcoming ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1.5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+  .upcoming li { display: flex; flex-direction: column; gap: 1.5rem; padding: clamp(1.75rem, 3vw, 2.75rem); background: var(--navy); color: #fff; }
+  .upcoming li > div { display: flex; flex-direction: column; flex: 1; }
+  .day { display: flex; align-items: baseline; gap: 0.6rem; color: var(--line); }
+  .day b { font-size: clamp(3.5rem, 6vw, 5.5rem); font-weight: 200; line-height: 0.9; color: #fff; }
+  .upcoming li:first-child .day b { color: var(--pink); }
+  .upcoming h3 { margin-bottom: 0.75rem; color: #fff; }
+  .upcoming h3 a { text-decoration: none; }
+  .upcoming h3 a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  .upcoming p { max-width: 36rem; color: var(--line); }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: auto; padding-top: 1.5rem; font-size: 0.95rem; }
+  .filters { display: none; flex-wrap: wrap; gap: 0.75rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  :global(.js) .filters { display: flex; }
+  .filters button { padding: 0.5rem 1.25rem; font: inherit; font-size: 0.95rem; color: var(--navy); background: transparent; border: 1px solid var(--line); cursor: pointer; transition: background 0.3s, color 0.3s, border-color 0.3s; }
+  .filters button:hover { border-color: var(--teal); }
+  .filters small { margin-left: 0.35rem; font: 400 0.75rem var(--mono); opacity: 0.65; }
+  .filters button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .grid { display: grid; gap: clamp(3rem, 5vw, 4.5rem) 3vw; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); margin: 0; padding: 0; list-style: none; }
+  .grid > li[hidden] { display: none; }
+  .more { text-align: center; margin-top: 4rem; }
+  .more button { font: inherit; cursor: pointer; }
+  .more button[hidden] { display: none; }
+  @media (min-width: 62rem) {
+    /* the newest story, side by side */
+    .grid > li.featured { grid-column: 1 / -1; }
+    .grid > li.featured :global(.card) { display: grid; grid-template-columns: 7fr 5fr; gap: 4vw; align-items: center; }
+    .grid > li.featured :global(h3) { font-size: var(--h2); line-height: 1.1; }
+  }
+</style>

@@ -1,0 +1,14 @@
+---
+import LegalPage from "../components/LegalPage.astro";
+import { site } from "../data/site";
+---
+<LegalPage title="Accessibility" description="We want everybody to be able to use this website. This is where it stands." updated="10 December 2026">
+  <h2>What we do</h2>
+  <p>The website is built to be used with a keyboard, adapts to small screens, offers a link to skip to the content, and switches off its animations when your device asks for reduced motion.</p>
+
+  <h2>Known limitations</h2>
+  <p>The website has not yet had a formal audit against the Web Content Accessibility Guidelines (WCAG), and it has not been tested with a full range of screen readers. Some small teal labels have less contrast than the level AA guideline asks for.</p>
+
+  <h2>Tell us</h2>
+  <p>If something here is hard to use, or you need information in another format, write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+</LegalPage>

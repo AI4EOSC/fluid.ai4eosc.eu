@@ -1,0 +1,68 @@
+---
+// Plain text pages (privacy, legal notice, accessibility): a short heading with tabs between the three,
+// then numbered sections with an index that stays in view on wide screens.
+import Layout from "../layouts/Layout.astro";
+interface Props { title: string; description: string; updated: string }
+const { title, description, updated } = Astro.props;
+const pages = [["/privacy-policy/", "Privacy policy"], ["/legal-notice/", "Legal notice"], ["/accessibility/", "Accessibility"]];
+---
+<Layout title={title} description={description}>
+  <header class="head stack">
+    <h1>{title}</h1>
+    <p class="lead">{description}</p>
+    <p class="label">Last updated: {updated}</p>
+    <nav class="tabs" aria-label="Legal pages">
+      {pages.map(([href, text]) => <a href={href} aria-current={text === title ? "page" : undefined}>{text}</a>)}
+    </nav>
+  </header>
+  <div class="body">
+    <nav class="index" aria-label="On this page" hidden>
+      <p class="label">On this page</p>
+      <ol></ol>
+    </nav>
+    <article>
+      <slot />
+    </article>
+  </div>
+</Layout>
+<script>
+  // the index is read from the headings, so the pages only have to be written
+  document.addEventListener("astro:page-load", () => {
+    const index = document.querySelector<HTMLElement>(".index");
+    if (!index) return;
+    const list = index.querySelector("ol")!;
+    list.replaceChildren(...[...document.querySelectorAll<HTMLElement>(".body article h2")].map((h, i) => {
+      h.id = `section-${i + 1}`;
+      const li = document.createElement("li");
+      li.append(Object.assign(document.createElement("a"), { href: `#${h.id}`, textContent: h.textContent }));
+      return li;
+    }));
+    index.hidden = false;
+  });
+</script>
+<style>
+  .head { padding: 9rem var(--gutter) 0; background: linear-gradient(105deg, #d8eefd, #fff 75%); border-bottom: 1px solid var(--line); }
+  h1 { font-size: clamp(2.4rem, 5vw, 4.5rem); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 0 2.5rem; margin-top: 2rem; }
+  .tabs a { padding: 1rem 0; margin-bottom: -1px; border-bottom: 2px solid transparent; text-decoration: none; color: var(--slate); }
+  .tabs a:hover { color: var(--navy); }
+  .tabs a[aria-current] { color: var(--navy); border-color: var(--teal); }
+
+  .body { display: grid; gap: 3rem 6vw; padding: clamp(3rem, 7vw, 5rem) var(--gutter) var(--space); background: #fff; }
+  .index { display: none; }
+  article { max-width: 44rem; counter-reset: section; }
+  article :global(h2) { counter-increment: section; scroll-margin-top: 6.5rem; margin: 2.75rem 0 1rem; padding-top: 2.75rem; border-top: 1px solid var(--line); font-size: var(--h3); }
+  article :global(h2)::before { content: counter(section, decimal-leading-zero); display: block; margin-bottom: 0.5rem; font: 400 0.8rem var(--mono); letter-spacing: 0.15em; color: var(--teal); }
+  article :global(h2:first-child) { margin-top: 0; padding-top: 0; border-top: 0; }
+  article :global(p) { margin-bottom: 1rem; line-height: 1.7; color: var(--slate); }
+  article :global(a) { color: var(--navy); }
+
+  @media (min-width: 62rem) {
+    .body { grid-template-columns: 16rem 1fr; }
+    .index:not([hidden]) { display: block; align-self: start; position: sticky; top: 7rem; }
+    article { grid-column: 2; }
+  }
+  .index ol { display: grid; gap: 0.75rem; margin: 1.25rem 0 0; padding: 0; list-style: none; border-left: 1px solid var(--line); }
+  .index :global(a) { display: block; padding-left: 1rem; font-size: 0.95rem; line-height: 1.35; color: var(--slate); text-decoration: none; }
+  .index :global(a:hover) { color: var(--navy); box-shadow: inset 2px 0 var(--teal); }
+</style>
