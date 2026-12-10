@@ -65,11 +65,13 @@ const current = (href: string) => (path.startsWith(href) ? "page" : undefined);
   .inline a[aria-current] { color: var(--ocean); font-weight: 400; background: none; }
   .inline a[aria-current]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -0.05rem; height: 7px; background: currentColor; -webkit-mask: var(--ripple) repeat-x 0 0 / 22px 7px; mask: var(--ripple) repeat-x 0 0 / 22px 7px; }
   .inline { --ripple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='7'%3E%3Cpath d='M0 3.500Q5.500 0 11 3.500T22 3.500' fill='none' stroke='%23000' stroke-width='1.800'/%3E%3C/svg%3E"); }
-  /* hamburger: three bars, the outer two cross into an X while the middle one fades */
+  /* hamburger: three little waves; open, the outer two straighten and cross into an X while the middle one fades */
   .toggle { display: none; position: relative; width: 2.75rem; height: 2.75rem; margin-right: -0.6rem; background: none; border: 0; color: var(--navy); cursor: pointer; }
-  .toggle span { position: absolute; left: 0.6rem; right: 0.6rem; top: calc(50% - 1px); height: 2px; border-radius: 2px; background: currentColor; transition: translate 0.35s var(--ease), rotate 0.35s var(--ease), opacity 0.2s, scale 0.35s var(--ease); }
-  .toggle span:first-child { translate: 0 -7px; }
-  .toggle span:last-child { translate: 0 7px; }
+  .toggle span { position: absolute; left: calc(50% - 10px); width: 20px; top: calc(50% - 2.5px); height: 5px; background: currentColor; -webkit-mask: var(--burger); mask: var(--burger); transition: translate 0.35s var(--ease), rotate 0.35s var(--ease), opacity 0.2s, scale 0.35s var(--ease); }
+  .toggle { --burger: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='5'%3E%3Cpath d='M1 2.500Q3.250 .500 5.500 2.500T10 2.500T14.500 2.500T19 2.500' fill='none' stroke='%23000' stroke-width='1.500' stroke-linecap='round'/%3E%3C/svg%3E") center / 20px 5px no-repeat; }
+  header:has(#menu:popover-open) .toggle span { top: calc(50% - 1px); height: 2px; border-radius: 2px; -webkit-mask: none; mask: none; }
+  .toggle span:first-child { translate: 0 -6px; }
+  .toggle span:last-child { translate: 0 6px; }
   header:has(#menu:popover-open) .toggle span:first-child { translate: 0 0; rotate: 45deg; }
   header:has(#menu:popover-open) .toggle span:nth-child(2) { opacity: 0; scale: 0 1; }
   header:has(#menu:popover-open) .toggle span:last-child { translate: 0 0; rotate: -45deg; }
@@ -98,14 +100,20 @@ const current = (href: string) => (path.startsWith(href) ? "page" : undefined);
     .toggle { display: block; }
     /* a slim bar of fixed height */
     header, header.solid { --bar-h: 3.75rem; height: var(--bar-h); padding-block: 0; }
-    .logo img, header.solid .logo img { width: min(165px, 48vw); }
+    .logo img, header.solid .logo img { width: min(215px, 64vw); }
     header:has(#menu:popover-open) { background: var(--ice); border-color: var(--line); }
   }
   /* over navy: the bar turns navy too (clear at the very top of a page) and its contents white */
   .logo .neg { display: none; }
-  header.solid.deep:not(:has(#menu:popover-open)) { background: color-mix(in srgb, var(--navy) 72%, #000); border-color: transparent; }
+  header { --night: color-mix(in srgb, var(--navy) 72%, #000); }
+  header.solid.deep { background: var(--night); border-color: transparent; }
   /* the second selector covers an inner page before the script has run */
-  :is(header.deep, :global(body:has(.page-hero)) header:not(.solid)):not(:has(#menu:popover-open)) {
+  :is(header.deep, :global(body:has(.page-hero)) header:not(.solid)) {
+    /* the menu opens in the same colour as the bar */
+    &:has(#menu:popover-open) { background: var(--night); border-color: rgb(191 220 234 / 0.25); }
+    #menu { background: var(--night); }
+    #menu a { color: #fff; border-color: rgb(191 220 234 / 0.25); }
+    #menu a[aria-current] { color: #6fcbf2; }
     .logo img { display: none; }
     .logo .neg { display: block; }
     .inline a, .toggle { color: #fff; }

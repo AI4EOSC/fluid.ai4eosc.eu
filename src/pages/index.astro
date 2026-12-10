@@ -172,7 +172,7 @@ const vision = "An AI-ready EOSC, where data and models flow as freely as ideas.
   .answer { max-width: 28em; }
   @media (min-width: 62rem) {
     /* three equal columns whose rows line up across */
-    .pillars .list { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, auto); row-gap: 1.5rem; }
+    .pillars .list { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, auto); column-gap: clamp(3rem, 7vw, 8rem); row-gap: 1.5rem; }
     .pillars li { grid-row: span 4; grid-template-rows: subgrid; }
   }
 
