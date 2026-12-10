@@ -21,14 +21,14 @@ const url = new URL(`/news/${story.id}/`, Astro.site).href;
 const upcoming = data.type === "Event" && data.date.toISOString().slice(0, 10) >= new Date().toISOString().slice(0, 10);
 ---
 <Layout title={data.title} description={data.excerpt}>
-  <header class="head">
+  <header class="head page-hero" data-navy>
     <div class="copy stack">
       <a class="back" href="/news/">← All news</a>
       <p class="label">{data.type} · <time datetime={data.date.toISOString().slice(0, 10)}>{longDate(data.date)}</time></p>
       <h1>{data.title}</h1>
       <p class="standfirst">{data.excerpt}</p>
     </div>
-    <div class="sea"><Wave into="#fff" /></div>
+    <div class="sea"><Wave into="#fff" rising /></div>
   </header>
 
   <div class="body">
@@ -72,13 +72,13 @@ const upcoming = data.type === "Event" && data.date.toISOString().slice(0, 10) >
   });
 </script>
 <style>
-  .head { position: relative; --crest: min(clamp(7rem, 14vw, 13rem), 24svh); padding: 8.5rem var(--gutter) var(--crest); background: linear-gradient(transparent 65%, #fff 98%), linear-gradient(105deg, #d8eefd, #fff 75%); }
+  .head { position: relative; --crest: min(clamp(7rem, 14vw, 13rem), 24svh); padding: 8.5rem var(--gutter) calc(var(--crest) + 1.5rem); background: linear-gradient(var(--navy) calc(100% - 4px), #fff 0); }
   .copy { position: relative; z-index: 1; align-items: flex-start; max-width: 60rem; }
-  .back { margin-bottom: 1rem; text-decoration: none; }
+  .back { margin-bottom: 1rem; text-decoration: none; color: var(--line); }
   .back:hover { text-decoration: underline; }
-  h1 { font-size: clamp(2.2rem, 4.4vw, 4.25rem); line-height: 1.08; max-width: 17em; text-wrap: balance; }
-  .standfirst { max-width: 36em; font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.45; color: var(--slate); }
-  .sea { position: absolute; inset: auto 0 0; height: var(--crest); pointer-events: none; -webkit-mask-image: linear-gradient(#000 60%, transparent 98%); mask-image: linear-gradient(#000 60%, transparent 98%); }
+  h1 { font-size: clamp(2.2rem, 4.4vw, 4.25rem); line-height: 1.08; max-width: 17em; text-wrap: balance; color: #fff; }
+  .standfirst { max-width: 36em; font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.45; color: var(--line); }
+  .sea { position: absolute; inset: auto 0 0; height: var(--crest); pointer-events: none; }
   .sea :global(.wave) { height: 100%; }
 
   .body { display: grid; gap: 3rem 6vw; padding: 3rem var(--gutter) var(--space); background: #fff; }

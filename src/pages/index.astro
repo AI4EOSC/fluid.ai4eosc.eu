@@ -30,14 +30,14 @@ const vision = "An AI-ready EOSC, where data and models flow as freely as ideas.
 
   <div class="tide">
     <div class="crest"><Wave into="#0b2a4a" /></div>
-    <div class="bar">
+    <div class="bar" data-navy>
       <Emblem />
       <a class="initiative" href="https://ai4eosc.eu">
         <img src="/brand/ai4eosc.svg" alt="AI4EOSC Initiative" width="162" height="36" />
       </a>
     </div>
 
-    <section class="section challenge" id="challenge">
+    <section class="section challenge" id="challenge" data-navy>
       <div class="words">
         <p class="label">The challenge</p>
         <p class="big" data-reveal>FAIR data is findable in EOSC. Turning it into trained, <em>reusable AI models</em> still means custom code and scattered tools.</p>
@@ -54,7 +54,7 @@ const vision = "An AI-ready EOSC, where data and models flow as freely as ideas.
   <!-- a dark pause between the two light stretches: the sentence lights up as you scroll, then names the gaps -->
   <div class="interlude">
     <div class="crest-in"><Wave into="#0b2a4a" /></div>
-    <section class="why">
+    <section class="why" data-navy>
       <div class="pin">
         <p>{"Liquidity does not happen by itself. Three things stand in the way, and the project takes on each one.".split(" ").map((word, i) => [
           <span class:list={["word", { key: word === "Three" || word === "things" }]} style={`--i:${i}`}>{word}</span>, " ",

@@ -1,0 +1,79 @@
+---
+// The line drawing beside the title of an inner page, one per section. Pink marks the single point of interest.
+const page = Astro.url.pathname.split("/")[1];
+// eight points on a circle, for the use cases meeting in the middle
+const spokes = Array.from({ length: 8 }, (_, i) => {
+  const a = (i * Math.PI) / 4;
+  return [100 + 78 * Math.cos(a), 100 + 78 * Math.sin(a)].map((v) => Math.round(v * 10) / 10);
+});
+---
+<svg class="art" viewBox="0 0 200 200" aria-hidden="true">
+  {page === "project" ? <>
+    {/* layers of data, rising into something a model can use */}
+    {[0, 1, 2].map((i) => <path class="float" style={`--i:${i}`} d={`M100 ${75 + i * 34}l66 28l-66 28l-66-28z`} />)}
+    <path class="faint dash" d="M100 78V30" />
+    <circle class="pink pulse" cx="100" cy="24" r="8" />
+  </> : page === "use-cases" ? <>
+    <g class="spin">
+      {spokes.map(([x, y]) => <><path class="faint dash" d={`M${x} ${y}L100 100`} /><circle cx={x} cy={y} r="10" /></>)}
+    </g>
+    <circle class="pink pulse" cx="100" cy="100" r="11" />
+  </> : page === "consortium" ? <>
+    <circle cx="100" cy="100" r="80" />
+    <ellipse class="faint" cx="100" cy="100" rx="38" ry="80" />
+    <path class="faint" d="M100 20V180M20 100H180M32 58H168M32 142H168" />
+    <path class="dash" d="M60 66L128 58L146 118L90 146L60 66L146 118" />
+    {[[60, 66], [128, 58], [90, 146]].map(([x, y]) => <circle class="dot" cx={x} cy={y} r="6" />)}
+    <circle class="pink pulse" cx="146" cy="118" r="8" />
+  </> : page === "news" ? <>
+    {/* a calendar, with the day something happens */}
+    <g class="float" style="--i:0">
+      <rect class="sheet" x="28" y="42" width="144" height="132" rx="10" />
+      <path d="M28 78H172M64 28v28M136 28v28" />
+      {[0, 1, 2].flatMap((row) => [0, 1, 2, 3].map((col) => (
+        row === 1 && col === 2
+          ? <rect class="pink pulse" x={46 + col * 30} y={94 + row * 24} width="18" height="14" rx="3" />
+          : <rect class="faint" x={46 + col * 30} y={94 + row * 24} width="18" height="14" rx="3" />
+      )))}
+    </g>
+  </> : page === "resources" ? <>
+    <path class="faint float" style="--i:2" d="M70 28h66l28 28v90h-94z" />
+    <path class="faint float" style="--i:1" d="M54 42h66l28 28v90h-94z" />
+    <g class="float" style="--i:0">
+      <path class="sheet" d="M38 56h66l28 28v90h-94zM104 56v28h28" />
+      <path d="M54 108h60M54 124h60M54 140h38" />
+      <circle class="pink" cx="62" cy="82" r="8" />
+    </g>
+  </> : page === "contact" ? <>
+    <path class="faint dash" d="M18 172C50 176 92 166 78 138S40 118 76 108" />
+    <g class="float" style="--i:0">
+      <path class="sheet" d="M178 30L62 92l40 16l10 44l22-30l34 14z" />
+      <path d="M178 30l-76 78M112 152l-10-44" />
+    </g>
+    <circle class="pink pulse" cx="18" cy="172" r="7" />
+  </> : <>
+    {/* anything else is the page that is not there: a stream that breaks off */}
+    <path class="dash" d="M10 100q17-24 34 0t34 0" />
+    <path class="faint" d="M122 100q17-24 34 0t34 0" />
+    <path class="cross" d="M90 88l20 24M110 88l-20 24" />
+  </>}
+</svg>
+<style>
+  .art { width: 100%; height: auto; fill: none; stroke: #6fcbf2; stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+  .art * { vector-effect: non-scaling-stroke; }
+  .faint { opacity: 0.4; }
+  .dot { fill: #6fcbf2; stroke: none; }
+  .pink { fill: var(--pink); stroke: none; }
+  .cross { stroke: var(--pink); stroke-width: 2.5px; }
+  .sheet { fill: var(--navy); }
+  @media (prefers-reduced-motion: no-preference) {
+    .float { animation: art-float 6s ease-in-out calc(var(--i) * -1.2s) infinite alternate; }
+    .dash { stroke-dasharray: 5 7; animation: art-dash 2s linear infinite; }
+    .spin { transform-origin: 100px 100px; animation: art-spin 60s linear infinite; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: art-pulse 3s ease-in-out infinite alternate; }
+  }
+  @keyframes art-float { from { translate: 0 -5px; } to { translate: 0 5px; } }
+  @keyframes art-dash { to { stroke-dashoffset: -24; } }
+  @keyframes art-spin { to { rotate: 360deg; } }
+  @keyframes art-pulse { to { scale: 1.35; } }
+</style>

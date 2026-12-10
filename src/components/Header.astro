@@ -6,6 +6,7 @@ const current = (href: string) => (path.startsWith(href) ? "page" : undefined);
 <header>
   <a href="/" class="logo" aria-label="FLUID-AI4EOSC, home">
     <img src="/brand/logo.svg" alt="" width="368" height="48" />
+    <img class="neg" src="/brand/logo-neg.svg" alt="" width="368" height="48" />
   </a>
   <nav class="inline" aria-label="Main">
     {nav.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
@@ -18,14 +19,30 @@ const current = (href: string) => (path.startsWith(href) ? "page" : undefined);
   <div class="progress" aria-hidden="true"></div>
 </header>
 <script>
+  // The bar takes the colour of what is behind it: navy over any block marked data-navy. A block that
+  // ends in a wave stops counting where the wave begins.
+  const tint = () => {
+    const header = document.querySelector("header");
+    if (!header) return;
+    const y = header.offsetHeight / 2;
+    const navy = [...document.querySelectorAll("[data-navy]")].some((block) => {
+      const { top, bottom } = block.getBoundingClientRect();
+      const wave = block.querySelector(".wave");
+      return top <= y && (wave ? wave.getBoundingClientRect().top : bottom) > y;
+    });
+    header.classList.toggle("deep", navy);
+  };
+  addEventListener("scroll", tint, { passive: true });
+  addEventListener("resize", tint);
   document.addEventListener("astro:page-load", () => {
     const header = document.querySelector("header")!;
     const menu = document.getElementById("menu")!;
     menu.addEventListener("click", (e) => { if ((e.target as Element).closest("a")) menu.hidePopover(); });
-    // A 1px sentinel instead of a scroll listener.
+    // A 1px sentinel instead of measuring on every scroll.
     const mark = document.body.appendChild(document.createElement("div"));
     mark.style.cssText = "position:absolute;top:0;height:40px;width:1px;pointer-events:none";
     new IntersectionObserver(([e]) => header.classList.toggle("solid", !e.isIntersecting)).observe(mark);
+    tint();
   });
 </script>
 <style>
@@ -46,7 +63,7 @@ const current = (href: string) => (path.startsWith(href) ? "page" : undefined);
   /* the current page sits on a small wave, with no straight line under it, hovered or not */
   .inline a { position: relative; }
   .inline a[aria-current] { color: var(--ocean); font-weight: 400; background: none; }
-  .inline a[aria-current]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -0.35rem; height: 7px; background: var(--teal); -webkit-mask: var(--ripple) repeat-x 0 0 / 22px 7px; mask: var(--ripple) repeat-x 0 0 / 22px 7px; }
+  .inline a[aria-current]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -0.05rem; height: 7px; background: currentColor; -webkit-mask: var(--ripple) repeat-x 0 0 / 22px 7px; mask: var(--ripple) repeat-x 0 0 / 22px 7px; }
   .inline { --ripple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='7'%3E%3Cpath d='M0 3.500Q5.500 0 11 3.500T22 3.500' fill='none' stroke='%23000' stroke-width='1.800'/%3E%3C/svg%3E"); }
   /* hamburger: three bars, the outer two cross into an X while the middle one fades */
   .toggle { display: none; position: relative; width: 2.75rem; height: 2.75rem; margin-right: -0.6rem; background: none; border: 0; color: var(--navy); cursor: pointer; }
@@ -75,7 +92,7 @@ const current = (href: string) => (path.startsWith(href) ? "page" : undefined);
   #menu:popover-open a:nth-child(6) { transition-delay: 0.2s; }
   #menu:popover-open a:nth-child(7) { transition-delay: 0.24s; }
   #menu a[aria-current] { display: flex; align-items: center; gap: 0.75rem; color: var(--ocean); }
-  #menu a[aria-current]::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--teal); }
+  #menu a[aria-current]::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: currentColor; }
   @media (max-width: 70rem) {
     .inline { display: none; }
     .toggle { display: block; }
@@ -83,6 +100,16 @@ const current = (href: string) => (path.startsWith(href) ? "page" : undefined);
     header, header.solid { --bar-h: 3.75rem; height: var(--bar-h); padding-block: 0; }
     .logo img, header.solid .logo img { width: min(165px, 48vw); }
     header:has(#menu:popover-open) { background: var(--ice); border-color: var(--line); }
+  }
+  /* over navy: the bar turns navy too (clear at the very top of a page) and its contents white */
+  .logo .neg { display: none; }
+  header.solid.deep:not(:has(#menu:popover-open)) { background: color-mix(in srgb, var(--navy) 72%, #000); border-color: transparent; }
+  /* the second selector covers an inner page before the script has run */
+  :is(header.deep, :global(body:has(.page-hero)) header:not(.solid)):not(:has(#menu:popover-open)) {
+    .logo img { display: none; }
+    .logo .neg { display: block; }
+    .inline a, .toggle { color: #fff; }
+    .inline a[aria-current] { color: #6fcbf2; }
   }
   /* Reading progress along the header's hairline. */
   .progress { display: none; }

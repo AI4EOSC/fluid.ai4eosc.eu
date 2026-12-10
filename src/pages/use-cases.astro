@@ -7,8 +7,19 @@ const questions = [
   { pillar: "Interoperability", title: "Can data and models be combined?", text: "Across platforms and scientific disciplines, using shared semantics and technical standards." },
   { pillar: "Accessibility", title: "Can a non-specialist run it?", text: "On platforms extended from AI4EOSC, so the effort goes into the science and not into the tooling." },
 ];
-// eight columns, all meeting in the middle
-const streams = Array.from({ length: 8 }, (_, i) => (i + 0.5) * 12.5);
+// placeholder names and descriptions until the real use cases are published; icons are drawn on a 24 × 24 grid
+const cases: [name: string, icon: string, text: string][] = [
+  ["Ocean observation", "M3 8q2.25-3 4.5 0t4.5 0 4.5 0 4.5 0M3 13q2.25-3 4.5 0t4.5 0 4.5 0 4.5 0M3 18q2.25-3 4.5 0t4.5 0 4.5 0 4.5 0", "Combine measurements from buoys, ships and satellites to spot changes in the sea earlier."],
+  ["Bioimaging", "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M12 1v5M12 18v5M1 12h5M18 12h5", "Train models that find and count structures in microscope images, and share them between labs."],
+  ["Volcano monitoring", "M2 20L9 9h6l7 11zM12 6V2M8 6L6 3M16 6l2-3", "Read seismic and gas signals together to flag unusual activity around active volcanoes."],
+  ["Smart agriculture", "M12 21V10M12 14C7 14 4 11 4 6c5 0 8 3 8 8M12 12c0-5 3-8 8-8c0 5-3 8-8 8", "Use field sensors and aerial images to estimate crop health and water needs."],
+  ["Biodiversity", "M12 12C9 4 2 4 3 10c0 3 4 3 9 2c-6 1-7 8-2 8c2 0 2-4 2-8c0 4 0 8 2 8c5 0 4-7-2-8c5 1 9 1 9-2c1-6-6-6-9 2M12 12L9 3M12 12l3-9", "Recognise species from photos and sound recordings to follow how ecosystems change."],
+  ["Climate extremes", "M7 15a4 4 0 0 1 0-8a5.5 5.5 0 0 1 10.500 1.500a3.300 3.300 0 0 1-.500 6.500zM8 18l-1 3M13 18l-1 3M18 18l-1 3", "Join climate records and forecasts to anticipate heatwaves, floods and droughts."],
+  ["Genomics", "M7 2c0 6 10 8 10 10s-10 4-10 10M17 2c0 6-10 8-10 10s10 4 10 10M8.500 5h7M8.500 19h7M10 12h4", "Reuse trained models on new sequence data without rebuilding the analysis each time."],
+  ["Particle physics", "M12 10.500a1.500 1.500 0 1 0 0 3a1.500 1.500 0 1 0 0-3M2 12c0-2.500 4.500-4 10-4s10 1.500 10 4s-4.500 4-10 4S2 14.500 2 12M7 3.300c2.200-1.200 5.700 2 8.500 6.700s3.700 9.500 1.500 10.700s-5.700-2-8.500-6.700S4.800 4.500 7 3.300", "Sort detector events faster, so that rare signals are not lost in the noise."],
+];
+// four streams from each side, all meeting in the middle
+const streams = [12.5, 37.5, 62.5, 87.5].flatMap((y) => [`M0 ${y}C50 ${y} 50 50 50 50`, `M100 ${y}C50 ${y} 50 50 50 50`]);
 ---
 <Layout title="Use cases" description="Eight use cases from European Research Infrastructures validate FLUID-AI4EOSC.">
   <PageHero label="Use cases" facts={[["8", "use cases from Research Infrastructures"], ["3", "questions asked of each one"], ["1", "framework that learns from all"]]} title="Eight real tests" lead="Research Infrastructures bring their own research problems to try Data and Models Liquidity in practice.">
@@ -38,14 +49,27 @@ const streams = Array.from({ length: 8 }, (_, i) => (i + 0.5) * 12.5);
       <h2>Eight streams, one framework</h2>
       <p class="lead">What each use case learns flows back into the Data and Models Liquidity framework, so it works beyond the project.</p>
     </header>
-    <div class="streams" data-reveal aria-hidden="true">
-      <ol>{streams.map((_, i) => <li>0{i + 1}</li>)}</ol>
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none">{streams.map((x) => <path d={`M${x} 0C${x} 60 50 40 50 100`} />)}</svg>
-      <i></i>
+    <div class="streams">
+      <ol class="cases">
+        {cases.map(([name, icon, text], i) => (
+          <li data-reveal style={`--delay:${(i % 4) * 0.08}s`}>
+            <span class="mark">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon} /></svg>
+              <b><span class="sr">Use case </span>0{i + 1}</b>
+            </span>
+            <div>
+              <h3>{name}</h3>
+              <p>{text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <svg class="flow" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{streams.map((d) => <path d={d} />)}</svg>
+      <i aria-hidden="true"></i>
     </div>
     <div class="soon stack" data-reveal>
       <p class="label accent">Coming soon</p>
-      <p>The description of each use case will be published here as the work gets under way.</p>
+      <p>These descriptions are provisional. The final ones will be published here as the work gets under way.</p>
       <p class="actions">
         <a class="btn" href="/contact/">Bring your own</a>
         <a class="arrow" href="/news/">Follow the news</a>
@@ -56,15 +80,31 @@ const streams = Array.from({ length: 8 }, (_, i) => (i + 0.5) * 12.5);
 <style>
   .eight { text-align: center; }
   .eight .lead { margin-inline: auto; }
-  .streams { display: flex; flex-direction: column; align-items: center; margin-top: clamp(3rem, 7vw, 5rem); }
-  .streams ol { display: grid; grid-template-columns: repeat(8, 1fr); width: 100%; margin: 0 0 1rem; padding: 0; list-style: none; font: 400 0.85rem var(--mono); color: var(--teal); }
-  svg { width: 100%; height: clamp(7rem, 18vw, 14rem); fill: none; stroke: var(--teal); stroke-width: 1.5px; }
-  path { vector-effect: non-scaling-stroke; }
-  i { width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--pink); }
-  @media (prefers-reduced-motion: no-preference) {
-    svg { transition: clip-path 1.8s cubic-bezier(0.5, 0, 0.3, 1) 0.2s; }
-    :global(.js) .streams:not(.in) svg { clip-path: inset(0 0 100% 0); }
+  /* phones and tablets: one stream runs down behind the icons and ends in the framework */
+  .streams { position: relative; max-width: 36rem; margin: clamp(3rem, 7vw, 5rem) auto 0; padding-bottom: 3rem; text-align: left; }
+  .streams::before { content: ""; position: absolute; left: 2.25rem; top: 2rem; bottom: 0; border-left: 1.5px solid var(--teal); }
+  .streams > i { position: absolute; left: calc(2.25rem - 6px); bottom: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--pink); }
+  .cases { display: grid; gap: 2rem; margin: 0; padding: 0; list-style: none; }
+  .cases li { display: flex; align-items: center; gap: 1.5rem; }
+  .cases h3 { margin: 0 0 0.35rem; font-size: 1.25rem; line-height: 1.25; }
+  .cases p { margin: 0; font-size: 0.95rem; color: var(--slate); }
+  .mark { position: relative; flex: none; display: grid; place-items: center; width: 4.5rem; aspect-ratio: 1; border: 1.5px solid var(--teal); border-radius: 50%; background: var(--ice); }
+  .mark svg { width: 2.5rem; height: 2.5rem; stroke-width: 1.2px; }
+  .mark b { position: absolute; top: -0.5rem; right: -0.75rem; display: grid; place-items: center; width: 2rem; aspect-ratio: 1; background: var(--pink); color: #fff; font: 700 0.85rem var(--mono); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  svg { fill: none; stroke: var(--teal); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round; }
+  .flow { display: none; }
+  /* wide screens: four on each side, their streams meeting in the middle */
+  @media (min-width: 62rem) {
+    .streams { --mid: clamp(10rem, 22vw, 20rem); max-width: none; padding-bottom: 0; }
+    .streams::before { content: none; }
+    .streams > i { left: calc(50% - 9px); bottom: calc(50% - 9px); width: 18px; height: 18px; }
+    .cases { grid-template-rows: repeat(4, 1fr); grid-template-columns: 1fr 1fr; grid-auto-flow: column; column-gap: var(--mid); row-gap: 0; }
+    .cases li:nth-child(-n + 4) { flex-direction: row-reverse; text-align: right; }
+    .cases li { min-height: 7.5rem; }
+    .flow { display: block; position: absolute; top: 0; left: calc(50% - var(--mid) / 2); width: var(--mid); height: 100%; }
   }
+  path { vector-effect: non-scaling-stroke; }
   .soon { margin-top: 3rem; }
   .soon .actions { justify-content: center; }
 </style>
