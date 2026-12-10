@@ -1,0 +1,129 @@
+---
+// The opening screen: the title above the water, and the challenge under it, rising like a tide.
+import Wave from "../Wave.astro";
+import Emblem from "../Emblem.astro";
+import BrokenFlow from "../BrokenFlow.astro";
+import { home } from "../../lib/content";
+import { rich } from "../../lib/rich";
+const { header, challenge } = home;
+// phones wrap the title in two lines, but never at a hyphen
+const title = rich(header.title).replace(/\S+-\S+/g, '<span class="nowrap">$&</span>');
+---
+<div class="shore">
+<section class="hero">
+    <div class="copy">
+      <p class="label rise" style="--n:0">{header.label}</p>
+      <h1>
+        <span class="line"><span class="rise" style="--n:1" set:html={title} /></span>
+      </h1>
+      <p class="acronym rise" style="--n:2">
+        <span class="hl">F</span>AIR <span class="hl">L</span>iquidity <span class="hl">U</span>nifying <span class="hl">I</span>nteroperable <span class="hl">D</span>ata and <span class="hl">AI</span>
+      </p>
+      <p class="actions rise" style="--n:3">
+        <a class="btn" href="#challenge">{header.button}</a>
+        </p>
+    </div>
+</section>
+
+<div class="tide">
+  <div class="crest"><Wave into="#0b2a4a" /></div>
+  <div class="bar" data-navy>
+    <Emblem />
+    <a class="initiative" href="https://ai4eosc.eu">
+      <img src="/brand/ai4eosc.svg" alt="AI4EOSC Initiative" width="162" height="36" />
+    </a>
+  </div>
+
+  <section class="section challenge" id="challenge" data-navy>
+    <div class="words">
+      <p class="label">{challenge.label}</p>
+      <p class="big" data-reveal set:html={rich(challenge.statement)} />
+      <p class="lead aside" data-reveal>{challenge.text}</p>
+    </div>
+    <BrokenFlow />
+    <Wave into="#eaf5fb" rising />
+  </section>
+</div>
+</div>
+<style>
+  /* Cover, as in the style guide: type in the light area, the wave below, EU emblem bottom left.
+     The cover stays put while the next section, whose top edge is the wave, rises over it like a tide. */
+  .shore { --crest: min(clamp(10rem, 20vw, 19rem), 34svh); --bar: 6.5rem; --cover: 40rem; }
+  .hero { position: sticky; top: min(0px, 100svh - var(--cover)); height: max(100svh, var(--cover)); display: flex; flex-direction: column; justify-content: center; padding: 5.5rem var(--gutter) calc(var(--crest) + var(--bar) - 6.5rem); background: linear-gradient(#d6edfd 0%, #eef8ff 50%, #fff 85%); }
+  .tide { position: relative; z-index: 1; margin-top: calc(-1 * (var(--crest) + var(--bar))); pointer-events: none; }
+  .bar, .challenge { pointer-events: auto; }
+  .crest { position: relative; height: var(--crest); pointer-events: none; }
+  .crest :global(.wave) { bottom: -1px; height: 100%; transform-origin: bottom; }
+  /* the 3px overlap hides the hairline that two abutting edges leave at fractional zoom levels */
+  .bar { position: relative; z-index: 1; margin-top: -3px; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: var(--bar); padding: 0 var(--gutter) 1.25rem; background: var(--navy); }
+  /* the whole mark in white on navy */
+  .initiative img { display: block; height: clamp(1.75rem, 2.6vw, 2.25rem); width: auto; filter: brightness(0) invert(1); }
+  /* centred composition: the one-line title sits in the middle, with air on both sides */
+  .copy { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .copy h1 { margin: 1.75rem 0; font-size: min(var(--display), 16vh); }
+  .line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+  .line > span { display: block; }
+  /* phones wrap to two lines, but never at the hyphen */
+  .line :global(.nowrap) { white-space: nowrap; }
+  .acronym { font-size: clamp(1.3rem, 2.3vw, 2.1rem); line-height: 1.35; color: var(--slate); max-width: 30em; text-wrap: balance; }
+  .copy .actions { margin-top: 2.75rem; justify-content: center; }
+  @media (max-width: 26rem) { .copy :global(.label) { letter-spacing: 0.08em; } }
+
+  @media (max-width: 40rem) {
+    .copy h1 { font-size: var(--display); }
+    .shore { --crest: 20svh; --bar: 6.5rem; }
+  }
+  /* short landscape screens: a shallower sea so the buttons stay dry */
+  @media (min-width: 40rem) and (max-height: 46rem) {
+    .shore { --crest: 23svh; --bar: 5.5rem; --cover: 38rem; }
+    .copy h1 { font-size: min(var(--display), 14vh); }
+  }
+
+  /* under water; a second, lighter tide surfaces into the next section */
+  .challenge { display: grid; gap: 2.5rem; align-content: center; min-height: 100svh; padding-bottom: calc(min(clamp(10rem, 20vw, 19rem), 34svh) + var(--space)); background: var(--navy); overflow: hidden; }
+  .words { display: grid; gap: 2.5rem; }
+  .challenge > .words, .challenge > :global(figure) { position: relative; z-index: 1; }
+  /* covers the hairline that fractional screen scaling can leave under the wave */
+  .challenge::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: var(--ice); }
+  .challenge :global(.wave) { bottom: -1px; height: min(clamp(10rem, 20vw, 19rem), 34svh); }
+  @media (min-width: 62rem) {
+    .challenge { grid-template-columns: 1fr 1fr; column-gap: 5vw; align-items: center; }
+  }
+  .big { font-size: clamp(1.6rem, 3.2vw, 3.25rem); line-height: 1.2; letter-spacing: -0.025em; color: #fff; max-width: 18em; }
+  .big :global(em) { font-style: normal; color: var(--teal); }
+  .aside { max-width: 36em; color: var(--line); }
+
+  /* Scroll-driven motion: progressive enhancement, static where unsupported. */
+  @media (prefers-reduced-motion: no-preference) {
+    /* entrance: each line surfaces in turn */
+    .rise { animation: rise 1.1s var(--ease) calc(var(--n) * 0.12s) backwards; }
+    @supports (animation-timeline: view()) {
+      .copy { animation-name: lift; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: scroll(); animation-range: 0 75vh; transform-origin: center; }
+      .crest :global(.wave) { animation-name: swell-up; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: scroll(); animation-range: 0 80vh; }
+    }
+  }
+  @keyframes rise { from { opacity: 0; translate: 0 100%; } }
+  .actions.rise, .acronym.rise, p.label.rise { animation-name: surface; }
+  @keyframes surface { from { opacity: 0; translate: 0 1.5rem; } }
+  /* what stays behind the wave goes out of focus */
+  @keyframes lift {
+    60% { filter: blur(10px); opacity: 0.7; }
+    to { translate: 0 -3rem; scale: 0.94; opacity: 0; filter: blur(18px); }
+  }
+  /* the crest builds as the tide comes in */
+  @keyframes swell-up { 50% { scale: 1 1.3; } }
+  /* on phones the initiative mark gives way, so "Funded by" keeps its two lines */
+  @media (max-width: 40rem) {
+    .initiative img { height: 1.2rem; }
+    .bar :global(.emblem) { gap: 0.55rem; font-size: 0.72rem; }
+    .bar :global(.emblem img) { width: 48px; height: auto; }
+  }
+  /* the narrowest phones */
+  @media (max-width: 23rem) {
+    .initiative img { height: 1.05rem; }
+    .bar { gap: 0.75rem; }
+    .bar :global(*) { white-space: nowrap; }
+    .copy .actions { margin-top: 1.5rem; }
+    .copy h1 { margin-block: 1.25rem; }
+  }
+</style>

@@ -1,3 +1,7 @@
+---
+import { partners, useCases } from "../lib/content";
+const countries = new Set(partners.map((p) => p.country)).size;
+---
   <section class="section figures">
     <header class="stack">
       <p class="label">The project</p>
@@ -7,8 +11,8 @@
     <dl>
       <div data-reveal style="--delay:0.00s"><dt class="label accent">EU contribution</dt><dd><b>€<span data-count>7.5</span>M</b>Horizon Europe Research and Innovation Action</dd></div>
       <div data-reveal style="--delay:0.15s"><dt class="label">Months</dt><dd><b><span data-count>36</span></b>October 2026 to September 2029</dd></div>
-      <div data-reveal style="--delay:0.30s"><dt class="label">Partners</dt><dd><b><span data-count>28</span></b>organisations in 12 countries</dd></div>
-      <div data-reveal style="--delay:0.45s"><dt class="label">Use cases</dt><dd><b><span data-count>8</span></b><a class="arrow" href="/use-cases/">with Research Infrastructures</a></dd></div>
+      <div data-reveal style="--delay:0.30s"><dt class="label">Partners</dt><dd><b><span data-count>{partners.length}</span></b>organisations in {countries} countries</dd></div>
+      <div data-reveal style="--delay:0.45s"><dt class="label">Use cases</dt><dd><b><span data-count>{useCases.length}</span></b><a class="arrow" href="/use-cases/">with Research Infrastructures</a></dd></div>
     </dl>
   </section>
 

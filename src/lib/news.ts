@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from "astro:content";
+import { words } from "./words";
 
 export type Story = CollectionEntry<"news">;
 export const getNews = async () => (await getCollection("news")).sort((a, b) => +b.data.date - +a.data.date);
@@ -15,3 +16,7 @@ export function calendarUrl({ data, id }: Story) {
 }
 export const eventTime = ({ eventStart, eventEnd }: Story["data"]) =>
   eventStart && [eventStart, eventEnd].filter((d) => !!d).map((d) => d.toISOString().slice(11, 16)).join(" - ") + " UTC";
+
+// everything a story can be found by: its words and its date, written out (14 October 2026) or in numbers
+export const searchText = ({ data, body }: Story) =>
+  " " + [...new Set(words(`${data.title} ${data.excerpt} ${data.type} ${longDate(data.date)} ${data.date.toISOString().slice(0, 10)} ${body ?? ""}`))].join(" ");

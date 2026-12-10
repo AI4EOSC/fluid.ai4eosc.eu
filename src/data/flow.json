@@ -1,0 +1,22 @@
+[
+  {
+    "icon": "data",
+    "title": "FAIR data",
+    "text": "Discoverable datasets from EOSC repositories."
+  },
+  {
+    "icon": "standard",
+    "title": "AI-ready",
+    "text": "Data and models described with shared standards."
+  },
+  {
+    "icon": "connected",
+    "title": "Integrate",
+    "text": "Interoperable tools and platforms connect them."
+  },
+  {
+    "icon": "flask",
+    "title": "Validate",
+    "text": "Eight use cases from Research Infrastructures."
+  }
+]

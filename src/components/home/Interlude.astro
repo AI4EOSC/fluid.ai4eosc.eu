@@ -1,0 +1,50 @@
+---
+// A dark pause between two light stretches: the sentence lights up as you scroll, then names the gaps.
+// The words between *asterisks* are highlighted.
+import Wave from "../Wave.astro";
+import { home, pillars } from "../../lib/content";
+let marked = false;
+const words = home.why.split(" ").map((raw) => {
+  const key = marked || raw.startsWith("*");
+  marked = key && !raw.slice(1).includes("*");
+  return { text: raw.replaceAll("*", ""), key };
+});
+---
+<div class="interlude">
+  <div class="crest-in"><Wave into="#0b2a4a" /></div>
+  <section class="why" data-navy>
+    <div class="pin">
+      <p>{words.map((word, i) => [
+      <span class:list={["word", { key: word.key }]} style={`--i:${i}`}>{word.text}</span>, " ",
+    ])}</p>
+    <ul>{pillars.map((p, i) => <li style={`--i:${i}`}>{p.gap}</li>)}</ul>
+    </div>
+  </section>
+  <div class="crest-out"><Wave into="#eaf5fb" rising /></div>
+</div>
+<style>
+  .interlude { --sea: min(clamp(10rem, 20vw, 19rem), 34svh); }
+  .crest-in, .crest-out { position: relative; height: var(--sea); overflow: hidden; }
+  .crest-in { background: var(--ice); }
+  /* the 3px overlaps hide the hairlines that fractional screen scaling can leave */
+  .crest-in :global(.wave), .crest-out :global(.wave) { bottom: -1px; height: 100%; }
+  .why { position: relative; margin-block: -3px; background: var(--navy); }
+  .pin { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: clamp(2.5rem, 7vh, 4.5rem); padding: 3rem var(--gutter); text-align: center; }
+  .pin p { max-width: 20em; font-size: clamp(1.75rem, 3.6vw, 3.5rem); line-height: 1.25; color: #fff; }
+  .pin .key { color: var(--teal); }
+  .pin ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem clamp(1.5rem, 5vw, 4.5rem); margin: 0; padding: 0; list-style: none; }
+  .pin li { display: flex; align-items: center; gap: 0.75rem; font-family: var(--mono); font-size: 0.9rem; letter-spacing: 0.18em; text-transform: uppercase; color: #fff; }
+  .pin li::before { content: "×"; font-size: 1.6rem; line-height: 1; color: var(--pink); }
+  /* longhands on purpose: the minifier breaks the shorthand with animation-timeline */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .why { height: 230svh; view-timeline: --why block; }
+      .pin { position: sticky; top: 0; height: 100svh; }
+      .pin .word, .pin li { animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --why; }
+      .pin .word { animation-name: light; animation-range: contain calc(var(--i) * 3%) contain calc(var(--i) * 3% + 8%); }
+      .pin li { animation-name: arrive; animation-range: contain calc(62% + var(--i) * 8%) contain calc(72% + var(--i) * 8%); }
+    }
+  }
+  @keyframes light { from { opacity: 0.14; } }
+  @keyframes arrive { from { opacity: 0; translate: 0 1.5rem; } }
+</style>

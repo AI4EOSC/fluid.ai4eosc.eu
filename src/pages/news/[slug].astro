@@ -41,7 +41,7 @@ const upcoming = data.type === "Event" && data.date.toISOString().slice(0, 10) >
       <p class="share">
         {upcoming && <a href={calendarUrl(story)} target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>}
         <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} target="_blank" rel="noopener noreferrer">Share on LinkedIn</a>
-        <button type="button" data-copy={url}>Copy link</button>
+        <button type="button" data-copy={url} data-copied="Link copied">Copy link</button>
       </p>
     </aside>
     <article>
@@ -56,21 +56,12 @@ const upcoming = data.type === "Event" && data.date.toISOString().slice(0, 10) >
         <p class="label">More news</p>
         <a class="arrow" href="/news/">All news</a>
       </div>
-      <ul class="grid">
+      <ul class="stories">
         {related.map((s) => <li data-reveal><NewsCard story={s} /></li>)}
       </ul>
     </section>
   )}
 </Layout>
-<script>
-  document.addEventListener("astro:page-load", () => {
-    const button = document.querySelector<HTMLButtonElement>(".share button[data-copy]");
-    button?.addEventListener("click", async () => {
-      await navigator.clipboard.writeText(button.dataset.copy!);
-      button.textContent = "Link copied";
-    });
-  });
-</script>
 <style>
   .head { position: relative; --crest: min(clamp(7rem, 14vw, 13rem), 24svh); padding: 8.5rem var(--gutter) calc(var(--crest) + 1.5rem); background: linear-gradient(var(--navy) calc(100% - 4px), #fff 0); }
   .copy { position: relative; z-index: 1; align-items: flex-start; max-width: 60rem; }
@@ -91,6 +82,7 @@ const upcoming = data.type === "Event" && data.date.toISOString().slice(0, 10) >
   .share a:hover, .share button:hover { color: var(--ocean); }
 
   article { max-width: 42rem; font-size: var(--lead); line-height: 1.7; }
+  article :global(p), article :global(li) { text-align: justify; hyphens: auto; }
   .cover { display: block; width: 100%; margin-bottom: 2.5rem; }
   article :global(h2) { font-size: var(--h3); margin: 3rem 0 1.25rem; }
   article :global(h2:first-child) { margin-top: 0; }
@@ -111,6 +103,6 @@ const upcoming = data.type === "Event" && data.date.toISOString().slice(0, 10) >
   }
 
   .more { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem; }
-  .grid { display: grid; gap: 3rem 3vw; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); margin: 2.5rem 0 0; padding: 0; list-style: none; }
+  .stories { margin-top: 2.5rem; }
   .ice :global(.media) { background: #fff; }
 </style>

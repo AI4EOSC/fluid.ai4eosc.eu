@@ -2,29 +2,18 @@
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
 import PillarFigure from "../components/PillarFigure.astro";
-const questions = [
-  { pillar: "Skills", title: "Can a research team learn to do it?", text: "With the support and training of the EOSC AI/ML Competence Centre, without building that knowledge from zero." },
-  { pillar: "Interoperability", title: "Can data and models be combined?", text: "Across platforms and scientific disciplines, using shared semantics and technical standards." },
-  { pillar: "Accessibility", title: "Can a non-specialist run it?", text: "On platforms extended from AI4EOSC, so the effort goes into the science and not into the tooling." },
-];
-// placeholder names and descriptions until the real use cases are published; icons are drawn on a 24 × 24 grid
-const cases: [name: string, icon: string, text: string][] = [
-  ["Ocean observation", "M3 8q2.25-3 4.5 0t4.5 0 4.5 0 4.5 0M3 13q2.25-3 4.5 0t4.5 0 4.5 0 4.5 0M3 18q2.25-3 4.5 0t4.5 0 4.5 0 4.5 0", "Combine measurements from buoys, ships and satellites to spot changes in the sea earlier."],
-  ["Bioimaging", "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M12 1v5M12 18v5M1 12h5M18 12h5", "Train models that find and count structures in microscope images, and share them between labs."],
-  ["Volcano monitoring", "M2 20L9 9h6l7 11zM12 6V2M8 6L6 3M16 6l2-3", "Read seismic and gas signals together to flag unusual activity around active volcanoes."],
-  ["Smart agriculture", "M12 21V10M12 14C7 14 4 11 4 6c5 0 8 3 8 8M12 12c0-5 3-8 8-8c0 5-3 8-8 8", "Use field sensors and aerial images to estimate crop health and water needs."],
-  ["Biodiversity", "M12 12C9 4 2 4 3 10c0 3 4 3 9 2c-6 1-7 8-2 8c2 0 2-4 2-8c0 4 0 8 2 8c5 0 4-7-2-8c5 1 9 1 9-2c1-6-6-6-9 2M12 12L9 3M12 12l3-9", "Recognise species from photos and sound recordings to follow how ecosystems change."],
-  ["Climate extremes", "M7 15a4 4 0 0 1 0-8a5.5 5.5 0 0 1 10.500 1.500a3.300 3.300 0 0 1-.500 6.500zM8 18l-1 3M13 18l-1 3M18 18l-1 3", "Join climate records and forecasts to anticipate heatwaves, floods and droughts."],
-  ["Genomics", "M7 2c0 6 10 8 10 10s-10 4-10 10M17 2c0 6-10 8-10 10s10 4 10 10M8.500 5h7M8.500 19h7M10 12h4", "Reuse trained models on new sequence data without rebuilding the analysis each time."],
-  ["Particle physics", "M12 10.500a1.500 1.500 0 1 0 0 3a1.500 1.500 0 1 0 0-3M2 12c0-2.500 4.500-4 10-4s10 1.500 10 4s-4.500 4-10 4S2 14.500 2 12M7 3.300c2.200-1.200 5.700 2 8.500 6.700s3.700 9.500 1.500 10.700s-5.700-2-8.500-6.700S4.800 4.500 7 3.300", "Sort detector events faster, so that rare signals are not lost in the noise."],
-];
-// four streams from each side, all meeting in the middle
-const streams = [12.5, 37.5, 62.5, 87.5].flatMap((y) => [`M0 ${y}C50 ${y} 50 50 50 50`, `M100 ${y}C50 ${y} 50 50 50 50`]);
+import { useCases, useCasesPage } from "../lib/content";
+import { useCaseIcons } from "../lib/icons";
+
+// the cases split in two columns, and one stream from each runs to the middle
+const rows = Math.ceil(useCases.length / 2);
+const streams = useCases.map((_, i) => {
+  const y = ((i % rows) + 0.5) * (100 / rows);
+  return `M${i < rows ? 0 : 100} ${y}C50 ${y} 50 50 50 50`;
+});
 ---
-<Layout title="Use cases" description="Eight use cases from European Research Infrastructures validate FLUID-AI4EOSC.">
-  <PageHero label="Use cases" facts={[["8", "use cases from Research Infrastructures"], ["3", "questions asked of each one"], ["1", "framework that learns from all"]]} title="Eight real tests" lead="Research Infrastructures bring their own research problems to try Data and Models Liquidity in practice.">
-    Each one starts with different data and asks the same thing: can it be <em>found, combined and reused</em> without writing everything from scratch?
-  </PageHero>
+<Layout title={useCasesPage.title} description={useCasesPage.description}>
+  <PageHero {...useCasesPage.header} />
 
   <section class="section split">
     <div class="pin stack">
@@ -32,7 +21,7 @@ const streams = [12.5, 37.5, 62.5, 87.5].flatMap((y) => [`M0 ${y}C50 ${y} 50 50 
       <h2>Three questions for every use case</h2>
     </div>
     <ol class="rows">
-      {questions.map((q, i) => (
+      {useCasesPage.questions.map((q, i) => (
         <li class="stack" data-reveal>
           <PillarFigure kind={i} />
           <p class="label">{q.pillar}</p>
@@ -46,16 +35,16 @@ const streams = [12.5, 37.5, 62.5, 87.5].flatMap((y) => [`M0 ${y}C50 ${y} 50 50 
   <section class="section ice eight">
     <header class="stack" data-reveal>
       <p class="label">Validation</p>
-      <h2>Eight streams, one framework</h2>
-      <p class="lead">What each use case learns flows back into the Data and Models Liquidity framework, so it works beyond the project.</p>
+      <h2>{useCasesPage.validation.title}</h2>
+      <p class="lead">{useCasesPage.validation.text}</p>
     </header>
-    <div class="streams">
+    <div class="streams" style={`--rows:${rows}`}>
       <ol class="cases">
-        {cases.map(([name, icon, text], i) => (
-          <li data-reveal style={`--delay:${(i % 4) * 0.08}s`}>
+        {useCases.map(({ name, icon, text }, i) => (
+          <li data-reveal class:list={{ left: i < rows }} style={`--delay:${(i % rows) * 0.08}s`}>
             <span class="mark">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon} /></svg>
-              <b><span class="sr">Use case </span>0{i + 1}</b>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={useCaseIcons[icon]} /></svg>
+              <b><span class="sr">Use case </span>{String(i + 1).padStart(2, "0")}</b>
             </span>
             <div>
               <h3>{name}</h3>
@@ -69,7 +58,7 @@ const streams = [12.5, 37.5, 62.5, 87.5].flatMap((y) => [`M0 ${y}C50 ${y} 50 50 
     </div>
     <div class="soon stack" data-reveal>
       <p class="label accent">Coming soon</p>
-      <p>These descriptions are provisional. The final ones will be published here as the work gets under way.</p>
+      {useCasesPage.validation.note && <p>{useCasesPage.validation.note}</p>}
       <p class="actions">
         <a class="btn" href="/contact/">Bring your own</a>
         <a class="arrow" href="/news/">Follow the news</a>
@@ -88,8 +77,14 @@ const streams = [12.5, 37.5, 62.5, 87.5].flatMap((y) => [`M0 ${y}C50 ${y} 50 50 
   .cases li { display: flex; align-items: center; gap: 1.5rem; }
   .cases h3 { margin: 0 0 0.35rem; font-size: 1.25rem; line-height: 1.25; }
   .cases p { margin: 0; font-size: 0.95rem; color: var(--slate); }
-  .mark { position: relative; flex: none; display: grid; place-items: center; width: 4.5rem; aspect-ratio: 1; border: 1.5px solid var(--teal); border-radius: 50%; background: var(--ice); }
-  .mark svg { width: 2.5rem; height: 2.5rem; stroke-width: 1.2px; }
+  .mark { position: relative; flex: none; display: grid; place-items: center; width: 4.5rem; aspect-ratio: 1; border: 1.5px solid var(--teal); border-radius: 50%; background: var(--ice); transition: background 0.35s, border-color 0.35s, scale 0.4s var(--ease), box-shadow 0.4s; }
+  .mark svg { width: 2.5rem; height: 2.5rem; stroke-width: 1.2px; transition: stroke 0.35s; }
+  .cases li:hover .mark { background: var(--navy); border-color: var(--navy); scale: 1.08; box-shadow: 0 0 0 8px rgb(30 154 160 / 0.14); }
+  .cases li:hover svg { stroke: #fff; }
+  /* the point where the streams meet gives off rings */
+  .streams > i::after { content: ""; position: absolute; inset: 0; border: 1.5px solid var(--pink); border-radius: 50%; opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) { .streams > i::after { animation: meet 2.4s ease-out infinite; } }
+  @keyframes meet { from { opacity: 0.9; } 70%, to { opacity: 0; scale: 3.5; } }
   .mark b { position: absolute; top: -0.5rem; right: -0.75rem; display: grid; place-items: center; width: 2rem; aspect-ratio: 1; background: var(--pink); color: #fff; font: 700 0.85rem var(--mono); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   svg { fill: none; stroke: var(--teal); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round; }
@@ -99,8 +94,8 @@ const streams = [12.5, 37.5, 62.5, 87.5].flatMap((y) => [`M0 ${y}C50 ${y} 50 50 
     .streams { --mid: clamp(10rem, 22vw, 20rem); max-width: none; padding-bottom: 0; }
     .streams::before { content: none; }
     .streams > i { left: calc(50% - 9px); bottom: calc(50% - 9px); width: 18px; height: 18px; }
-    .cases { grid-template-rows: repeat(4, 1fr); grid-template-columns: 1fr 1fr; grid-auto-flow: column; column-gap: var(--mid); row-gap: 0; }
-    .cases li:nth-child(-n + 4) { flex-direction: row-reverse; text-align: right; }
+    .cases { grid-template-rows: repeat(var(--rows), 1fr); grid-template-columns: 1fr 1fr; grid-auto-flow: column; column-gap: var(--mid); row-gap: 0; }
+    .cases li.left { flex-direction: row-reverse; text-align: right; }
     .cases li { min-height: 7.5rem; }
     .flow { display: block; position: absolute; top: 0; left: calc(50% - var(--mid) / 2); width: var(--mid); height: 100%; }
   }

@@ -3,17 +3,12 @@
 import { readFileSync } from "node:fs";
 import satori from "satori";
 import sharp from "sharp";
+import { home, pagesByPath } from "./content";
 
 // one per page, keyed by its address without slashes; stories get theirs from their own title
-export const ogPages: Record<string, [label: string, title: string]> = {
-  home: ["Horizon Europe · 2026–2029", "Making EOSC AI-ready"],
-  project: ["The project", "From FAIR to AI-ready"],
-  "use-cases": ["Use cases", "Eight real tests"],
-  consortium: ["Consortium", "28 partners, 12 countries"],
-  news: ["News and events", "Where we have been"],
-  resources: ["Resources", "Press and project kit"],
-  contact: ["Contact", "Talk to us"],
-};
+export const ogPages = Object.fromEntries(
+  Object.entries({ home, ...pagesByPath }).map(([path, { header }]) => [path, [header.label, header.title] as const]),
+);
 
 const file = (path: string) => readFileSync(path);
 const font = (name: string, id: string, weight: 300 | 400 | 700) =>

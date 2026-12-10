@@ -1,0 +1,54 @@
+{
+  "description": "FLUID-AI4EOSC makes the European Open Science Cloud AI-ready: data, models and platforms that can be found, combined and reused quickly and easily.",
+  "header": {
+    "label": "Horizon Europe · 2026–2029",
+    "title": "Making EOSC AI-ready",
+    "button": "Explore the project"
+  },
+  "challenge": {
+    "label": "The challenge",
+    "statement": "FAIR data is findable in EOSC. Turning it into trained, *reusable AI models* still means custom code and scattered tools.",
+    "text": "FLUID-AI4EOSC addresses the lack of interoperability between data, AI/ML models and solutions within the European Open Science Cloud."
+  },
+  "liquidity": [
+    {
+      "label": "FAIR",
+      "title": "FAIR is necessary.",
+      "text": "Findable, Accessible, Interoperable, Reusable: the principles that made research data shareable across Europe."
+    },
+    {
+      "label": "Reusable?",
+      "title": "It tells us if an asset can be reused.",
+      "text": "It does not tell us how much work that reuse takes, and AI asks much more of data and models: structured, annotated and ready for AI/ML workflows."
+    },
+    {
+      "label": "+ Liquidity",
+      "title": "Liquidity tells us how easy it is.",
+      "text": "FLUID-AI4EOSC introduces Data and Models Liquidity, building on and extending FAIR to meet the demands of AI-ready data and models."
+    },
+    {
+      "label": "In practice",
+      "title": "Found, combined, reused.",
+      "text": "Liquid data, models and platforms can be found, combined and reused quickly and easily, across platforms and scientific disciplines."
+    }
+  ],
+  "why": "Liquidity does not happen by itself. *Three things* stand in the way, and the project takes on each one.",
+  "vision": "An AI-ready EOSC, where data and models flow as freely as ideas.",
+  "consortium": {
+    "title": "{partners} partners, one flow",
+    "text": "Research centres, universities, Research Infrastructures and companies from {countries} countries."
+  },
+  "closing": {
+    "label": "Use cases",
+    "title": "See it on real science.",
+    "text": "Eight use cases from European Research Infrastructures put Data and Models Liquidity to the test.",
+    "button": {
+      "label": "Explore the use cases",
+      "href": "/use-cases/"
+    },
+    "more": {
+      "label": "How the project works",
+      "href": "/project/"
+    }
+  }
+}

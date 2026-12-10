@@ -1,0 +1,22 @@
+---
+// The logos of the whole consortium, with a way into its page.
+import Logos from "../Logos.astro";
+import { home } from "../../lib/content";
+---
+<section class="section consortium">
+  <header class="stack" data-reveal>
+    <p class="label">The consortium</p>
+    <h2>{home.consortium.title}</h2>
+    <p class="lead">{home.consortium.text}</p>
+  </header>
+  <Logos />
+  <p class="more"><a class="arrow" href="/consortium/">Meet the consortium</a></p>
+</section>
+<style>
+  .consortium { padding-block: calc(var(--space) * 0.45) calc(var(--space) * 0.6); }
+  /* the line to the collaborations starts right under the link */
+  .section.consortium { padding-bottom: 2.5rem; }
+  .consortium header { align-items: center; text-align: center; margin-bottom: clamp(3rem, 6vw, 5rem); }
+  .consortium header .lead { margin-inline: auto; }
+  .consortium .more { margin-top: clamp(3rem, 6vw, 4.5rem); text-align: center; }
+</style>

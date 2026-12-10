@@ -1,0 +1,44 @@
+{
+  "title": "Resources",
+  "description": "Logo, project description, funding acknowledgement and results of FLUID-AI4EOSC.",
+  "header": {
+    "label": "Resources",
+    "title": "Press and project kit",
+    "lead": "The logo, ready-made texts and, as they are released, the project's deliverables and publications.",
+    "intro": "Writing about the project? Take the *logo, the description and the grant number* from here and you are done.",
+    "facts": [
+      {
+        "value": "Logo",
+        "text": "colour and negative, plus the full set"
+      },
+      {
+        "value": "Texts",
+        "text": "description and funding line, ready to paste"
+      },
+      {
+        "value": "{grant}",
+        "text": "grant agreement number"
+      }
+    ]
+  },
+  "texts": [
+    {
+      "title": "Describing the project",
+      "text": "FLUID-AI4EOSC (FAIR Liquidity Unifying Interoperable Data and AI) is a Horizon Europe project (grant agreement {grant}) that makes the European Open Science Cloud AI-ready. Building on the FAIR principles, it adds liquidity: data, models and platforms that can be found, combined and reused quickly and easily for AI. Over 36 months (October 2026 – September 2029), {partners} partners from {countries} countries, coordinated by CSIC, work with eight use cases from Research Infrastructures."
+    },
+    {
+      "title": "Acknowledging the funding",
+      "text": "FLUID-AI4EOSC (FAIR Liquidity Unifying Interoperable Data and AI) has received funding from the European Union's Horizon Europe programme under grant agreement No. {grant}."
+    }
+  ],
+  "results": "The project runs until September 2029. Public deliverables and publications will be listed here as they are released.",
+  "closing": {
+    "label": "Background",
+    "title": "The story behind the logo.",
+    "text": "What Data and Models Liquidity means and how the project intends to get there.",
+    "button": {
+      "label": "Read about the project",
+      "href": "/project/"
+    }
+  }
+}

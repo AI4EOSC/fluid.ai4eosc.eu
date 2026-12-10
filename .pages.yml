@@ -1,0 +1,1255 @@
+# Configuration for Pages CMS (https://pagescms.org): the forms an editor sees at app.pagescms.org.
+# The shape of the data is checked again at build time in src/lib/content.ts and src/content.config.ts:
+# a field added here has to be added there too. In any text of src/data you can write
+# {partners}, {countries}, {useCases} or {grant}, and the current value is filled in.
+
+media:
+  - name: news
+    label: News pictures
+    input: public/news
+    output: /news
+    extensions:
+      - png
+      - jpg
+      - jpeg
+      - webp
+    rename: safe
+  - name: partners
+    label: Partner logos
+    input: src/assets/partners
+    output: /src/assets/partners
+    extensions:
+      - png
+      - jpg
+      - jpeg
+      - webp
+    rename: safe
+  - name: collaborations
+    label: Collaboration logos
+    input: src/assets/collab
+    output: /src/assets/collab
+    extensions:
+      - png
+      - jpg
+      - jpeg
+      - webp
+    rename: safe
+settings:
+  content:
+    merge: true
+content:
+  - name: news
+    label: News and events
+    type: collection
+    path: src/content/news
+    filename: '{primary}.md'
+    exclude:
+      - _template.md
+    view:
+      fields:
+        - title
+        - type
+        - date
+      primary: title
+      sort:
+        - date
+        - title
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: type
+        label: Type
+        type: select
+        required: true
+        options:
+          values:
+            - News
+            - Event
+            - Video
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+        description: For an event, the day it happens. Events from today on are shown at the top.
+      - name: excerpt
+        label: Summary
+        type: text
+        required: true
+        description: One or two sentences.
+      - name: externalUrl
+        label: Link to another site
+        type: string
+        description: Fill in only if the story lives elsewhere (or is a YouTube video). Leave empty to write it
+          here.
+      - name: image
+        label: Picture
+        type: image
+        options:
+          media: news
+      - name: eventStart
+        label: Event starts (UTC)
+        type: date
+        default: ''
+        options:
+          time: true
+          format: yyyy-MM-dd'T'HH:mm:ss'Z'
+      - name: eventEnd
+        label: Event ends (UTC)
+        type: date
+        default: ''
+        options:
+          time: true
+          format: yyyy-MM-dd'T'HH:mm:ss'Z'
+      - name: body
+        label: Text of the story
+        type: rich-text
+  - name: pages
+    label: Pages
+    type: group
+    items:
+      - name: home
+        label: Home
+        type: file
+        path: src/data/pages/home.json
+        format: json
+        fields:
+          - name: description
+            label: Description for search engines
+            type: text
+            required: true
+          - name: header
+            label: Cover
+            type: object
+            required: true
+            fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: button
+                label: Button
+                type: string
+                required: true
+          - name: challenge
+            label: The challenge
+            type: object
+            required: true
+            fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
+              - name: statement
+                label: Big sentence
+                type: text
+                required: true
+                description: Put *asterisks* around words to highlight them.
+              - name: text
+                label: Text
+                type: text
+                required: true
+          - name: liquidity
+            label: From FAIR to Liquidity (four steps)
+            type: object
+            required: true
+            fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+                required: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{fields.title}'
+              min: 4
+              max: 4
+          - name: why
+            label: 'Dark pause: the sentence'
+            type: text
+            required: true
+            description: Put *asterisks* around words to highlight them.
+          - name: vision
+            label: Where it all leads
+            type: text
+            required: true
+          - name: consortium
+            label: Consortium section
+            type: object
+            required: true
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+                required: true
+          - name: closing
+            label: Closing block (above the footer)
+            type: object
+            fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+                required: true
+              - name: button
+                label: Button
+                type: object
+                required: true
+                fields:
+                  - name: label
+                    label: Text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Address
+                    type: string
+                    required: true
+                    description: A page of this site, like /news/, or a full https:// address.
+              - name: more
+                label: Second link (optional)
+                type: object
+                fields:
+                  - name: label
+                    label: Text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Address
+                    type: string
+                    required: true
+                    description: A page of this site, like /news/, or a full https:// address.
+      - name: project
+        label: The project
+        type: file
+        path: src/data/pages/project.json
+        format: json
+        fields:
+          - name: title
+            label: Name of the page (browser tab)
+            type: string
+            required: true
+          - name: description
+            label: Description for search engines
+            type: text
+            required: true
+          - name: header
+            label: Opening of the page
+            type: object
+            required: true
+            fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: lead
+                label: Text under the title
+                type: text
+                required: true
+              - name: intro
+                label: Introduction below the waves
+                type: text
+                required: true
+                description: Put *asterisks* around words to highlight them. A link is written [like this](/news/).
+              - name: facts
+                label: Key figures beside the introduction
+                type: object
+                fields:
+                  - name: value
+                    label: Figure
+                    type: string
+                    required: true
+                  - name: text
+                    label: What it is
+                    type: string
+                    required: true
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: '{fields.value}'
+          - name: ambition
+            label: Ambition
+            type: object
+            required: true
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: paragraphs
+                label: Paragraphs
+                type: text
+                required: true
+                list: true
+          - name: keyFacts
+            label: 'Fact sheet: the big figures'
+            type: object
+            fields:
+              - name: value
+                label: Figure
+                type: string
+                required: true
+              - name: text
+                label: What it is
+                type: string
+                required: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{fields.value}'
+          - name: facts
+            label: 'Fact sheet: the rest'
+            type: object
+            required: true
+            fields:
+              - name: label
+                label: Name
+                type: string
+                required: true
+              - name: value
+                label: Value
+                type: text
+                required: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{fields.label}'
+          - name: closing
+            label: Closing block (above the footer)
+            type: object
+            fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+                required: true
+              - name: button
+                label: Button
+                type: object
+                required: true
+                fields:
+                  - name: label
+                    label: Text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Address
+                    type: string
+                    required: true
+                    description: A page of this site, like /news/, or a full https:// address.
+              - name: more
+                label: Second link (optional)
+                type: object
+                fields:
+                  - name: label
+                    label: Text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Address
+                    type: string
+                    required: true
+                    description: A page of this site, like /news/, or a full https:// address.
+      - name: use-cases-page
+        label: Use cases (page texts)
+        type: file
+        path: src/data/pages/use-cases.json
+        format: json
+        fields:
+          - name: title
+            label: Name of the page (browser tab)
+            type: string
+            required: true
+          - name: description
+            label: Description for search engines
+            type: text
+            required: true
+          - name: header
+            label: Opening of the page
+            type: object
+            required: true
+            fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: lead
+                label: Text under the title
+                type: text
+                required: true
+              - name: intro
+                label: Introduction below the waves
+                type: text
+                required: true
+                description: Put *asterisks* around words to highlight them. A link is written [like this](/news/).
+              - name: facts
+                label: Key figures beside the introduction
+                type: object
+                fields:
+                  - name: value
+                    label: Figure
+                    type: string
+                    required: true
+                  - name: text
+                    label: What it is
+                    type: string
+                    required: true
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: '{fields.value}'
+          - name: questions
+            label: Three questions
+            type: object
+            required: true
+            fields:
+              - name: pillar
+                label: Pillar
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+                required: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{fields.title}'
+              min: 3
+              max: 3
+          - name: validation
+            label: The eight streams section
+            type: object
+            required: true
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+                required: true
+              - name: note
+                label: Note under the drawing
+                type: string
+          - name: closing
+            label: Closing block (above the footer)
+            type: object
+            fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+                required: true
+              - name: button
+                label: Button
+                type: object
+                required: true
+                fields:
+                  - name: label
+                    label: Text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Address
+                    type: string
+                    required: true
+                    description: A page of this site, like /news/, or a full https:// address.
+              - name: more
+                label: Second link (optional)
+                type: object
+                fields:
+                  - name: label
+                    label: Text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Address
+                    type: string
+                    required: true
+                    description: A page of this site, like /news/, or a full https:// address.
+      - name: consortium
+        label: Consortium (page texts)
+        type: file
+        path: src/data/pages/consortium.json
+        format: json
+        fields:
+          - name: title
+            label: Name of the page (browser tab)
+            type: string
+            required: true
+          - name: description
+            label: Description for search engines
+            type: text
+            required: true
+          - name: header
+            label: Opening of the page
+            type: object
+            required: true
+            fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: lead
+                label: Text under the title
+                type: text
+                required: true
+              - name: intro
+                label: Introduction below the waves
+                type: text
+                required: true
+                description: Put *asterisks* around words to highlight them. A link is written [like this](/news/).
+              - name: facts
+                label: Key figures beside the introduction
+                type: object
+                fields:
+                  - name: value
+                    label: Figure
+                    type: string
+                    required: true
+                  - name: text
+                    label: What it is
+                    type: string
+                    required: true
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: '{fields.value}'
+          - name: closing
+            label: Closing block (above the footer)
+            type: object
+            fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+                required: true
+              - name: button
+                label: Button
+                type: object
+                required: true
+                fields:
+                  - name: label
+                    label: Text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Address
+                    type: string
+                    required: true
+                    description: A page of this site, like /news/, or a full https:// address.
+              - name: more
+                label: Second link (optional)
+                type: object
+                fields:
+                  - name: label
+                    label: Text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Address
+                    type: string
+                    required: true
+                    description: A page of this site, like /news/, or a full https:// address.
+      - name: news-page
+        label: News (page texts)
+        type: file
+        path: src/data/pages/news.json
+        format: json
+        fields:
+          - name: title
+            label: Name of the page (browser tab)
+            type: string
+            required: true
+          - name: description
+            label: Description for search engines
+            type: text
+            required: true
+          - name: header
+            label: Opening of the page
+            type: object
+            required: true
+            fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: lead
+                label: Text under the title
+                type: text
+                required: true
+              - name: intro
+                label: Introduction below the waves
+                type: text
+                required: true
+                description: Put *asterisks* around words to highlight them. A link is written [like this](/news/).
+              - name: facts
+                label: Key figures beside the introduction
+                type: object
+                fields:
+                  - name: value
+                    label: Figure
+                    type: string
+                    required: true
+                  - name: text
+                    label: What it is
+                    type: string
+                    required: true
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: '{fields.value}'
+          - name: closing
+            label: Closing block (above the footer)
+            type: object
+            fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+                required: true
+              - name: button
+                label: Button
+                type: object
+                required: true
+                fields:
+                  - name: label
+                    label: Text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Address
+                    type: string
+                    required: true
+                    description: A page of this site, like /news/, or a full https:// address.
+              - name: more
+                label: Second link (optional)
+                type: object
+                fields:
+                  - name: label
+                    label: Text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Address
+                    type: string
+                    required: true
+                    description: A page of this site, like /news/, or a full https:// address.
+      - name: resources
+        label: Resources
+        type: file
+        path: src/data/pages/resources.json
+        format: json
+        fields:
+          - name: title
+            label: Name of the page (browser tab)
+            type: string
+            required: true
+          - name: description
+            label: Description for search engines
+            type: text
+            required: true
+          - name: header
+            label: Opening of the page
+            type: object
+            required: true
+            fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: lead
+                label: Text under the title
+                type: text
+                required: true
+              - name: intro
+                label: Introduction below the waves
+                type: text
+                required: true
+                description: Put *asterisks* around words to highlight them. A link is written [like this](/news/).
+              - name: facts
+                label: Key figures beside the introduction
+                type: object
+                fields:
+                  - name: value
+                    label: Figure
+                    type: string
+                    required: true
+                  - name: text
+                    label: What it is
+                    type: string
+                    required: true
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: '{fields.value}'
+          - name: texts
+            label: Texts ready to paste
+            type: object
+            required: true
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+                required: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{fields.title}'
+          - name: results
+            label: Deliverables and publications
+            type: text
+            required: true
+          - name: closing
+            label: Closing block (above the footer)
+            type: object
+            fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+                required: true
+              - name: button
+                label: Button
+                type: object
+                required: true
+                fields:
+                  - name: label
+                    label: Text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Address
+                    type: string
+                    required: true
+                    description: A page of this site, like /news/, or a full https:// address.
+              - name: more
+                label: Second link (optional)
+                type: object
+                fields:
+                  - name: label
+                    label: Text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Address
+                    type: string
+                    required: true
+                    description: A page of this site, like /news/, or a full https:// address.
+      - name: contact
+        label: Contact
+        type: file
+        path: src/data/pages/contact.json
+        format: json
+        fields:
+          - name: title
+            label: Name of the page (browser tab)
+            type: string
+            required: true
+          - name: description
+            label: Description for search engines
+            type: text
+            required: true
+          - name: header
+            label: Opening of the page
+            type: object
+            required: true
+            fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: lead
+                label: Text under the title
+                type: text
+                required: true
+              - name: intro
+                label: Introduction below the waves
+                type: text
+                required: true
+                description: Put *asterisks* around words to highlight them. A link is written [like this](/news/).
+              - name: facts
+                label: Key figures beside the introduction
+                type: object
+                fields:
+                  - name: value
+                    label: Figure
+                    type: string
+                    required: true
+                  - name: text
+                    label: What it is
+                    type: string
+                    required: true
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: '{fields.value}'
+          - name: topics
+            label: Topics of the form
+            type: string
+            required: true
+            list: true
+          - name: closing
+            label: Closing block (above the footer)
+            type: object
+            fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+                required: true
+              - name: button
+                label: Button
+                type: object
+                required: true
+                fields:
+                  - name: label
+                    label: Text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Address
+                    type: string
+                    required: true
+                    description: A page of this site, like /news/, or a full https:// address.
+              - name: more
+                label: Second link (optional)
+                type: object
+                fields:
+                  - name: label
+                    label: Text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Address
+                    type: string
+                    required: true
+                    description: A page of this site, like /news/, or a full https:// address.
+      - name: not-found
+        label: Page not found (404)
+        type: file
+        path: src/data/pages/not-found.json
+        format: json
+        fields:
+          - name: title
+            label: Name of the page
+            type: string
+            required: true
+          - name: header
+            label: Opening of the page
+            type: object
+            required: true
+            fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: lead
+                label: Text under the title
+                type: text
+                required: true
+              - name: intro
+                label: Introduction below the waves
+                type: text
+                required: true
+                description: Put *asterisks* around words to highlight them. A link is written [like this](/news/).
+              - name: facts
+                label: Key figures beside the introduction
+                type: object
+                fields:
+                  - name: value
+                    label: Figure
+                    type: string
+                    required: true
+                  - name: text
+                    label: What it is
+                    type: string
+                    required: true
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: '{fields.value}'
+  - name: lists
+    label: Lists
+    type: group
+    items:
+      - name: partners
+        label: Partners
+        type: file
+        path: src/data/partners.json
+        format: json
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.name}'
+        fields:
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: country
+            label: Country
+            type: string
+            required: true
+            description: Written the same way for all partners of a country.
+          - name: url
+            label: Website
+            type: string
+            required: true
+          - name: logo
+            label: Logo
+            type: image
+            required: true
+            options:
+              media: partners
+            description: PNG, JPG or WebP, cropped tight to the artwork, on a transparent or white background.
+          - name: scale
+            label: Size correction
+            type: number
+            description: Leave empty. 1.2 draws the logo 20% bigger, 0.9 10% smaller.
+          - name: coordinator
+            label: Coordinator
+            type: boolean
+      - name: use-cases
+        label: Use cases
+        type: file
+        path: src/data/use-cases.json
+        format: json
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.name}'
+        fields:
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: icon
+            label: Icon
+            type: select
+            required: true
+            options:
+              values:
+                - ocean
+                - bioimaging
+                - volcano
+                - agriculture
+                - biodiversity
+                - climate
+                - genomics
+                - physics
+          - name: text
+            label: Description
+            type: text
+            required: true
+      - name: pillars
+        label: Three pillars
+        type: file
+        path: src/data/pillars.json
+        format: json
+        list:
+          min: 3
+          max: 3
+          collapsible:
+            collapsed: true
+            summary: '{fields.gap}'
+        fields:
+          - name: gap
+            label: Gap (one word)
+            type: string
+            required: true
+          - name: problem
+            label: The problem
+            type: text
+            required: true
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: text
+            label: Text
+            type: text
+            required: true
+      - name: flow
+        label: How research assets flow
+        type: file
+        path: src/data/flow.json
+        format: json
+        list: true
+        fields:
+          - name: icon
+            label: Icon
+            type: select
+            required: true
+            options:
+              values:
+                - data
+                - standard
+                - connected
+                - flask
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: text
+            label: Text
+            type: text
+            required: true
+      - name: outcomes
+        label: Expected outcomes
+        type: file
+        path: src/data/outcomes.json
+        format: json
+        list: true
+        fields:
+          - name: icon
+            label: Icon
+            type: select
+            required: true
+            options:
+              values:
+                - drop
+                - layers
+                - book
+                - shield
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: text
+            label: Text
+            type: text
+            required: true
+      - name: collaborations
+        label: Collaborations
+        type: file
+        path: src/data/collaborations.json
+        format: json
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.name}'
+        fields:
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: url
+            label: Website
+            type: string
+            required: true
+          - name: text
+            label: One line about it
+            type: text
+            required: true
+          - name: logo
+            label: Logo
+            type: image
+            required: true
+            options:
+              media: collaborations
+            description: PNG, JPG or WebP, cropped tight to the artwork, on a transparent or white background.
+          - name: scale
+            label: Size correction
+            type: number
+            description: Leave empty. 1.2 draws the logo 20% bigger, 0.9 10% smaller.
+  - name: legal
+    label: Legal pages
+    type: collection
+    path: src/content/legal
+    filename: '{primary}.md'
+    operations:
+      create: false
+      delete: false
+      rename: false
+    view:
+      fields:
+        - title
+        - updated
+      primary: title
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Summary
+        type: text
+        required: true
+      - name: updated
+        label: Last updated
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: order
+        label: Order
+        type: number
+        required: true
+      - name: body
+        label: Text
+        type: rich-text
+        required: true
+  - name: settings
+    label: Settings
+    type: file
+    path: src/data/settings.json
+    format: json
+    fields:
+      - name: name
+        label: Project name
+        type: string
+        required: true
+      - name: fullName
+        label: Full name
+        type: string
+        required: true
+      - name: grant
+        label: Grant agreement number
+        type: string
+        required: true
+      - name: email
+        label: Contact email
+        type: string
+        required: true
+      - name: coordinator
+        label: Coordinator (person)
+        type: string
+        required: true
+      - name: institution
+        label: Coordinating institution
+        type: string
+        required: true
+      - name: city
+        label: City
+        type: string
+        required: true
+      - name: cordis
+        label: CORDIS page
+        type: string
+        required: true
+      - name: linkedin
+        label: LinkedIn
+        type: string
+        required: true
+      - name: github
+        label: GitHub
+        type: string
+        required: true
+      - name: youtube
+        label: YouTube
+        type: string
+        required: true
+      - name: web3formsKey
+        label: Web3Forms access key
+        type: string
+        description: Makes the contact form send messages. Create it at web3forms.com. While empty, the form opens
+          the visitor's email app.

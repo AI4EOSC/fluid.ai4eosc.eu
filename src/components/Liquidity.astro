@@ -1,11 +1,7 @@
 ---
 // Sticky story: the F A I R boxes stay on screen while the text moves; the active step drives them.
-const steps = [
-  { label: "FAIR", title: "FAIR is necessary.", text: "Findable, Accessible, Interoperable, Reusable: the principles that made research data shareable across Europe." },
-  { label: "Reusable?", title: "It tells us if an asset can be reused.", text: "It does not tell us how much work that reuse takes, and AI asks much more of data and models: structured, annotated and ready for AI/ML workflows." },
-  { label: "+ Liquidity", title: "Liquidity tells us how easy it is.", text: "FLUID-AI4EOSC introduces Data and Models Liquidity, building on and extending FAIR to meet the demands of AI-ready data and models." },
-  { label: "In practice", title: "Found, combined, reused.", text: "Liquid data, models and platforms can be found, combined and reused quickly and easily, across platforms and scientific disciplines." },
-];
+import { home } from "../lib/content";
+const steps = home.liquidity;
 ---
 <section class="liquidity ice" id="liquidity" data-step="0" aria-label="From FAIR to Liquidity">
   <div class="stage" aria-hidden="true">
@@ -52,21 +48,20 @@ const steps = [
   .liquidity:is([data-step="2"], [data-step="3"]) :is(.plus, .liquid) { opacity: 1; translate: 0 0; }
 
 
-  /* the last step: FAIR turns liquid. Each box fills to the brim, one after another. The surface is an
-     irregular wave, longer than the box and offset from one box to the next, so no pattern shows. */
+  /* the last step: FAIR turns liquid. The level rises in each box, one after another. Each shows a
+     different stretch (--x) of the same uneven sea, so every surface differs and all move together. */
   .fair span, .liquid { position: relative; isolation: isolate; overflow: hidden; }
   .fair span::after, .liquid::after {
-    --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 16' preserveAspectRatio='none'%3E%3Cpath d='M0 8C11 10 21 13 37 11S58 3 76 5S96 12 112 9S128 2 145 4S176 5 190 8V16H0Z'/%3E%3C/svg%3E");
-    --x: calc(var(--i) * -71px);
-    content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 100%; height: calc(100% + 16px); background: var(--teal);
-    mask: var(--wave) var(--x) 0 / 190px 16px repeat-x, linear-gradient(#000 0 0) bottom / 100% calc(100% - 15px) no-repeat;
-    transition: translate 1.9s cubic-bezier(0.45, 0, 0.25, 1) calc(var(--i) * 0.16s);
-    animation: slosh 3.1s linear infinite;
+    --x: calc(var(--i) * -83px);
+    content: ""; position: absolute; z-index: -1; left: -2px; right: -2px; top: 100%; height: calc(100% + 20px); background: var(--teal);
+    mask: var(--swell) var(--x) 0 / 220px 18px repeat-x, linear-gradient(#000 0 0) bottom / 100% calc(100% - 17px) no-repeat;
+    transition: top 2.2s cubic-bezier(0.4, 0, 0.2, 1) calc(var(--i) * 0.16s);
+    animation: slide 3.6s linear infinite;
   }
   .liquid::after { background: var(--pink); }
-  .liquidity[data-step="3"] :is(.fair span, .liquid)::after { translate: 0 -100%; }
-  .liquidity[data-step="3"] .fair span, .liquidity[data-step="3"] .liquid { color: #fff; transition-delay: calc(var(--i) * 0.16s + 0.7s); }
-  @keyframes slosh { from { mask-position: var(--x) 0, bottom; } to { mask-position: calc(var(--x) + 190px) 0, bottom; } }
+  .liquidity[data-step="3"] :is(.fair span, .liquid)::after { top: -18px; }
+  @keyframes slide { to { mask-position: calc(var(--x) + 220px) 0, bottom; } }
+  .liquidity[data-step="3"] .fair span, .liquidity[data-step="3"] .liquid { color: #fff; transition-delay: calc(var(--i) * 0.16s + 0.8s); }
 
   .story { margin: 0; padding: 0 var(--gutter); }
   .story li { min-height: 58svh; display: flex; flex-direction: column; justify-content: center; gap: 1.25rem; }

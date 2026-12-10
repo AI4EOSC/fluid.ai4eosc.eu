@@ -1,5 +1,6 @@
 ---
 // The line drawing beside the title of an inner page, one per section. Pink marks the single point of interest.
+import { countries, dots, home } from "../lib/europe";
 const page = Astro.url.pathname.split("/")[1];
 // eight points on a circle, for the use cases meeting in the middle
 const spokes = Array.from({ length: 8 }, (_, i) => {
@@ -7,7 +8,7 @@ const spokes = Array.from({ length: 8 }, (_, i) => {
   return [100 + 78 * Math.cos(a), 100 + 78 * Math.sin(a)].map((v) => Math.round(v * 10) / 10);
 });
 ---
-<svg class="art" viewBox="0 0 200 200" aria-hidden="true">
+<svg class:list={["art", { map: page === "consortium" }]} viewBox={page === "consortium" ? "0 0 240 180" : "0 0 200 200"} aria-hidden="true">
   {page === "project" ? <>
     {/* layers of data, rising into something a model can use */}
     {[0, 1, 2].map((i) => <path class="float" style={`--i:${i}`} d={`M100 ${75 + i * 34}l66 28l-66 28l-66-28z`} />)}
@@ -19,12 +20,21 @@ const spokes = Array.from({ length: 8 }, (_, i) => {
     </g>
     <circle class="pink pulse" cx="100" cy="100" r="11" />
   </> : page === "consortium" ? <>
-    <circle cx="100" cy="100" r="80" />
-    <ellipse class="faint" cx="100" cy="100" rx="38" ry="80" />
-    <path class="faint" d="M100 20V180M20 100H180M32 58H168M32 142H168" />
-    <path class="dash" d="M60 66L128 58L146 118L90 146L60 66L146 118" />
-    {[[60, 66], [128, 58], [90, 146]].map(([x, y]) => <circle class="dot" cx={x} cy={y} r="6" />)}
-    <circle class="pink pulse" cx="146" cy="118" r="8" />
+    {/* the map has no eastern coast, so it melts away towards Russia instead of ending in a straight cut */}
+    <linearGradient id="east" gradientUnits="userSpaceOnUse" x1="140" y1="0" x2="220" y2="0">
+      <stop offset="0" stop-color="#fff" />
+      <stop offset="0.55" stop-color="#fff" stop-opacity="0.4" />
+      <stop offset="1" stop-color="#fff" stop-opacity="0" />
+    </linearGradient>
+    <mask id="fade-east" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="180"><rect width="240" height="180" fill="url(#east)" stroke="none" /></mask>
+    <g mask="url(#fade-east)">
+      {dots.map((d, i) => <path class="land" style={`opacity:${[0.75, 0.5, 0.3][i]}`} d={d} />)}
+    </g>
+    {/* arcs from the coordinator, lifted off the map */}
+    {countries.map(([x, y]) => <path class="arc" d={`M${home[0]} ${home[1]}Q${(home[0] + x) / 2} ${Math.min(home[1], y) - Math.hypot(x - home[0], y - home[1]) / 3} ${x} ${y}`} />)}
+    {countries.map(([x, y]) => <><circle class="halo" cx={x} cy={y} r="6.5" /><circle class="node" cx={x} cy={y} r="3" /></>)}
+    <circle class="halo pink-halo pulse" cx={home[0]} cy={home[1]} r="11" />
+    <circle class="pink" cx={home[0]} cy={home[1]} r="5.5" />
   </> : page === "news" ? <>
     {/* a calendar, with the day something happens */}
     <g class="float" style="--i:0">
@@ -62,6 +72,11 @@ const spokes = Array.from({ length: 8 }, (_, i) => {
   .art { width: 100%; height: auto; fill: none; stroke: #6fcbf2; stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
   .art * { vector-effect: non-scaling-stroke; }
   .faint { opacity: 0.4; }
+  .land { stroke-width: 3px; }
+  .arc { stroke: #fff; stroke-width: 1px; opacity: 0.55; }
+  .halo { fill: rgb(111 203 242 / 0.22); stroke: none; }
+  .pink-halo { fill: rgb(233 85 122 / 0.35); }
+  .node { fill: #fff; stroke: none; }
   .dot { fill: #6fcbf2; stroke: none; }
   .pink { fill: var(--pink); stroke: none; }
   .cross { stroke: var(--pink); stroke-width: 2.5px; }

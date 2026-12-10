@@ -6,12 +6,13 @@ import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Tide from "../components/Tide.astro";
 import { ogPages } from "../lib/og";
+import { home } from "../lib/content";
 import Footer from "../components/Footer.astro";
 
 interface Props { title?: string; description?: string }
 const {
   title,
-  description = "FLUID-AI4EOSC makes the European Open Science Cloud AI-ready: data, models and platforms that can be found, combined and reused quickly and easily.",
+  description = home.description,
 } = Astro.props;
 const fullTitle = title ? `${title} · FLUID-AI4EOSC` : "FLUID-AI4EOSC · Making EOSC AI-ready";
 const url = new URL(Astro.url.pathname, Astro.site);
@@ -54,6 +55,18 @@ const og = path in ogPages || /^news\/./.test(path) ? path : "home";
     <Footer />
     <Tide />
     <script>
+      import "../lib/water";
+      // any button with data-copy puts that text on the clipboard and says so
+      document.addEventListener("click", async (e) => {
+        const button = (e.target as Element).closest<HTMLButtonElement>("button[data-copy]");
+        if (!button) return;
+        try {
+          await navigator.clipboard.writeText(button.dataset.copy!);
+          button.textContent = button.dataset.copied ?? "Copied";
+        } catch {
+          button.textContent = "Select the text to copy it";
+        }
+      });
   document.addEventListener("astro:page-load", () => {
         const io = new IntersectionObserver(
           (entries) => entries.forEach((e) => {

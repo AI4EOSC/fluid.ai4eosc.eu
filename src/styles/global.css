@@ -21,6 +21,9 @@
   --h3: clamp(1.3rem, 1.8vw, 1.75rem);
   --lead: clamp(1.05rem, 1.25vw, 1.3rem);
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  /* an uneven sea like the one in the hero and footer, in a single layer: crests of different heights, solid
+     underneath. One stretch is 220px long and repeats; it fills the FAIR boxes. */
+  --swell: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath d='M0 47L5 51L10 55L15 58L20 59L25 60L30 59L35 57L40 55L45 52L50 49L55 45L60 42L65 38L70 34L75 30L80 25L85 20L90 15L95 11L100 7L105 4L110 4L115 6L120 11L125 19L130 29L135 41L140 54L145 66L150 78L155 86L160 92L165 94L170 92L175 87L180 79L185 69L190 57L195 46L200 36L205 28L210 22L215 18L220 16L225 16L230 17L235 19L240 22L245 25L250 28L255 31L260 34L265 36L270 39L275 41L280 44L285 46L290 48L295 50L300 52L305 53L310 53L315 52L320 51L325 49L330 47L335 44L340 40L345 37L350 34L355 32L360 30L365 29L370 28L375 29L380 32L385 35L390 38L395 43L400 47V100H0Z'/%3E%3C/svg%3E");
 }
 
 @media (max-width: 40rem) { :root { --display: clamp(2.5rem, 12.5vw, 3.75rem); } }
@@ -59,6 +62,12 @@
   .rows > li:has(> .figure) > * { grid-column: 2; margin: 0; }
   .rows > li > .figure:first-child { grid-area: 1 / 1 / span 3; align-self: center; }
 }
+
+/* A grid of news cards with hairlines between them. Each card is framed halfway across the gaps, so
+   neighbours share a line and a row that is not full is still closed; sides outside the grid are clipped. */
+.stories { --gx: clamp(2.5rem, 4vw, 4rem); --gy: clamp(3.5rem, 6vw, 5rem); display: grid; gap: var(--gy) var(--gx); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); margin: -4px; padding: 4px; list-style: none; overflow: clip; }
+.stories > li { position: relative; }
+.stories > li::before { content: ""; position: absolute; pointer-events: none; inset: calc(var(--gy) / -2) calc(var(--gx) / -2 - 1px) calc(var(--gy) / -2 - 1px) calc(var(--gx) / -2); border: 1px solid var(--line); }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -110,10 +119,24 @@ a:hover { text-decoration-thickness: 2px; }
 .btn {
   display: inline-flex; align-items: center; gap: 0.9rem;
   min-height: 3.25rem; padding: 0 1.75rem;
-  background: var(--navy); color: #fff; border: 1px solid var(--navy);
-  text-decoration: none; transition: background 0.3s, color 0.3s;
+  background: var(--navy); color: #fff; border: 0;
+  text-decoration: none; position: relative; isolation: isolate; overflow: hidden;
+  transition: translate 0.35s var(--ease), box-shadow 0.35s var(--ease);
 }
-.btn:hover { background: transparent; color: var(--navy); text-decoration: none; }
+/* On hover the button fills with water, which src/lib/water.ts brings to life. .btn has it, and any
+   outlined button or chip gets it with .fill. */
+.fill { position: relative; isolation: isolate; overflow: hidden; cursor: pointer; transition: color 0.4s 0.15s, border-color 0.35s; }
+.btn::before, .fill::before {
+  content: ""; position: absolute; z-index: -1; inset: -1px; background: var(--ocean);
+  clip-path: inset(100% 0 0); transition: clip-path 0.6s var(--ease);
+}
+.btn:hover::before, .btn:focus-visible::before, .fill:hover::before, .fill:focus-visible::before { clip-path: inset(0); }
+.pouring.pouring::before { clip-path: var(--water); transition: none; }
+.btn:hover, .btn:focus-visible { translate: 0 -2px; box-shadow: 0 14px 24px -16px rgb(11 42 74 / 0.7); text-decoration: none; }
+/* !important: scoped component styles are more specific, and navy text on the water cannot be read */
+/* the outline of a chip takes the water's colour only once the water has reached the top */
+.fill:hover, .fill:focus-visible { color: #fff !important; border-color: var(--ocean) !important; transition: color 0.2s 0.5s, border-color 0.25s 0.95s !important; text-decoration: none; }
+.fill:is(:hover, :focus-visible) * { color: inherit !important; }
 .arrow::after { content: "→"; display: inline-block; margin-left: 0.5em; transition: translate 0.35s var(--ease); }
 .arrow:hover::after { translate: 0.35em 0; }
 

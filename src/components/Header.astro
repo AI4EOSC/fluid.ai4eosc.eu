@@ -1,5 +1,5 @@
 ---
-import { nav } from "../data/site";
+import { nav } from "../data/nav";
 const path = Astro.url.pathname;
 const current = (href: string) => (path.startsWith(href) ? "page" : undefined);
 ---
@@ -54,17 +54,17 @@ const current = (href: string) => (path.startsWith(href) ? "page" : undefined);
     border-bottom: 1px solid transparent;
     transition: padding 0.4s var(--ease), background 0.4s, border-color 0.4s;
   }
-  header.solid { background: #fff; border-color: var(--line); padding-block: 1.15rem; }
+  /* frosted: what scrolls underneath shows through, softened */
+  header.solid { background: rgb(255 255 255 / 0.78); backdrop-filter: blur(18px) saturate(1.7); border-color: rgb(191 220 234 / 0.7); padding-block: 1.15rem; box-shadow: 0 12px 32px -26px rgb(11 42 74 / 0.5); }
   .logo img { width: clamp(min(200px, 54vw), 19vw, 292px); transition: width 0.4s var(--ease); }
   header.solid .logo img { width: clamp(min(185px, 50vw), 16vw, 245px); }
   .inline { display: flex; gap: clamp(1.5rem, 2.4vw, 3rem); font-size: clamp(1.15rem, 1.35vw, 1.35rem); }
-  .inline a { text-decoration: none; color: var(--navy); background: linear-gradient(var(--teal), var(--teal)) left bottom / 0 1px no-repeat; padding-bottom: 0.25rem; transition: background-size 0.35s var(--ease); }
-  .inline a:hover { background-size: 100% 1px; }
-  /* the current page sits on a small wave, with no straight line under it, hovered or not */
-  .inline a { position: relative; }
-  .inline a[aria-current] { color: var(--ocean); font-weight: 400; background: none; }
-  .inline a[aria-current]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -0.05rem; height: 7px; background: currentColor; -webkit-mask: var(--ripple) repeat-x 0 0 / 22px 7px; mask: var(--ripple) repeat-x 0 0 / 22px 7px; }
-  .inline { --ripple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='7'%3E%3Cpath d='M0 3.500Q5.500 0 11 3.500T22 3.500' fill='none' stroke='%23000' stroke-width='1.800'/%3E%3C/svg%3E"); }
+  .inline a { position: relative; text-decoration: none; color: var(--navy); padding-bottom: 0.25rem; transition: color 0.3s; }
+  /* the current page sits on a small wave; hovering another link draws one under it */
+  .inline a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -0.05rem; height: 7px; background: currentColor; -webkit-mask: var(--ripple) repeat-x 0 0 / 22px 7px; mask: var(--ripple) repeat-x 0 0 / 22px 7px; clip-path: inset(0 100% 0 0); transition: clip-path 0.45s var(--ease); }
+  .inline a:hover::after, .inline a:focus-visible::after, .inline a[aria-current]::after { clip-path: inset(0); }
+  .inline a[aria-current] { color: var(--ocean); font-weight: 400; }
+  .inline { --ripple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='7'%3E%3Cpath d='M0 3.500Q5.500 0 11 3.500T22 3.500' fill='none' stroke='%23000' stroke-width='1.100'/%3E%3C/svg%3E"); }
   /* hamburger: three little waves; open, the outer two straighten and cross into an X while the middle one fades */
   .toggle { display: none; position: relative; width: 2.75rem; height: 2.75rem; margin-right: -0.6rem; background: none; border: 0; color: var(--navy); cursor: pointer; }
   .toggle span { position: absolute; left: calc(50% - 10px); width: 20px; top: calc(50% - 2.5px); height: 5px; background: currentColor; -webkit-mask: var(--burger); mask: var(--burger); transition: translate 0.35s var(--ease), rotate 0.35s var(--ease), opacity 0.2s, scale 0.35s var(--ease); }
@@ -106,7 +106,7 @@ const current = (href: string) => (path.startsWith(href) ? "page" : undefined);
   /* over navy: the bar turns navy too (clear at the very top of a page) and its contents white */
   .logo .neg { display: none; }
   header { --night: color-mix(in srgb, var(--navy) 72%, #000); }
-  header.solid.deep { background: var(--night); border-color: transparent; }
+  header.solid.deep { background: color-mix(in srgb, var(--night) 78%, transparent); border-color: transparent; box-shadow: none; }
   /* the second selector covers an inner page before the script has run */
   :is(header.deep, :global(body:has(.page-hero)) header:not(.solid)) {
     /* the menu opens in the same colour as the bar */
@@ -122,7 +122,7 @@ const current = (href: string) => (path.startsWith(href) ? "page" : undefined);
   /* Reading progress along the header's hairline. */
   .progress { display: none; }
   @supports (animation-timeline: scroll()) {
-    .progress { display: block; position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--teal); transform-origin: left; animation-name: read; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: scroll(); opacity: 0; transition: opacity 0.4s; }
+    .progress { display: block; position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: linear-gradient(90deg, var(--teal), var(--ocean) 55%, var(--pink)); transform-origin: left; animation-name: read; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: scroll(); opacity: 0; transition: opacity 0.4s; }
     header.solid .progress { opacity: 1; }
   }
   @keyframes read { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }

@@ -1,0 +1,20 @@
+[
+  {
+    "gap": "Skills",
+    "problem": "No shared place to learn and get support for AI on EOSC.",
+    "title": "EOSC AI/ML Competence Centre",
+    "text": "Coordinated support, training and resources, so researchers and operators have the skills to use AI/ML tools effectively."
+  },
+  {
+    "gap": "Interoperability",
+    "problem": "Data and models lack common semantics and technical standards.",
+    "title": "Unified data and models integration",
+    "text": "Semantic and technical interoperability that enables effortless reuse and combination across platforms and scientific disciplines."
+  },
+  {
+    "gap": "Accessibility",
+    "problem": "Platforms remain too complex for non-specialist researchers.",
+    "title": "Accessible and intuitive platforms",
+    "text": "Extending AI4EOSC to reduce technical complexity, so researchers can focus on scientific discovery."
+  }
+]

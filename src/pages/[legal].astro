@@ -1,0 +1,15 @@
+---
+// Privacy policy, legal notice, accessibility: one page per Markdown file in src/content/legal.
+import { render } from "astro:content";
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import LegalPage from "../components/LegalPage.astro";
+import { getLegal } from "../lib/legal";
+
+export const getStaticPaths = (async () => (await getLegal()).map((page) => ({ params: { legal: page.id }, props: { page } }))) satisfies GetStaticPaths;
+
+const { page } = Astro.props as InferGetStaticPropsType<typeof getStaticPaths>;
+const { Content } = await render(page);
+---
+<LegalPage {...page.data}>
+  <Content />
+</LegalPage>

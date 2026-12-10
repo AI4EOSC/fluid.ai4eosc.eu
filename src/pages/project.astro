@@ -4,44 +4,20 @@ import PageHero from "../components/PageHero.astro";
 import FlowSteps from "../components/FlowSteps.astro";
 import Figures from "../components/Figures.astro";
 import PillarFigure from "../components/PillarFigure.astro";
-import { pillars, outcomes, site } from "../data/site";
-// one small line icon per outcome, in the same order, on a 64 × 64 grid
-const outcomeIcons = [
-  // liquidity: a drop with water in it
-  ["M32 7C24 19 15 29 15 40a17 17 0 0 0 34 0C49 29 40 19 32 7z", "M21 41c4-3 7 3 11 0s7-3 11 0"],
-  // tools and platforms: layers
-  ["M32 9l24 12-24 12L8 21z", "M8 32l24 12 24-12", "M8 43l24 12 24-12"],
-  // guidelines and training: an open book
-  ["M32 18c-6-5-14-6-24-4v34c10-2 18-1 24 4 6-5 14-6 24-4V14c-10-2-18-1-24 4z", "M32 18v34"],
-  // a trustworthy blueprint: a checked shield
-  ["M32 7l21 8v16c0 13-9 22-21 26-12-4-21-13-21-26V15z", "M22 31l7 7 13-14"],
-];
-// the three figures people look for, then the rest of the record
-const keyFacts = [
-  ["€7,499,643.76", "EU contribution"],
-  ["36 months", "1 October 2026 to 30 September 2029"],
-  [site.grant, "Grant agreement"],
-];
-const facts = [
-  ["Coordinator", "Consejo Superior de Investigaciones Científicas (CSIC), Spain"],
-  ["Programme", "Horizon Europe, Research Infrastructures"],
-  ["Type of action", "Research and Innovation Action (RIA)"],
-  ["Call topic", "HORIZON-INFRA-2025-01-EOSC-03: Advancing AI-readiness and machine-actionability in the EOSC ecosystem"],
-];
+import { outcomes, pillars, project, site } from "../lib/content";
+import { outcomeIcons } from "../lib/icons";
+import { rich } from "../lib/rich";
 ---
-<Layout title="The project" description="Objectives, approach, expected outcomes and key facts of the FLUID-AI4EOSC project.">
-  <PageHero label="The project" facts={[["36", "months, from October 2026"], ["3", "action pillars"], ["8", "use cases to test them"]]} title="From FAIR to AI-ready" lead="FLUID-AI4EOSC aims to transform the EOSC into a dynamic, AI-ready ecosystem, significantly enhancing the interoperability, machine-actionability and AI readiness of data and models across European Research Infrastructures.">
-    In 36 months: a Competence Centre for AI on EOSC, shared standards for data and models, and platforms that <em>do not require an AI specialist</em>.
-  </PageHero>
+<Layout title={project.title} description={project.description}>
+  <PageHero {...project.header} />
 
   <section class="section split">
     <div class="pin stack">
       <p class="label">Ambition</p>
-      <h2>Data and Models Liquidity</h2>
+      <h2>{project.ambition.title}</h2>
     </div>
     <div class="stack">
-      <p class="lead">Data, AI/ML models and solutions within the EOSC do not yet work together. We introduce the concept of Data and Models Liquidity, building on and extending the FAIR principles to address the unique demands of AI-ready data and models: structured, annotated and ready for AI/ML workflows.</p>
-      <p class="lead">The work extends <a href="https://ai4eosc.eu">AI4EOSC</a> and is validated through <a href="/use-cases/">eight real-world use cases</a> from representative Research Infrastructures.</p>
+      {project.ambition.paragraphs.map((p) => <p class="lead" set:html={rich(p)} />)}
     </div>
   </section>
 
@@ -70,9 +46,9 @@ const facts = [
       <h2>Open to the whole EOSC, beyond the project</h2>
     </div>
     <ul class="rows outcomes">
-      {outcomes.map((o, i) => (
+      {outcomes.map((o) => (
         <li data-reveal>
-          <svg viewBox="0 0 64 64" aria-hidden="true">{outcomeIcons[i].map((d) => <path d={d} pathLength="1" />)}</svg>
+          <svg viewBox="0 0 64 64" aria-hidden="true">{outcomeIcons[o.icon].map((d) => <path d={d} pathLength="1" />)}</svg>
           <h3>{o.title}</h3><p>{o.text}</p>
         </li>
       ))}
@@ -90,10 +66,10 @@ const facts = [
       <a class="btn" href={site.cordis}>See it on CORDIS</a>
     </header>
     <ul class="key">
-      {keyFacts.map(([value, text]) => <li data-reveal><b>{value}</b><span>{text}</span></li>)}
+      {project.keyFacts.map(({ value, text }) => <li data-reveal><b>{value}</b><span>{text}</span></li>)}
     </ul>
     <dl>
-      {facts.map(([k, v]) => <div data-reveal><dt class="label">{k}</dt><dd>{v}</dd></div>)}
+      {project.facts.map(({ label, value }) => <div data-reveal><dt class="label">{label}</dt><dd>{value}</dd></div>)}
     </dl>
   </section>
 </Layout>

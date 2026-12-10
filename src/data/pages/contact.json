@@ -1,0 +1,19 @@
+{
+  "title": "Contact",
+  "description": "Write to the FLUID-AI4EOSC team about collaborations, use cases, training or the project.",
+  "header": {
+    "label": "Contact",
+    "title": "Talk to us",
+    "lead": "Collaborations, training, press or a use case you would like to bring: one form reaches the project team.",
+    "intro": "Have a dataset that is hard to reuse, or a model others should be able to run? *That is exactly what we want to hear about.*",
+    "facts": []
+  },
+  "topics": [
+    "About the project",
+    "Collaboration",
+    "A use case I would like to bring",
+    "Training and support",
+    "Press and communication",
+    "Something else"
+  ]
+}

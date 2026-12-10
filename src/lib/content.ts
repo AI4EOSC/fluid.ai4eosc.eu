@@ -1,0 +1,97 @@
+// Everything an editor can change lives in src/data as JSON (and in src/content as Markdown). This is the
+// only place that reads the JSON: it checks its shape, so a mistake made in the CMS stops the build with
+// the name of the field, and it fills in the counts, so they never have to be updated by hand.
+//
+// In any text: {partners} {countries} {useCases} {grant}
+import { z } from "astro/zod";
+import { flowIcons, outcomeIcons, useCaseIcons } from "./icons";
+
+import settingsData from "../data/settings.json";
+import partnersData from "../data/partners.json";
+import collaborationsData from "../data/collaborations.json";
+import pillarsData from "../data/pillars.json";
+import flowData from "../data/flow.json";
+import outcomesData from "../data/outcomes.json";
+import useCasesData from "../data/use-cases.json";
+import homeData from "../data/pages/home.json";
+import projectData from "../data/pages/project.json";
+import useCasesPageData from "../data/pages/use-cases.json";
+import consortiumData from "../data/pages/consortium.json";
+import newsData from "../data/pages/news.json";
+import resourcesData from "../data/pages/resources.json";
+import contactData from "../data/pages/contact.json";
+import notFoundData from "../data/pages/not-found.json";
+
+const text = z.string().trim().min(1);
+// the CMS may save an empty box as "" or null
+const optional = <T extends z.ZodType>(schema: T) => z.preprocess((v) => (v === "" || v === null ? undefined : v), schema.optional());
+const icon = <T extends object>(set: T) => z.enum(Object.keys(set) as [keyof T & string, ...(keyof T & string)[]]);
+
+const link = z.object({ label: text, href: text });
+const fact = z.object({ value: text, text });
+const labelled = z.object({ title: text, text });
+const closing = z.object({ label: text, title: text, text, button: link, more: optional(link) });
+const header = z.object({ label: text, title: text, lead: text, intro: text, facts: z.array(fact).default([]) });
+const page = z.object({ title: text, description: text, header, closing: optional(closing) });
+const partner = z.object({ name: text, country: text, url: z.url(), logo: text, scale: optional(z.coerce.number().positive()), coordinator: optional(z.boolean()) });
+
+function load<T extends z.ZodType>(file: string, schema: T, data: unknown): z.infer<T> {
+  const result = schema.safeParse(data);
+  if (!result.success) throw new Error(`src/data/${file}.json: ${result.error.issues.map((i) => `${i.path.join(".")} (${i.message})`).join(", ")}`);
+  return result.data;
+}
+
+export const site = load("settings", z.object({
+  name: text, fullName: text, grant: text, email: z.email(), coordinator: text, institution: text, city: text,
+  cordis: z.url(), linkedin: z.url(), github: z.url(), youtube: z.url(),
+  web3formsKey: z.string().default(""),
+}), settingsData);
+export const partners = load("partners", z.array(partner).min(1), partnersData);
+export const useCases = load("use-cases", z.array(z.object({ name: text, icon: icon(useCaseIcons), text })).min(2), useCasesData);
+
+const counts: Record<string, string> = {
+  partners: String(partners.length),
+  countries: String(new Set(partners.map((p) => p.country)).size),
+  useCases: String(useCases.length),
+  grant: site.grant,
+};
+const fill = (value: unknown): unknown =>
+  typeof value === "string" ? value.replace(/\{(\w+)\}/g, (all, key) => counts[key] ?? all)
+  : Array.isArray(value) ? value.map(fill)
+  : value && typeof value === "object" ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, fill(v)]))
+  : value;
+const filled = <T extends z.ZodType>(file: string, schema: T, data: unknown) => load(file, schema, fill(data));
+
+export const collaborations = filled("collaborations", z.array(z.object({ name: text, url: z.url(), text, logo: text, scale: optional(z.coerce.number().positive()) })), collaborationsData);
+// the layouts and drawings are made for three
+export const pillars = filled("pillars", z.array(z.object({ gap: text, problem: text, title: text, text })).length(3), pillarsData);
+export const flow = filled("flow", z.array(labelled.extend({ icon: icon(flowIcons) })), flowData);
+export const outcomes = filled("outcomes", z.array(labelled.extend({ icon: icon(outcomeIcons) })), outcomesData);
+
+export const home = filled("pages/home", z.object({
+  description: text,
+  header: z.object({ label: text, title: text, button: text }),
+  challenge: z.object({ label: text, statement: text, text }),
+  liquidity: z.array(z.object({ label: text, title: text, text })).length(4),
+  why: text,
+  vision: text,
+  consortium: labelled,
+  closing: optional(closing),
+}), homeData);
+export const project = filled("pages/project", page.extend({
+  ambition: z.object({ title: text, paragraphs: z.array(text) }),
+  keyFacts: z.array(fact),
+  facts: z.array(z.object({ label: text, value: text })),
+}), projectData);
+export const useCasesPage = filled("pages/use-cases", page.extend({
+  questions: z.array(z.object({ pillar: text, title: text, text })).length(3),
+  validation: z.object({ title: text, text, note: z.string() }),
+}), useCasesPageData);
+export const consortium = filled("pages/consortium", page, consortiumData);
+export const news = filled("pages/news", page, newsData);
+export const resources = filled("pages/resources", page.extend({ texts: z.array(labelled), results: text }), resourcesData);
+export const contact = filled("pages/contact", page.extend({ topics: z.array(text).min(1) }), contactData);
+export const notFound = filled("pages/not-found", z.object({ title: text, header }), notFoundData);
+
+// by address, for what is shared between pages: the footer's closing block and the sharing pictures
+export const pagesByPath = { project, "use-cases": useCasesPage, consortium, news, resources, contact };

@@ -1,0 +1,117 @@
+---
+// One story told along a thread down the margin: the three pillars, then where they lead.
+import PillarFigure from "../PillarFigure.astro";
+import { home, pillars } from "../../lib/content";
+const vision = home.vision.split(" ");
+---
+<div class="journey">
+<i class="thread" aria-hidden="true"></i>
+<section class="section pillars" id="pillars">
+  <header class="stack">
+    <p class="label">Our approach</p>
+    <h2>Three gaps.<br />Three pillars.</h2>
+  </header>
+  <ol class="list">
+    {pillars.map((p, i) => (
+      <li data-reveal style={`--delay:${i * 0.3}s`}>
+        <div class:list={["rail", { accent: i === 0 }]}></div>
+        <div class="head">
+          <span class="num" aria-hidden="true">0{i + 1}</span>
+          <PillarFigure kind={i} />
+        </div>
+        <div class="gap">
+          <p class="label">{p.gap}</p>
+          <p class="problem">{p.problem}</p>
+        </div>
+        <div class="answer stack">
+          <h3>{p.title}</h3>
+          <p>{p.text}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<section class="vision section">
+  <p class="label">Where it all leads</p>
+  <p class="statement">
+    {vision.map((w, i) => <Fragment><span style={`--i:${i}`}>{w}</span>{" "}</Fragment>)}
+  </p>
+</section>
+<!-- the thread turns towards the centre and flows into the consortium -->
+<div class="bend" aria-hidden="true"><i></i></div>
+</div>
+<style>
+  .pillars .list { display: grid; gap: 4rem 3vw; margin: clamp(3rem, 8vh, 5rem) 0 0; }
+  .pillars li { display: grid; gap: 1.25rem; align-content: start; }
+  .num { font-size: clamp(3rem, 6vw, 6rem); line-height: 0.9; color: var(--line); font-weight: 200; }
+  .problem { margin-top: 0.75rem; color: var(--slate); max-width: 24em; }
+  .answer { max-width: 28em; }
+  @media (min-width: 62rem) {
+    /* three equal columns whose rows line up across */
+    .pillars .list { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, auto); column-gap: clamp(3rem, 7vw, 8rem); row-gap: 1.5rem; }
+    .pillars li { grid-row: span 4; grid-template-rows: subgrid; }
+  }
+
+  .num { transition: color 0.4s; }
+  .pillars li:hover .num { color: var(--teal); }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  /* entrance, column after column: node, rail, number, then the words */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .pillars li[data-reveal] { opacity: 1; translate: none; }
+    :global(.js) .pillars .rail { background: linear-gradient(var(--line), var(--line)) left / 0 100% no-repeat; transition: background-size 1.2s var(--ease) calc(var(--delay) + 0.2s); }
+    :global(.js) .pillars .rail::before { scale: 0; transition: scale 0.6s cubic-bezier(0.3, 1.8, 0.5, 1) var(--delay); }
+    :global(.js) .pillars li > :not(.rail) { opacity: 0; translate: 0 2rem; transition: opacity 0.9s var(--ease) var(--after), translate 0.9s var(--ease) var(--after), color 0.4s; }
+    .pillars li > .head { --after: calc(var(--delay) + 0.35s); }
+    .pillars li > .gap { --after: calc(var(--delay) + 0.55s); }
+    .pillars li > .answer { --after: calc(var(--delay) + 0.75s); }
+    :global(.js) .pillars li.in .rail { background-size: 100% 100%; }
+    :global(.js) .pillars li.in .rail::before { scale: 1; }
+    :global(.js) .pillars li.in > :not(.rail) { opacity: 1; translate: 0 0; }
+  }
+
+  .vision { display: flex; flex-direction: column; gap: 2rem; }
+  .statement { font-size: clamp(2rem, 4.4vw, 4.5rem); line-height: 1.08; letter-spacing: -0.03em; color: var(--navy); max-width: 14em; }
+
+  /* The journey: one continuous surface, and a thread down the margin with a node at each stop.
+     The thread is a single line that fills up to the middle of the screen as you scroll, bend included. */
+  .journey { position: relative; --bend: clamp(7rem, 16vh, 11rem); --pad: calc(var(--space) * 0.65); --track: calc(var(--gutter) - min(3rem, var(--gutter) / 2)); background: linear-gradient(var(--ice), #fff 22%); }
+  .journey > .section { padding-block: var(--pad); }
+  .thread { position: absolute; z-index: 1; left: calc(var(--track) - 1px); top: 0; bottom: var(--bend); width: 2px; background: var(--line); view-timeline: --thread block; view-timeline-inset: 50%; }
+  .thread::after { content: ""; position: absolute; inset: 0; background: var(--teal); transform-origin: top; }
+  .journey > .section::before { content: ""; position: absolute; z-index: 1; left: var(--track); top: var(--pad); width: 14px; height: 14px; margin: 0.15rem 0 0 -7px; border-radius: 50%; border: 2px solid var(--teal); background: var(--teal); }
+  /* the bend: down, round the corner, across to the centre, round again and down into a node */
+  .bend { position: relative; height: var(--bend); --r: min(3rem, 8vw); view-timeline: --turn block; view-timeline-inset: 50%; }
+  .bend::before, .bend::after { content: ""; position: absolute; height: 50%; border: 0 solid var(--teal); }
+  .bend::before { top: 0; left: calc(var(--track) - 1px); right: calc(50% + var(--r) - 1px); border-width: 0 0 2px 2px; border-bottom-left-radius: var(--r); }
+  .bend::after { top: calc(50% - 2px); left: calc(50% - var(--r) + 1px); width: var(--r); border-width: 2px 2px 0 0; border-top-right-radius: var(--r); height: calc(50% + 2px); }
+  .bend i { position: absolute; z-index: 1; left: 50%; bottom: -7px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--pink); }
+  /* phones: the thread keeps clear of the edge, the text keeps clear of the thread, smaller nodes */
+  @media (max-width: 40rem) {
+    .journey { --track: 1.5rem; }
+    .journey > .section { padding-left: 3.25rem; }
+    .journey > .section::before { width: 9px; height: 9px; margin: 0.3rem 0 0 -4.5px; }
+  }
+
+  /* Scroll-driven motion: progressive enhancement, static where unsupported. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .thread::after { animation-name: pour; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --thread; animation-range: cover; }
+      .bend::before { animation-name: turn-in; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --turn; animation-range: cover; }
+      .bend::after { animation-name: turn-out; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --turn; animation-range: cover; }
+      .journey > .section::before { animation-name: reach; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(block 0% 50%); animation-range: entry; }
+      .vision { view-timeline: --vision; }
+      .statement span {
+        animation-name: ink; animation-timing-function: linear; animation-fill-mode: both;
+        animation-timeline: --vision;
+        animation-range: cover calc(15% + var(--i) * 2%) cover calc(25% + var(--i) * 2%);
+      }
+    }
+  }
+  @keyframes ink { from { opacity: 0.12; } }
+  @keyframes pour { from { transform: scaleY(0); } }
+  /* the bend carries on from the thread: down and across first, then round and down to the node */
+  @keyframes turn-in { from { clip-path: inset(0 100% 100% 0); } 20% { clip-path: inset(0 calc(100% - var(--r)) 0 0); } 70%, to { clip-path: inset(0); } }
+  @keyframes turn-out { from, 70% { clip-path: inset(0 100% 0 0); } 85% { clip-path: inset(0 0 calc(100% - 2px) 0); } to { clip-path: inset(0); } }
+  @keyframes reach { from, 70% { background: #fff; scale: 0.7; } }
+</style>

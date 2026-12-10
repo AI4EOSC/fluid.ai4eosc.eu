@@ -1,0 +1,27 @@
+[
+  {
+    "name": "AI4EOSC",
+    "url": "https://ai4eosc.eu",
+    "text": "The AI platform for EOSC that this project builds on and extends.",
+    "logo": "/src/assets/collab/ai4eosc.png"
+  },
+  {
+    "name": "iMagine",
+    "url": "https://www.imagine-ai.eu",
+    "text": "AI image analysis for marine and aquatic science.",
+    "logo": "/src/assets/collab/imagine.png"
+  },
+  {
+    "name": "AI4Life",
+    "url": "https://ai4life.eurobioimaging.eu",
+    "text": "AI models and tools for bioimaging in the life sciences.",
+    "logo": "/src/assets/collab/ai4life.png"
+  },
+  {
+    "name": "EOSC-ARENA",
+    "url": "https://arena.ai4eosc.eu",
+    "text": "A sister project bringing AI agents to the same platform.",
+    "logo": "/src/assets/collab/eosc-arena.png",
+    "scale": 1.3
+  }
+]

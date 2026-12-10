@@ -1,0 +1,72 @@
+{
+  "title": "The project",
+  "description": "Objectives, approach, expected outcomes and key facts of the FLUID-AI4EOSC project.",
+  "header": {
+    "label": "The project",
+    "title": "From FAIR to AI-ready",
+    "lead": "FLUID-AI4EOSC aims to transform the EOSC into a dynamic, AI-ready ecosystem, significantly enhancing the interoperability, machine-actionability and AI readiness of data and models across European Research Infrastructures.",
+    "intro": "In 36 months: a Competence Centre for AI on EOSC, shared standards for data and models, and platforms that *do not require an AI specialist*.",
+    "facts": [
+      {
+        "value": "36",
+        "text": "months, from October 2026"
+      },
+      {
+        "value": "3",
+        "text": "action pillars"
+      },
+      {
+        "value": "{useCases}",
+        "text": "use cases to test them"
+      }
+    ]
+  },
+  "ambition": {
+    "title": "Data and Models Liquidity",
+    "paragraphs": [
+      "Data, AI/ML models and solutions within the EOSC do not yet work together. We introduce the concept of Data and Models Liquidity, building on and extending the FAIR principles to address the unique demands of AI-ready data and models: structured, annotated and ready for AI/ML workflows.",
+      "The work extends [AI4EOSC](https://ai4eosc.eu) and is validated through [eight real-world use cases](/use-cases/) from representative Research Infrastructures."
+    ]
+  },
+  "keyFacts": [
+    {
+      "value": "€7,499,643.76",
+      "text": "EU contribution"
+    },
+    {
+      "value": "36 months",
+      "text": "1 October 2026 to 30 September 2029"
+    },
+    {
+      "value": "{grant}",
+      "text": "Grant agreement"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Coordinator",
+      "value": "Consejo Superior de Investigaciones Científicas (CSIC), Spain"
+    },
+    {
+      "label": "Programme",
+      "value": "Horizon Europe, Research Infrastructures"
+    },
+    {
+      "label": "Type of action",
+      "value": "Research and Innovation Action (RIA)"
+    },
+    {
+      "label": "Call topic",
+      "value": "HORIZON-INFRA-2025-01-EOSC-03: Advancing AI-readiness and machine-actionability in the EOSC ecosystem"
+    }
+  ],
+  "closing": {
+    "label": "Next: use cases",
+    "title": "A plan is only as good as its test.",
+    "text": "Eight use cases from Research Infrastructures show whether the three pillars hold up.",
+    "button": {
+      "label": "See how they are tested",
+      "href": "/use-cases/"
+    }
+  }
+}

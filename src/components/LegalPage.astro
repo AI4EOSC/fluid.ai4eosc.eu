@@ -2,17 +2,19 @@
 // Plain text pages (privacy, legal notice, accessibility): a short heading with tabs between the three,
 // then numbered sections with an index that stays in view on wide screens.
 import Layout from "../layouts/Layout.astro";
-interface Props { title: string; description: string; updated: string }
+import { getLegal } from "../lib/legal";
+import { longDate } from "../lib/news";
+interface Props { title: string; description: string; updated: Date }
 const { title, description, updated } = Astro.props;
-const pages = [["/privacy-policy/", "Privacy policy"], ["/legal-notice/", "Legal notice"], ["/accessibility/", "Accessibility"]];
+const pages = await getLegal();
 ---
 <Layout title={title} description={description}>
   <header class="head stack">
     <h1>{title}</h1>
     <p class="lead">{description}</p>
-    <p class="label">Last updated: {updated}</p>
+    <p class="label">Last updated: {longDate(updated)}</p>
     <nav class="tabs" aria-label="Legal pages">
-      {pages.map(([href, text]) => <a href={href} aria-current={text === title ? "page" : undefined}>{text}</a>)}
+      {pages.map((p) => <a href={`/${p.id}/`} aria-current={p.data.title === title ? "page" : undefined}>{p.data.title}</a>)}
     </nav>
   </header>
   <div class="body">
@@ -54,7 +56,7 @@ const pages = [["/privacy-policy/", "Privacy policy"], ["/legal-notice/", "Legal
   article :global(h2) { counter-increment: section; scroll-margin-top: 6.5rem; margin: 2.75rem 0 1rem; padding-top: 2.75rem; border-top: 1px solid var(--line); font-size: var(--h3); }
   article :global(h2)::before { content: counter(section, decimal-leading-zero); display: block; margin-bottom: 0.5rem; font: 400 0.8rem var(--mono); letter-spacing: 0.15em; color: var(--teal); }
   article :global(h2:first-child) { margin-top: 0; padding-top: 0; border-top: 0; }
-  article :global(p) { margin-bottom: 1rem; line-height: 1.7; color: var(--slate); }
+  article :global(p) { margin-bottom: 1rem; line-height: 1.7; color: var(--slate); text-align: justify; hyphens: auto; }
   article :global(a) { color: var(--navy); }
 
   @media (min-width: 62rem) {

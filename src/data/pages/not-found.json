@@ -1,0 +1,10 @@
+{
+  "title": "Page not found",
+  "header": {
+    "label": "404",
+    "title": "This stream ran dry",
+    "lead": "The page you are looking for does not exist or has moved.",
+    "intro": "Every stream leads back somewhere. Start again from the [home page](/).",
+    "facts": []
+  }
+}

@@ -1,10 +1,11 @@
 ---
 // Opening of every inner page: title on navy, one wave down into the white of the page (the footer's
-// way in, reversed), and right below it the introduction (the slot) with the page's own key facts.
+// way in, reversed), and right below it the introduction with the page's own key facts.
 import Wave from "./Wave.astro";
 import HeroArt from "./HeroArt.astro";
-interface Props { label: string; title: string; lead: string; facts?: [value: string, text: string][] }
-const { label, title, lead, facts } = Astro.props;
+import { rich } from "../lib/rich";
+interface Props { label: string; title: string; lead: string; intro: string; facts?: { value: string; text: string }[] }
+const { label, title, lead, intro, facts = [] } = Astro.props;
 ---
 <div class="cover">
   <section class="page-hero" data-navy>
@@ -17,10 +18,10 @@ const { label, title, lead, facts } = Astro.props;
     <div class="sea"><Wave into="#fff" rising /></div>
   </section>
   <section class="intro">
-    <p class="words" data-reveal><slot /></p>
-    {facts && (
+    <p class="words" data-reveal set:html={rich(intro)} />
+    {facts.length > 0 && (
       <ol class="facts">
-        {facts.map(([value, text], i) => (
+        {facts.map(({ value, text }, i) => (
           <li data-reveal style={`--delay:${0.15 + i * 0.2}s`}><b>{value}</b><span>{text}</span></li>
         ))}
       </ol>
@@ -32,10 +33,13 @@ const { label, title, lead, facts } = Astro.props;
   .page-hero { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 2rem 5vw; min-height: 78svh; padding: 7rem var(--gutter) calc(var(--crest) + 1rem); background: linear-gradient(var(--navy) calc(100% - 4px), #fff 0); }
   .copy { position: relative; z-index: 1; }
   .drawing { position: relative; z-index: 1; flex: none; width: clamp(12rem, 24vw, 21rem); margin-right: 4vw; }
+  /* the map of Europe needs more room than a drawing; it may reach into the padding so the opening stays as tall */
+  .drawing:has(:global(.map)) { width: clamp(18rem, min(46vw, 85svh), 42rem); margin: -1rem 0 -3rem; }
   /* phones and tablets: smaller, above the title */
   @media (max-width: 62rem) {
     .page-hero { flex-direction: column; align-items: flex-start; justify-content: center; }
     .drawing { order: -1; width: min(9rem, 20svh); margin: 0; }
+    .drawing:has(:global(.map)) { width: min(22rem, 100%, 40svh); align-self: center; margin: 0; }
   }
   .sea { position: absolute; inset: auto 0 0; height: var(--crest); pointer-events: none; }
   .sea :global(.wave) { height: 100%; }
@@ -52,4 +56,13 @@ const { label, title, lead, facts } = Astro.props;
   .facts span { color: var(--slate); }
   @media (min-width: 62rem) { .intro { grid-template-columns: 1fr 1fr; } }
   .intro :global(em) { font-style: normal; color: var(--teal); }
+  /* the opening surfaces line by line, and the drawing settles beside it */
+  @media (prefers-reduced-motion: no-preference) {
+    .copy > * { animation: hero-line 1s var(--ease) 0.25s backwards; }
+    .copy > :nth-child(2) { animation-delay: 0.35s; }
+    .copy > :nth-child(3) { animation-delay: 0.45s; }
+    .drawing { animation: hero-art 1.6s var(--ease) 0.35s backwards; }
+  }
+  @keyframes hero-line { from { opacity: 0; translate: 0 1.5rem; } }
+  @keyframes hero-art { from { opacity: 0; scale: 0.92; } }
 </style>

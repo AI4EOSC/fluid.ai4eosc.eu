@@ -1,0 +1,24 @@
+{
+  "title": "News",
+  "description": "News and events from the FLUID-AI4EOSC project.",
+  "header": {
+    "label": "News and events",
+    "title": "Where we have been",
+    "lead": "Events, talks and milestones of FLUID-AI4EOSC since it started in October 2026.",
+    "intro": "Conferences, stands and talks: *where the project has been* and what it took there.",
+    "facts": []
+  },
+  "closing": {
+    "label": "Stay in the loop",
+    "title": "Follow the project as it happens.",
+    "text": "Shorter updates, event announcements and results appear first on LinkedIn.",
+    "button": {
+      "label": "Follow on LinkedIn",
+      "href": "https://www.linkedin.com/showcase/fluid-ai4eosc/"
+    },
+    "more": {
+      "label": "Press and project kit",
+      "href": "/resources/"
+    }
+  }
+}

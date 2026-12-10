@@ -1,5 +1,5 @@
 ---
-# Copy this file to a new one without the underscore. The file name is the address: my-story.md -> /news/my-story/
+# The easy way is Pages CMS (see the README). By hand: copy this file to a new one without the underscore. The file name is the address: my-story.md -> /news/my-story/
 title: Story title
 type: News                 # News | Event | Video (a YouTube externalUrl brings its own picture)
 date: 2026-01-31           # YYYY-MM-DD, newest first. An event dated today or later is shown at the top as upcoming

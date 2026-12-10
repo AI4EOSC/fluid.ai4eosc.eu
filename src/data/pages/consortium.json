@@ -1,0 +1,33 @@
+{
+  "title": "Consortium",
+  "description": "The {partners} partners from {countries} countries behind FLUID-AI4EOSC, coordinated by CSIC.",
+  "header": {
+    "label": "Consortium",
+    "title": "{partners} partners, {countries} countries",
+    "lead": "Research centres, universities, Research Infrastructures and companies, coordinated by the Spanish National Research Council (CSIC).",
+    "intro": "Some partners bring the research data, others the computing or the standards. This consortium exists to make them *work as one*.",
+    "facts": [
+      {
+        "value": "{partners}",
+        "text": "partners"
+      },
+      {
+        "value": "{countries}",
+        "text": "countries"
+      },
+      {
+        "value": "CSIC",
+        "text": "coordinates the project"
+      }
+    ]
+  },
+  "closing": {
+    "label": "Next: news",
+    "title": "What we are doing together.",
+    "text": "Events, talks and milestones of the project.",
+    "button": {
+      "label": "Read the news",
+      "href": "/news/"
+    }
+  }
+}

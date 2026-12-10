@@ -1,10 +1,11 @@
 ---
 // Events still to come are listed first, soonest on top. Everything else is a card; the newest one takes a
-// full row. With JavaScript they can be filtered by type and appear nine at a time.
+// full row. With JavaScript they can be searched, filtered by type and appear nine at a time.
 import Layout from "../../layouts/Layout.astro";
 import PageHero from "../../components/PageHero.astro";
 import NewsCard from "../../components/NewsCard.astro";
-import { calendarUrl, eventTime, getNews, longDate } from "../../lib/news";
+import { news as page } from "../../lib/content";
+import { calendarUrl, eventTime, getNews, longDate, searchText } from "../../lib/news";
 const news = await getNews();
 const types = (["News", "Event", "Video"] as const).filter((t) => news.some((n) => n.data.type === t));
 const iso = (d: Date) => d.toISOString().slice(0, 10);
@@ -13,10 +14,8 @@ const today = iso(new Date());
 const upcoming = news.filter((n) => n.data.type === "Event" && iso(n.data.date) >= today).reverse();
 const month = new Intl.DateTimeFormat("en-GB", { month: "short", timeZone: "UTC" });
 ---
-<Layout title="News" description="News and events from the FLUID-AI4EOSC project.">
-  <PageHero label="News and events" title="Where we have been" lead="Events, talks and milestones of FLUID-AI4EOSC since it started in October 2026.">
-    Conferences, stands and talks: <em>where the project has been</em> and what it took there.
-  </PageHero>
+<Layout title={page.title} description={page.description}>
+  <PageHero {...page.header} />
 
   <section class="section">
     {upcoming.length > 0 && (
@@ -39,19 +38,27 @@ const month = new Intl.DateTimeFormat("en-GB", { month: "short", timeZone: "UTC"
         </ul>
       </div>
     )}
+    <div class="tools">
     {types.length > 1 && (
       <div class="filters" role="group" aria-label="Filter stories">
-        <button type="button" data-filter="all" aria-pressed="true">All <small>{news.length - upcoming.length}</small></button>
-        {types.map((t) => <button type="button" data-filter={t} aria-pressed="false">{t === "News" ? t : `${t}s`} <small>{news.filter((n) => n.data.type === t && !upcoming.includes(n)).length}</small></button>)}
+        <button type="button" class="fill" data-filter="all" aria-pressed="true">All <small>{news.length - upcoming.length}</small></button>
+        {types.map((t) => <button type="button" class="fill" data-filter={t} aria-pressed="false">{t === "News" ? t : `${t}s`} <small>{news.filter((n) => n.data.type === t && !upcoming.includes(n)).length}</small></button>)}
       </div>
     )}
-    <ol class="grid">
-      {news.map((story) => <li data-type={story.data.type} data-date={iso(story.data.date)} class:list={{ featured: story === news.find((n) => !upcoming.includes(n)) }} hidden={upcoming.includes(story)} data-reveal><NewsCard story={story} /></li>)}
+      <label class="search">
+        <span class="sr">Search news by word, title or date</span>
+        <input type="search" id="search" placeholder="Search by word, title or date" autocomplete="off" />
+      </label>
+    </div>
+    <p class="none" role="status" hidden>No stories match your search.</p>
+    <ol class="grid stories">
+      {news.map((story) => <li data-type={story.data.type} data-date={iso(story.data.date)} data-search={searchText(story)} class:list={{ featured: story === news.find((n) => !upcoming.includes(n)) }} hidden={upcoming.includes(story)} data-reveal><NewsCard story={story} /></li>)}
     </ol>
     <p class="more"><button type="button" class="btn" id="more" hidden>Show more</button></p>
   </section>
 </Layout>
 <script>
+  import { words } from "../../lib/words";
   document.addEventListener("astro:page-load", () => {
     const items = [...document.querySelectorAll<HTMLElement>(".grid > li[data-type]")];
     const more = document.getElementById("more");
@@ -61,18 +68,34 @@ const month = new Intl.DateTimeFormat("en-GB", { month: "short", timeZone: "UTC"
     let type = "all";
     let limit = step;
     const today = new Date().toISOString().slice(0, 10);
+    const search = document.querySelector<HTMLInputElement>("#search")!;
+    const none = document.querySelector<HTMLElement>(".none")!;
+    const tools = document.querySelector<HTMLElement>(".tools")!;
+    const grid = document.querySelector<HTMLElement>(".grid")!;
+    let query: string[] = [];
     const rows = [...document.querySelectorAll<HTMLElement>(".upcoming li")];
     rows.forEach((li) => (li.hidden = li.dataset.date! < today));
-    document.querySelector(".upcoming")?.toggleAttribute("hidden", rows.every((li) => li.hidden));
+    const upcoming = document.querySelector(".upcoming");
     // an event still to come is already at the top, so it stays out of the grid
     const isUpcoming = (li: HTMLElement) => li.dataset.type === "Event" && li.dataset.date! >= today;
     const apply = () => {
       let matches = 0;
+      const was = tools.getBoundingClientRect().top;
+      // a search looks through everything, upcoming events included, so their block steps aside
+      const searching = query.length > 0;
+      upcoming?.toggleAttribute("hidden", searching || rows.every((li) => li.hidden));
       for (const li of items) {
-        li.hidden = isUpcoming(li) || !(type === "all" || li.dataset.type === type) || ++matches > limit;
-        li.classList.toggle("featured", !li.hidden && matches === 1);
+        const found = query.every((word) => li.dataset.search!.includes(` ${word}`));
+        li.hidden = (!searching && isUpcoming(li)) || !found || !(type === "all" || li.dataset.type === type) || ++matches > limit;
+        li.classList.toggle("featured", !searching && !li.hidden && matches === 1);
       }
       more.hidden = matches <= limit;
+      none.hidden = matches > 0;
+      // the search box must not move under the reader: keep a screenful below it however few stories are left,
+      // and make up for the upcoming events above it appearing or going
+      grid.style.minHeight = searching || type !== "all" ? "100svh" : "";
+      grid.style.alignContent = "start";
+      scrollBy({ top: tools.getBoundingClientRect().top - was, behavior: "instant" });
     };
     buttons.forEach((b) => b.addEventListener("click", () => {
       type = b.dataset.filter!;
@@ -81,6 +104,7 @@ const month = new Intl.DateTimeFormat("en-GB", { month: "short", timeZone: "UTC"
       apply();
     }));
     more.addEventListener("click", () => { limit += step; apply(); });
+    search.addEventListener("input", () => { query = words(search.value); limit = step; apply(); });
     apply();
   });
 </script>
@@ -89,7 +113,8 @@ const month = new Intl.DateTimeFormat("en-GB", { month: "short", timeZone: "UTC"
   .upcoming[hidden], .upcoming li[hidden] { display: none; }
   /* navy blocks, so that what is still to come stands apart from what has happened */
   .upcoming ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1.5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
-  .upcoming li { display: flex; flex-direction: column; gap: 1.5rem; padding: clamp(1.75rem, 3vw, 2.75rem); background: var(--navy); color: #fff; }
+  .upcoming li { display: flex; flex-direction: column; gap: 1.5rem; padding: clamp(1.75rem, 3vw, 2.75rem); background: radial-gradient(90% 130% at 100% 0%, rgb(23 134 178 / 0.45), transparent 62%), var(--navy); color: #fff; transition: translate 0.45s var(--ease), box-shadow 0.45s var(--ease); }
+  .upcoming li:hover { translate: 0 -4px; box-shadow: 0 24px 34px -24px rgb(11 42 74 / 0.75); }
   .upcoming li > div { display: flex; flex-direction: column; flex: 1; }
   .day { display: flex; align-items: baseline; gap: 0.6rem; color: var(--line); }
   .day b { font-size: clamp(3.5rem, 6vw, 5.5rem); font-weight: 200; line-height: 0.9; color: #fff; }
@@ -99,13 +124,19 @@ const month = new Intl.DateTimeFormat("en-GB", { month: "short", timeZone: "UTC"
   .upcoming h3 a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
   .upcoming p { max-width: 36rem; color: var(--line); }
   .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: auto; padding-top: 1.5rem; font-size: 0.95rem; }
-  .filters { display: none; flex-wrap: wrap; gap: 0.75rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
-  :global(.js) .filters { display: flex; }
+  .tools { display: none; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.25rem 2rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  :global(.js) .tools { display: flex; }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .search { flex: 1 1 16rem; max-width: 24rem; margin-left: auto; }
+  .search input { width: 100%; padding: 0.55rem 1rem; font: inherit; font-size: 0.95rem; color: var(--navy); background: var(--ice); border: 0; border-bottom: 2px solid var(--line); border-radius: 0; }
+  .search input:focus { outline: 2px solid transparent; border-color: var(--teal); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .none { color: var(--slate); }
+  .none[hidden] { display: none; }
   .filters button { padding: 0.5rem 1.25rem; font: inherit; font-size: 0.95rem; color: var(--navy); background: transparent; border: 1px solid var(--line); cursor: pointer; transition: background 0.3s, color 0.3s, border-color 0.3s; }
   .filters button:hover { border-color: var(--teal); }
   .filters small { margin-left: 0.35rem; font: 400 0.75rem var(--mono); opacity: 0.65; }
   .filters button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
-  .grid { display: grid; gap: clamp(3rem, 5vw, 4.5rem) 3vw; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); margin: 0; padding: 0; list-style: none; }
   .grid > li[hidden] { display: none; }
   .more { text-align: center; margin-top: 4rem; }
   .more button { font: inherit; cursor: pointer; }

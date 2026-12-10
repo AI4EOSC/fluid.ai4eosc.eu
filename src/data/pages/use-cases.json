@@ -1,0 +1,55 @@
+{
+  "title": "Use cases",
+  "description": "Eight use cases from European Research Infrastructures validate FLUID-AI4EOSC.",
+  "header": {
+    "label": "Use cases",
+    "title": "Eight real tests",
+    "lead": "Research Infrastructures bring their own research problems to try Data and Models Liquidity in practice.",
+    "intro": "Each one starts with different data and asks the same thing: can it be *found, combined and reused* without writing everything from scratch?",
+    "facts": [
+      {
+        "value": "{useCases}",
+        "text": "use cases from Research Infrastructures"
+      },
+      {
+        "value": "3",
+        "text": "questions asked of each one"
+      },
+      {
+        "value": "1",
+        "text": "framework that learns from all"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "pillar": "Skills",
+      "title": "Can a research team learn to do it?",
+      "text": "With the support and training of the EOSC AI/ML Competence Centre, without building that knowledge from zero."
+    },
+    {
+      "pillar": "Interoperability",
+      "title": "Can data and models be combined?",
+      "text": "Across platforms and scientific disciplines, using shared semantics and technical standards."
+    },
+    {
+      "pillar": "Accessibility",
+      "title": "Can a non-specialist run it?",
+      "text": "On platforms extended from AI4EOSC, so the effort goes into the science and not into the tooling."
+    }
+  ],
+  "validation": {
+    "title": "Eight streams, one framework",
+    "text": "What each use case learns flows back into the Data and Models Liquidity framework, so it works beyond the project.",
+    "note": "These descriptions are provisional. The final ones will be published here as the work gets under way."
+  },
+  "closing": {
+    "label": "Next: consortium",
+    "title": "Who brings the data.",
+    "text": "{partners} partners from {countries} countries, among them the Research Infrastructures behind the use cases.",
+    "button": {
+      "label": "Meet the partners",
+      "href": "/consortium/"
+    }
+  }
+}

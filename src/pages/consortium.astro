@@ -1,28 +1,21 @@
 ---
 import { Image } from "astro:assets";
-import type { ImageMetadata } from "astro";
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
-import { partners } from "../data/site";
-import { logoSize, partnerNudge } from "../lib/logoSize";
-const files = import.meta.glob<{ default: ImageMetadata }>("../assets/partners/*.png", { eager: true });
-const sized = await Promise.all(partners.map(async (p) => {
-  const img = files[`../assets/partners/${p.logo}.png`].default;
-  return { ...p, img, size: await logoSize(`src/assets/partners/${p.logo}.png`, img.width / img.height, 14, partnerNudge[p.logo]) };
-}));
+import { consortium, partners } from "../lib/content";
+import { withLogos } from "../lib/logos";
+const sized = await withLogos(partners, 14);
 // the country with most partners first, then alphabetically
 const countries = [...new Set(sized.map((p) => p.country))]
   .map((name) => ({ name, id: name.toLowerCase().replaceAll(" ", "-"), members: sized.filter((p) => p.country === name) }))
   .sort((a, b) => b.members.length - a.members.length || a.name.localeCompare(b.name));
 ---
-<Layout title="Consortium" description="The 28 partners from 12 countries behind FLUID-AI4EOSC, coordinated by CSIC.">
-  <PageHero label="Consortium" facts={[["28", "partners"], ["12", "countries"], ["CSIC", "coordinates the project"]]} title="28 partners, 12 countries" lead="Research centres, universities, Research Infrastructures and companies, coordinated by the Spanish National Research Council (CSIC).">
-    Some partners bring the research data, others the computing or the standards. This consortium exists to make them <em>work as one</em>.
-  </PageHero>
+<Layout title={consortium.title} description={consortium.description}>
+  <PageHero {...consortium.header} />
 
   <section class="section">
     <nav class="index" aria-label="Partners by country">
-      {countries.map((c) => <a href={`#${c.id}`}>{c.name} <span>{c.members.length}</span></a>)}
+      {countries.map((c) => <a class="fill" href={`#${c.id}`}>{c.name} <span>{c.members.length}</span></a>)}
     </nav>
     <ol class="countries">
       {countries.map((c) => (
@@ -36,7 +29,7 @@ const countries = [...new Set(sized.map((p) => p.country))]
               <li>
                 <a href={p.url}>
                 <span class="logo"><Image src={p.img} alt="" width={320} style={p.size} /></span>
-                <span class="name">{p.name}{p.logo === "csic" && <b class="label accent">Coordinator</b>}<small>{new URL(p.url).hostname.replace("www.", "")}</small></span>
+                <span class="name">{p.name}{p.coordinator && <b class="label accent">Coordinator</b>}<small>{new URL(p.url).hostname.replace("www.", "")}</small></span>
                 </a>
               </li>
             ))}
