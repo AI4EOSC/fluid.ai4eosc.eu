@@ -1,10 +1,37 @@
-# fluid.ai4eosc.eu
+<p align="center">
+  <a href="https://fluid.ai4eosc.eu">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="public/brand/logo-neg.svg">
+      <img src="public/brand/logo.svg" alt="FLUID-AI4EOSC" width="460">
+    </picture>
+  </a>
+</p>
 
-Website of [FLUID-AI4EOSC](https://fluid.ai4eosc.eu), built with [Astro](https://astro.build) and deployed to GitHub Pages. Fully static.
+<p align="center">
+  <b>FAIR Liquidity Unifying Interoperable Data and AI</b><br>
+  Making the European Open Science Cloud AI-ready
+</p>
+
+<p align="center">
+  <a href="https://fluid.ai4eosc.eu">Website</a> ·
+  <a href="https://cordis.europa.eu/project/id/101292610">CORDIS</a> ·
+  <a href="https://ai4eosc.eu">AI4EOSC</a> ·
+  <a href="https://www.linkedin.com/showcase/fluid-ai4eosc/">LinkedIn</a> ·
+  <a href="https://www.youtube.com/@ai4eosc">YouTube</a>
+</p>
+
+---
+
+This repository holds the source of [fluid.ai4eosc.eu](https://fluid.ai4eosc.eu), the website of the FLUID-AI4EOSC project. It is a fully static site built with [Astro](https://astro.build) and deployed to GitHub Pages. Its content can be edited without code through [Pages CMS](https://pagescms.org).
+
+## Quick start
+
+You need Node.js 22 or later.
 
 ```sh
 npm install
 npm run dev          # http://localhost:4321
+npm test
 npm run build && npm run check:links
 ```
 
@@ -64,3 +91,12 @@ In the repository settings:
 - Set Pages source to "GitHub Actions" and the custom domain to `fluid.ai4eosc.eu` (`public/CNAME`).
 - Under Actions > General > Workflow permissions, enable "Allow GitHub Actions to create and approve pull requests". Without it the pull requests are not opened.
 - Under General, enable "Automatically delete head branches".
+
+## Funding
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/eu-funded-white.png">
+  <img src=".github/eu-funded.png" alt="Funded by the European Union" width="300" align="left">
+</picture>
+
+FLUID-AI4EOSC (FAIR Liquidity Unifying Interoperable Data and AI) has received funding from the European Union's Horizon Europe programme under grant agreement No. [101292610](https://cordis.europa.eu/project/id/101292610). The project is coordinated by the [Spanish National Research Council (CSIC)](https://www.csic.es/en).
