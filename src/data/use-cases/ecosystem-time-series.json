@@ -20,6 +20,9 @@
     }
   ],
   "infrastructure": "eLTER RI",
+  "websites": [
+    "https://elter-ri.eu"
+  ],
   "domain": "Environment: long-term ecosystem research",
   "lead": "Helmholtz Centre for Environmental Research (UFZ)",
   "partners": "Karlsruhe Institute of Technology (KIT)",

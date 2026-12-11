@@ -20,6 +20,9 @@
     }
   ],
   "infrastructure": "Euro-BioImaging",
+  "websites": [
+    "https://www.eurobioimaging.eu"
+  ],
   "domain": "Life sciences: biological and biomedical imaging",
   "lead": "European Molecular Biology Laboratory (EMBL)",
   "partners": "Euro-BioImaging",

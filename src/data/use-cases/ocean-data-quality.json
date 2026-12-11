@@ -20,6 +20,9 @@
     }
   ],
   "infrastructure": "SeaDataNet",
+  "websites": [
+    "https://www.seadatanet.org"
+  ],
   "domain": "Marine science: ocean temperature and salinity",
   "lead": "MARIS",
   "partners": "INGV, University of Liège",
