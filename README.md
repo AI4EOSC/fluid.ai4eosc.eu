@@ -99,4 +99,4 @@ In the repository settings:
   <img src=".github/eu-funded.png" alt="Funded by the European Union" width="300" align="left">
 </picture>
 
-FLUID-AI4EOSC has received funding from the European Union's Horizon Europe programme under grant agreement No. [101292610](https://cordis.europa.eu/project/id/101292610).
+FLUID-AI4EOSC (FAIR Liquidity Unifying Interoperable Data and AI) has received funding from the European Union's Horizon Europe programme under grant agreement No. [101292610](https://cordis.europa.eu/project/id/101292610).
