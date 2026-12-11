@@ -51,7 +51,7 @@ export const partners = load("partners", z.array(partner).min(1), partnersData);
 const useCase = z.object({
   name: text, order: z.coerce.number(), icon: icon(useCaseIcons), text,
   // the case's own page
-  title: text, intro: text, facts: z.array(fact).max(3).default([]), infrastructure: text, domain: text, lead: text, partners: optional(text), data: text, models: text,
+  title: text, intro: text, facts: z.array(fact).max(3).default([]), infrastructure: text, websites: z.array(z.url()).default([]), domain: text, lead: text, partners: optional(text), data: text, models: text,
   challenge: text, goals: z.array(text).min(1), outcomes: z.array(text).min(1),
 });
 // one file per case, added and removed from the CMS; the file name is the address of its page

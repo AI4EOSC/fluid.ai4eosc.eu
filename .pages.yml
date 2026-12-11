@@ -112,6 +112,10 @@ content:
         label: Research Infrastructure
         type: string
         required: true
+      - name: websites
+        label: Its websites (full addresses, with https://)
+        type: string
+        list: true
       - name: domain
         label: Domain
         type: string

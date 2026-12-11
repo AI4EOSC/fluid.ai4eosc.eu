@@ -20,6 +20,9 @@
     }
   ],
   "infrastructure": "ARIADNE RI",
+  "websites": [
+    "https://www.ariadne-research-infrastructure.eu"
+  ],
   "domain": "Cultural heritage and archaeology",
   "lead": "ARIADNE RI",
   "data": "A selected part of the ARIADNE records and knowledge graph",

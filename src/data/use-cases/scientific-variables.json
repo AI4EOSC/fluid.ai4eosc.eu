@@ -20,6 +20,10 @@
     }
   ],
   "infrastructure": "AgroPortal and EarthPortal",
+  "websites": [
+    "https://agroportal.eu",
+    "https://earthportal.eu"
+  ],
   "domain": "Agronomy, agroecology and environmental sciences",
   "lead": "French National Research Institute for Agriculture, Food and Environment (INRAE)",
   "partners": "CNRS",
