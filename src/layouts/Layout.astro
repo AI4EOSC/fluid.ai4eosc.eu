@@ -68,6 +68,12 @@ const og = path in ogPages || /^(news|use-cases)\/./.test(path) ? path : "home";
         }
       });
   document.addEventListener("astro:page-load", () => {
+        // links to other sites open in a new tab; done here so it also covers links written in the CMS
+        document.querySelectorAll<HTMLAnchorElement>('a[href^="http"]').forEach((a) => {
+          if (a.host === location.host) return;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+        });
         const io = new IntersectionObserver(
           (entries) => entries.forEach((e) => {
             if (!e.isIntersecting) return;

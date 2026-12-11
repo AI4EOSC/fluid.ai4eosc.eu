@@ -72,6 +72,7 @@ Reuse these. Add a new one only when a specific element breaks, and keep it loca
 - The home page has its own light cover.
 - Legal pages are the exception: light header, tabs and an index.
 - Pages end with the footer, and its closing block points to the next page worth reading.
+- Links to other sites open in a new tab. `Layout.astro` does it for every link, so do not add `target` by hand.
 - The header is clear at the top and frosted glass once scrolled. It turns dark whenever it sits over navy: mark every navy block with `data-navy`.
 
 ## 6. Water and waves

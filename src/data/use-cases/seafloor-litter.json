@@ -20,6 +20,9 @@
     }
   ],
   "infrastructure": "EMODnet Chemistry",
+  "websites": [
+    "https://emodnet.ec.europa.eu/en/chemistry"
+  ],
   "domain": "Marine science: marine litter and underwater images",
   "lead": "MARIS",
   "partners": "Ifremer, OGS",

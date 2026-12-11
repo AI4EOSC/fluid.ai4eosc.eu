@@ -20,6 +20,9 @@
     }
   ],
   "infrastructure": "Data Terra",
+  "websites": [
+    "https://www.data-terra.org"
+  ],
   "domain": "Environmental sciences",
   "lead": "CNRS and Université Clermont Auvergne",
   "partners": "Ifremer",

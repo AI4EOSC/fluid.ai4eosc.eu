@@ -46,7 +46,15 @@ const facts = [
       <h2>Who and with what</h2>
     </div>
     <dl>
-      {facts.map(([label, value]) => <div><dt class="label">{label}</dt><dd>{value}</dd></div>)}
+      {facts.map(([label, value]) => (
+        <div>
+          <dt class="label">{label}</dt>
+          <dd>
+            {value}
+            {label === "Research Infrastructure" && c.websites.map((url) => <a class="arrow" href={url}>{new URL(url).hostname.replace(/^www\./, "")}</a>)}
+          </dd>
+        </div>
+      ))}
     </dl>
   </section>
 
@@ -94,6 +102,7 @@ const facts = [
   dl > div:last-child { border-bottom: 1px solid var(--line); }
   dt { margin-bottom: 0.4rem; }
   dd { margin: 0; color: var(--navy); }
+  dd a { display: inline-block; margin-left: 1.25rem; }
 
   .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem; }
   .turn { display: flex; gap: 0.75rem; }
