@@ -1,0 +1,38 @@
+{
+  "name": "Ocean data quality",
+  "order": 5,
+  "icon": "ocean",
+  "text": "Flag likely errors in ocean temperature and salinity data before they reach its users.",
+  "title": "A second check on ocean measurements",
+  "intro": "SeaDataNet data feeds European marine products, assessments and ocean models. *An error in the data reaches all of them.*",
+  "facts": [
+    {
+      "value": "3.2M",
+      "text": "datasets in the SeaDataNet data lake"
+    },
+    {
+      "value": "18",
+      "text": "months to a tested model"
+    },
+    {
+      "value": "36",
+      "text": "months to run it in the SeaDataNet import"
+    }
+  ],
+  "infrastructure": "SeaDataNet",
+  "domain": "Marine science: ocean temperature and salinity",
+  "lead": "MARIS",
+  "partners": "INGV, University of Liège",
+  "data": "Temperature and salinity profiles from the SeaDataNet data lake",
+  "models": "A transformer model for profile quality control, trained on SeaDataNet data",
+  "challenge": "The central import checks the metadata but not the measured values, so users find the errors later.",
+  "goals": [
+    "Flag possible errors in new profiles with AI.",
+    "Support the traditional quality control, with the data centre taking the final decision.",
+    "Run the model centrally or locally at a data centre."
+  ],
+  "outcomes": [
+    "An open benchmark dataset and a tested model by month 18.",
+    "AI quality control running in the SeaDataNet import by month 36."
+  ]
+}

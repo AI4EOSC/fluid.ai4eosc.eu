@@ -1,0 +1,38 @@
+{
+  "name": "Scientific variables",
+  "order": 4,
+  "icon": "agriculture",
+  "text": "Describe variables from agronomy and environmental science in a common way, with help from AI.",
+  "title": "A shared language for scientific variables",
+  "intro": "A value such as *plant height* depends on what was measured, how and in which unit. Each source describes this differently.",
+  "facts": [
+    {
+      "value": "2",
+      "text": "knowledge graphs of variables by month 18"
+    },
+    {
+      "value": "1",
+      "text": "AI prototype on the project's platform"
+    },
+    {
+      "value": "2",
+      "text": "portals serving the variables: AgroPortal and EarthPortal"
+    }
+  ],
+  "infrastructure": "AgroPortal and EarthPortal",
+  "domain": "Agronomy, agroecology and environmental sciences",
+  "lead": "French National Research Institute for Agriculture, Food and Environment (INRAE)",
+  "partners": "CNRS",
+  "data": "Scientific variables from many sources, gathered into two or three knowledge graphs",
+  "models": "Large language models at first, then models specific to scientific variables",
+  "challenge": "There are many ways to describe variables and no shared pivot between them, so aligning them is manual work.",
+  "goals": [
+    "Build knowledge graphs of variables, using I-ADOPT as the common model.",
+    "Use AI to annotate, align and create variables.",
+    "Support variables in AgroPortal and EarthPortal."
+  ],
+  "outcomes": [
+    "Two knowledge graphs of variables and a first AI prototype by month 18.",
+    "Variables that can be browsed, queried and reused in both portals by month 36."
+  ]
+}

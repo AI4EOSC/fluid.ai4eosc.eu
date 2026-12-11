@@ -18,7 +18,7 @@ const fullTitle = title ? `${title} · FLUID-AI4EOSC` : "FLUID-AI4EOSC · Making
 const url = new URL(Astro.url.pathname, Astro.site);
 // each page and each story has its own sharing picture (src/pages/og); anything else uses the home one
 const path = Astro.url.pathname.replace(/^\/|\/$/g, "");
-const og = path in ogPages || /^news\/./.test(path) ? path : "home";
+const og = path in ogPages || /^(news|use-cases)\/./.test(path) ? path : "home";
 ---
 <!doctype html>
 <html lang="en">

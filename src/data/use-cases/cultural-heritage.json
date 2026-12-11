@@ -1,0 +1,37 @@
+{
+  "name": "Cultural heritage",
+  "order": 8,
+  "icon": "heritage",
+  "text": "Search millions of archaeology and heritage records by asking in everyday language.",
+  "title": "Asking questions of the archaeological record",
+  "intro": "ARIADNE gives access to over *4.2 million* archaeological and cultural heritage resources, linked in a knowledge graph.",
+  "facts": [
+    {
+      "value": "4.2M",
+      "text": "archaeological and heritage resources in ARIADNE"
+    },
+    {
+      "value": "18",
+      "text": "months to a first working version"
+    },
+    {
+      "value": "7B",
+      "text": "parameters in Mistral, the first model to be tried"
+    }
+  ],
+  "infrastructure": "ARIADNE RI",
+  "domain": "Cultural heritage and archaeology",
+  "lead": "ARIADNE RI",
+  "data": "A selected part of the ARIADNE records and knowledge graph",
+  "models": "Open-weight language models, starting with Mistral 7B",
+  "challenge": "Querying the knowledge graph needs a specialist query language, and enriching its metadata by hand is slow and hard to scale.",
+  "goals": [
+    "Let researchers query the knowledge graph in natural language.",
+    "Automate the extraction and tagging of metadata.",
+    "Measure accuracy, usability and scalability."
+  ],
+  "outcomes": [
+    "AI services for metadata and search, tested on the project's infrastructure by month 18.",
+    "Possibly, an open model specialised in cultural heritage."
+  ]
+}

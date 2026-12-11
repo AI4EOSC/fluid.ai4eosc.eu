@@ -1,0 +1,39 @@
+{
+  "name": "Marine plankton imaging",
+  "order": 2,
+  "icon": "plankton",
+  "text": "Extract cell structures from large collections of plankton images and share them as reusable data.",
+  "title": "Marine biodiversity at the cellular level",
+  "intro": "Large collections of 3D images of marine organisms are already public. This case adds *what is inside them*, found by AI.",
+  "facts": [
+    {
+      "value": "2",
+      "text": "image collections made AI-ready: expansion and electron microscopy"
+    },
+    {
+      "value": "3D",
+      "text": "image volumes of plankton"
+    },
+    {
+      "value": "2",
+      "text": "kinds of derived data: segmentations and representations"
+    }
+  ],
+  "infrastructure": "Euro-BioImaging",
+  "domain": "Life sciences: biological and biomedical imaging",
+  "lead": "European Molecular Biology Laboratory (EMBL)",
+  "partners": "Euro-BioImaging",
+  "data": "Expansion and electron microscopy image volumes of plankton",
+  "models": "Segmentation models and phenotype representation models",
+  "challenge": "Raw images are not enough. To use them fully, researchers need the objects of biological interest already extracted and measured.",
+  "goals": [
+    "Make both image collections AI-ready.",
+    "Develop baseline models for key biological tasks.",
+    "Run them on EOSC resources.",
+    "Define how AI-generated data is shared with its raw source, and check its quality automatically."
+  ],
+  "outcomes": [
+    "Segmentations and representations available through the BioImage Archive.",
+    "Pretrained models available for reuse."
+  ]
+}

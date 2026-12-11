@@ -1,0 +1,38 @@
+{
+  "name": "Ecosystem time series",
+  "order": 7,
+  "icon": "biodiversity",
+  "text": "Check and harmonise decades of environmental measurements so they can be reused.",
+  "title": "Quality control for long-term ecosystem data",
+  "intro": "eLTER is a European network of sites that observes ecosystems over the long term. This case works on *10 to 20 years* of its measurements.",
+  "facts": [
+    {
+      "value": "10–20",
+      "text": "years of measurements in the pilot"
+    },
+    {
+      "value": "62",
+      "text": "standard variables observed by eLTER"
+    },
+    {
+      "value": "5",
+      "text": "spheres of the ecosystem covered"
+    }
+  ],
+  "infrastructure": "eLTER RI",
+  "domain": "Environment: long-term ecosystem research",
+  "lead": "Helmholtz Centre for Environmental Research (UFZ)",
+  "partners": "Karlsruhe Institute of Technology (KIT)",
+  "data": "Selected eLTER time series of 10 to 20 years, with their metadata",
+  "models": "Rule-based quality control with SaQC, graph neural networks for anomaly detection and AI gap filling",
+  "challenge": "Older series have gaps, outliers and inconsistent metadata. Checking them takes much manual work and fixed thresholds cannot settle unclear cases.",
+  "goals": [
+    "Check the data with rules and AI, leaving unclear cases to curators.",
+    "Give data providers feedback they can act on.",
+    "Harmonise the data without changing the original measurements."
+  ],
+  "outcomes": [
+    "A validated pilot dataset that records how each decision was taken.",
+    "An evaluation of what AI adds over rule-based checks."
+  ]
+}

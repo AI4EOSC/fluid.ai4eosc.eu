@@ -1,0 +1,38 @@
+{
+  "name": "Seafloor litter",
+  "order": 6,
+  "icon": "litter",
+  "text": "Find and classify litter on the seafloor in underwater images and videos.",
+  "title": "Seeing the litter on the seafloor",
+  "intro": "Underwater footage holds valuable information on litter, but it is *not yet part* of the European litter data.",
+  "facts": [
+    {
+      "value": "1,700+",
+      "text": "annotated images, the target for month 18"
+    },
+    {
+      "value": "1",
+      "text": "classification of litter shared by the partners"
+    },
+    {
+      "value": "36",
+      "text": "months to a prototype service"
+    }
+  ],
+  "infrastructure": "EMODnet Chemistry",
+  "domain": "Marine science: marine litter and underwater images",
+  "lead": "MARIS",
+  "partners": "Ifremer, OGS",
+  "data": "Underwater videos and photo mosaics annotated by experts",
+  "models": "Deep learning models that detect litter, starting from a pilot study",
+  "challenge": "Searching and annotating footage is manual and slow, and each project uses its own litter classes.",
+  "goals": [
+    "Agree one classification of litter.",
+    "Publish an open annotated dataset.",
+    "Train models that detect and classify litter, with experts validating the results."
+  ],
+  "outcomes": [
+    "At least 1,700 annotated images and a tested model by month 18.",
+    "A prototype service shown to the EMODnet Chemistry community by month 36."
+  ]
+}
