@@ -12,6 +12,9 @@ const sheets = [
     <linearGradient id={`tide-${layer}`} x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color={from} />
       <stop offset="0.45" stop-color={to} />
+      {/* back to the lighter blue at the tail, so its edge shows as it leaves: navy on a navy page looks like torn text */}
+      <stop offset="0.7" stop-color={to} />
+      <stop offset="0.94" stop-color={from} />
     </linearGradient>
     <path d={d} fill={`url(#tide-${layer})`} />
   </svg>

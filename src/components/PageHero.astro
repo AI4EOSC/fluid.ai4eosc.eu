@@ -30,7 +30,7 @@ const { label, title, lead, intro, facts = [] } = Astro.props;
 </div>
 <style>
   .cover { --crest: min(clamp(10rem, 20vw, 19rem), 34svh); background: #fff; }
-  .page-hero { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 2rem 5vw; min-height: 78svh; padding: 7rem var(--gutter) calc(var(--crest) + 1rem); background: linear-gradient(var(--navy) calc(100% - 4px), #fff 0); }
+  .page-hero { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 2rem 5vw; min-height: 78svh; padding: 9.5rem var(--gutter) calc(var(--crest) + 3.5rem); background: linear-gradient(var(--navy) calc(100% - 4px), #fff 0); }
   .copy { position: relative; z-index: 1; }
   .drawing { position: relative; z-index: 1; flex: none; width: clamp(12rem, 24vw, 21rem); margin-right: 4vw; }
   /* the map of Europe needs more room than a drawing; it may reach into the padding so the opening stays as tall */

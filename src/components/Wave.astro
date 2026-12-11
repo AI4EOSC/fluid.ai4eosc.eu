@@ -66,7 +66,7 @@ const mirror = rising ? `transform:scaleY(-1);background:linear-gradient(${into}
 const both = (nodes: number[]) => nodes.flatMap((x) => [x, x + 1440]);
 
 ---
-<div class:list={["wave", Astro.props.class]} style={mirror} aria-hidden="true">
+<div class:list={["wave", { rising }, Astro.props.class]} style={mirror} aria-hidden="true">
   {sea.map((l, i) => (
     <svg viewBox="0 0 2880 320" preserveAspectRatio="none" style={motion(l)}>
       <linearGradient id={`${id}-${i}`} x1="0" y1="0" x2="0" y2="1">
@@ -102,6 +102,10 @@ const both = (nodes: number[]) => nodes.flatMap((x) => [x, x + 1440]);
 <style>
   .wave { position: absolute; left: 0; bottom: 0; width: 100%; overflow: hidden; pointer-events: none; }
   svg { position: absolute; left: 0; bottom: 0; width: max(200%, 100rem); height: 100%; animation: drift var(--drift) linear infinite var(--way); will-change: transform; }
+  /* at fractional sizes the lighter layers bleed through the edge that meets the navy above, as a thin
+     line; a solid strip covers it, reaching past that edge (the bottom here, as the wave is upside down) */
+  .rising { overflow-x: clip; overflow-y: visible; }
+  .rising::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 6px; background: var(--navy); }
   .stroke, .node { fill: none; }
   .stroke { stroke-width: 1px; vector-effect: non-scaling-stroke; }
   .node { stroke-width: 7px; stroke-linecap: round; vector-effect: non-scaling-stroke; }

@@ -25,10 +25,13 @@ const words = home.why.split(" ").map((raw) => {
 <style>
   .interlude { --sea: min(clamp(10rem, 20vw, 19rem), 34svh); }
   .crest-in, .crest-out { position: relative; height: var(--sea); overflow: hidden; }
-  .crest-in { background: var(--ice); }
+  /* both crests overlap their light neighbour by 2px, so the white of the page cannot show between them; the
+     first one on top, to also cover the hairline of the pinned stage above as it leaves */
+  .crest-in { z-index: 1; margin-top: -2px; background: var(--ice); }
+  .crest-out { margin-bottom: -2px; }
   /* the 3px overlaps hide the hairlines that fractional screen scaling can leave */
   .crest-in :global(.wave), .crest-out :global(.wave) { bottom: -1px; height: 100%; }
-  .why { position: relative; margin-block: -3px; background: var(--navy); }
+  .why { position: relative; z-index: 1; margin-block: -3px; background: var(--navy); }
   .pin { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: clamp(2.5rem, 7vh, 4.5rem); padding: 3rem var(--gutter); text-align: center; }
   .pin p { max-width: 20em; font-size: clamp(1.75rem, 3.6vw, 3.5rem); line-height: 1.25; color: #fff; }
   .pin .key { color: var(--teal); }

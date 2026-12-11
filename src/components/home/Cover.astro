@@ -80,11 +80,10 @@ const title = rich(header.title).replace(/\S+-\S+/g, '<span class="nowrap">$&</s
   }
 
   /* under water; a second, lighter tide surfaces into the next section */
-  .challenge { display: grid; gap: 2.5rem; align-content: center; min-height: 100svh; padding-bottom: calc(min(clamp(10rem, 20vw, 19rem), 34svh) + var(--space)); background: var(--navy); overflow: hidden; }
+  .challenge { display: grid; gap: 2.5rem; align-content: center; min-height: 100svh; padding-bottom: calc(min(clamp(10rem, 20vw, 19rem), 34svh) + var(--space)); background: linear-gradient(var(--navy) calc(100% - 4px), var(--ice) 0); overflow: hidden; }
   .words { display: grid; gap: 2.5rem; }
   .challenge > .words, .challenge > :global(figure) { position: relative; z-index: 1; }
-  /* covers the hairline that fractional screen scaling can leave under the wave */
-  .challenge::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: var(--ice); }
+  /* the navy stops 4px short (see above), or it shows as a hairline under the wave at fractional sizes */
   .challenge :global(.wave) { bottom: -1px; height: min(clamp(10rem, 20vw, 19rem), 34svh); }
   @media (min-width: 62rem) {
     .challenge { grid-template-columns: 1fr 1fr; column-gap: 5vw; align-items: center; }
