@@ -58,7 +58,7 @@ const current = (href: string) => (path.startsWith(href) ? "page" : undefined);
   header.solid { background: rgb(255 255 255 / 0.78); backdrop-filter: blur(18px) saturate(1.7); border-color: rgb(191 220 234 / 0.7); padding-block: 1.15rem; box-shadow: 0 12px 32px -26px rgb(11 42 74 / 0.5); }
   .logo img { width: clamp(min(200px, 54vw), 19vw, 292px); transition: width 0.4s var(--ease); }
   header.solid .logo img { width: clamp(min(185px, 50vw), 16vw, 245px); }
-  .inline { display: flex; gap: clamp(1.5rem, 2.4vw, 3rem); font-size: clamp(1.15rem, 1.35vw, 1.35rem); }
+  .inline { display: flex; gap: clamp(1.5rem, 2.4vw, 3rem); font-size: clamp(1rem, 1.15vw, 1.15rem); }
   .inline a { position: relative; text-decoration: none; color: var(--navy); padding-bottom: 0.25rem; transition: color 0.3s; }
   /* the current page sits on a small wave; hovering another link draws one under it */
   .inline a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -0.05rem; height: 7px; background: currentColor; -webkit-mask: var(--ripple) repeat-x 0 0 / 22px 7px; mask: var(--ripple) repeat-x 0 0 / 22px 7px; clip-path: inset(0 100% 0 0); transition: clip-path 0.45s var(--ease); }
