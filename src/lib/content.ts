@@ -12,7 +12,6 @@ import collaborationsData from "../data/collaborations.json";
 import pillarsData from "../data/pillars.json";
 import flowData from "../data/flow.json";
 import outcomesData from "../data/outcomes.json";
-import useCasesData from "../data/use-cases.json";
 import homeData from "../data/pages/home.json";
 import projectData from "../data/pages/project.json";
 import useCasesPageData from "../data/pages/use-cases.json";
@@ -49,7 +48,19 @@ export const site = load("settings", z.object({
   web3formsKey: z.string().default(""),
 }), settingsData);
 export const partners = load("partners", z.array(partner).min(1), partnersData);
-export const useCases = load("use-cases", z.array(z.object({ name: text, icon: icon(useCaseIcons), text })).min(2), useCasesData);
+const useCase = z.object({
+  name: text, order: z.coerce.number(), icon: icon(useCaseIcons), text,
+  // the case's own page
+  title: text, intro: text, facts: z.array(fact).max(3).default([]), infrastructure: text, domain: text, lead: text, partners: optional(text), data: text, models: text,
+  challenge: text, goals: z.array(text).min(1), outcomes: z.array(text).min(1),
+});
+// one file per case, added and removed from the CMS; the file name is the address of its page
+export const useCases = Object.entries(import.meta.glob("../data/use-cases/*.json", { eager: true, import: "default" }))
+  .map(([path, data]) => {
+    const slug = path.split("/").pop()!.replace(".json", "");
+    return { slug, ...load(`use-cases/${slug}`, useCase, data) };
+  })
+  .sort((a, b) => a.order - b.order);
 
 const counts: Record<string, string> = {
   partners: String(partners.length),

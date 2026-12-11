@@ -38,6 +38,113 @@ settings:
   content:
     merge: true
 content:
+  - name: use-cases
+    label: Use cases
+    type: collection
+    path: src/data/use-cases
+    filename: '{primary}.json'
+    format: json
+    view:
+      fields:
+        - name
+        - order
+      primary: name
+      sort:
+        - order
+        - name
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: name
+        label: Name
+        type: string
+        required: true
+      - name: order
+        label: Order
+        type: number
+        required: true
+        description: Position in the list. 1 goes first.
+      - name: icon
+        label: Icon
+        type: select
+        required: true
+        options:
+          values:
+            - ocean
+            - bioimaging
+            - volcano
+            - agriculture
+            - biodiversity
+            - climate
+            - genomics
+            - physics
+            - plankton
+            - litter
+            - heritage
+      - name: text
+        label: Description
+        type: text
+        required: true
+      - name: title
+        label: Title of its page
+        type: string
+        required: true
+      - name: intro
+        label: Introduction (*words* are highlighted)
+        type: text
+        required: true
+      - name: facts
+        label: Key figures (up to three)
+        type: object
+        list:
+          max: 3
+        fields:
+          - name: value
+            label: Figure
+            type: string
+            required: true
+          - name: text
+            label: What it counts
+            type: string
+            required: true
+      - name: infrastructure
+        label: Research Infrastructure
+        type: string
+        required: true
+      - name: domain
+        label: Domain
+        type: string
+        required: true
+      - name: lead
+        label: Lead partner
+        type: string
+        required: true
+      - name: partners
+        label: Contributing partners
+        type: string
+      - name: data
+        label: Data
+        type: text
+        required: true
+      - name: models
+        label: AI models
+        type: text
+        required: true
+      - name: challenge
+        label: The challenge
+        type: text
+        required: true
+      - name: goals
+        label: Objectives
+        type: string
+        required: true
+        list: true
+      - name: outcomes
+        label: Expected outcomes
+        type: string
+        required: true
+        list: true
   - name: news
     label: News and events
     type: collection
@@ -1280,38 +1387,6 @@ content:
           - name: coordinator
             label: Coordinator
             type: boolean
-      - name: use-cases
-        label: Use cases
-        type: file
-        path: src/data/use-cases.json
-        format: json
-        list:
-          collapsible:
-            collapsed: true
-            summary: '{fields.name}'
-        fields:
-          - name: name
-            label: Name
-            type: string
-            required: true
-          - name: icon
-            label: Icon
-            type: select
-            required: true
-            options:
-              values:
-                - ocean
-                - bioimaging
-                - volcano
-                - agriculture
-                - biodiversity
-                - climate
-                - genomics
-                - physics
-          - name: text
-            label: Description
-            type: text
-            required: true
       - name: pillars
         label: Three pillars
         type: file

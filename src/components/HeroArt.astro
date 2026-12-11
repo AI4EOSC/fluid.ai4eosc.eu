@@ -1,7 +1,11 @@
 ---
 // The line drawing beside the title of an inner page, one per section. Pink marks the single point of interest.
 import { countries, dots, home } from "../lib/europe";
-const page = Astro.url.pathname.split("/")[1];
+import { useCases } from "../lib/content";
+import { useCaseIcons } from "../lib/icons";
+const [, page, slug] = Astro.url.pathname.split("/");
+// the page of one use case shows that case's own icon
+const useCase = page === "use-cases" ? useCases.find((c) => c.slug === slug) : undefined;
 // eight points on a circle, for the use cases meeting in the middle
 const spokes = Array.from({ length: 8 }, (_, i) => {
   const a = (i * Math.PI) / 4;
@@ -14,6 +18,13 @@ const spokes = Array.from({ length: 8 }, (_, i) => {
     {[0, 1, 2].map((i) => <path class="float" style={`--i:${i}`} d={`M100 ${75 + i * 34}l66 28l-66 28l-66-28z`} />)}
     <path class="faint dash" d="M100 78V30" />
     <circle class="pink pulse" cx="100" cy="24" r="8" />
+  </> : useCase ? <>
+    {/* the icon draws itself inside a ring of flowing water, with one drop going round */}
+    <circle class="faint dash" cx="100" cy="100" r="92" />
+    <g class="spin"><circle class="pink" cx="100" cy="8" r="7" /></g>
+    <g class="float" style="--i:0">
+      <path class="icon" transform="translate(40 40) scale(5)" pathLength="1" d={useCaseIcons[useCase.icon]} />
+    </g>
   </> : page === "use-cases" ? <>
     <g class="spin">
       {spokes.map(([x, y]) => <><path class="faint dash" d={`M${x} ${y}L100 100`} /><circle cx={x} cy={y} r="10" /></>)}
@@ -71,6 +82,8 @@ const spokes = Array.from({ length: 8 }, (_, i) => {
 <style>
   .art { width: 100%; height: auto; fill: none; stroke: #6fcbf2; stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
   .art * { vector-effect: non-scaling-stroke; }
+  /* scaled with the icon, because a non-scaling stroke cannot be drawn on by its length */
+  .art .icon { vector-effect: none; stroke-width: 0.3px; }
   .faint { opacity: 0.4; }
   .land { stroke-width: 3px; }
   .arc { stroke: #fff; stroke-width: 1px; opacity: 0.55; }
@@ -82,11 +95,13 @@ const spokes = Array.from({ length: 8 }, (_, i) => {
   .cross { stroke: var(--pink); stroke-width: 2.5px; }
   .sheet { fill: var(--navy); }
   @media (prefers-reduced-motion: no-preference) {
+    .icon { stroke-dasharray: 1; animation: art-draw 2.4s var(--ease) 0.5s backwards; }
     .float { animation: art-float 6s ease-in-out calc(var(--i) * -1.2s) infinite alternate; }
     .dash { stroke-dasharray: 5 7; animation: art-dash 2s linear infinite; }
     .spin { transform-origin: 100px 100px; animation: art-spin 60s linear infinite; }
     .pulse { transform-box: fill-box; transform-origin: center; animation: art-pulse 3s ease-in-out infinite alternate; }
   }
+  @keyframes art-draw { from { stroke-dashoffset: 1; } }
   @keyframes art-float { from { translate: 0 -5px; } to { translate: 0 5px; } }
   @keyframes art-dash { to { stroke-dashoffset: -24; } }
   @keyframes art-spin { to { rotate: 360deg; } }

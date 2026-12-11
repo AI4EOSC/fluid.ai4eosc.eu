@@ -1,0 +1,40 @@
+{
+  "name": "Bioimaging models",
+  "order": 1,
+  "icon": "bioimaging",
+  "text": "Adapt shared AI models to a lab's own microscope images, with only a few annotations.",
+  "title": "Adapting AI models to new microscopy data",
+  "intro": "AI is now the standard way to *segment, count and measure* cells in microscope images. This case makes shared models work on a new lab's data.",
+  "facts": [
+    {
+      "value": "≤10",
+      "text": "annotated images to adapt a model, the target"
+    },
+    {
+      "value": "2",
+      "text": "datasets from other domains to prove it"
+    },
+    {
+      "value": "18",
+      "text": "months to publish the models"
+    }
+  ],
+  "infrastructure": "Euro-BioImaging",
+  "domain": "Life sciences: biological and biomedical imaging",
+  "lead": "Universidad Carlos III de Madrid (UC3M)",
+  "partners": "EMBL, Euro-BioImaging",
+  "data": "Unlabelled microscopy collections from the BioImage Archive and EMBL, and annotated validation datasets",
+  "models": "Self-supervised base models, models from the BioImage Model Zoo and their adapted versions",
+  "challenge": "Pretrained bioimage models often fail on images from a new lab. The models are shared, but they are not easy to adapt.",
+  "goals": [
+    "Build self-supervised base models.",
+    "Adapt them to new data with a few examples.",
+    "Validate the results on EMBL data.",
+    "Publish the models in the BioImage Model Zoo with their lineage."
+  ],
+  "outcomes": [
+    "Results in hours instead of weeks.",
+    "Around ten annotated images instead of hundreds.",
+    "Usable by any biology lab, without programming."
+  ]
+}

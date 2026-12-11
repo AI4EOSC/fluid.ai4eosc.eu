@@ -1,0 +1,37 @@
+{
+  "name": "Droughts and floods",
+  "order": 3,
+  "icon": "climate",
+  "text": "Join sensor, river and satellite data to anticipate droughts and warn of flash floods.",
+  "title": "Water resources under drought and flood",
+  "intro": "Managing water well depends on knowing *how much there is and how much is taken*. Today that detailed picture is missing.",
+  "facts": [
+    {
+      "value": "70%",
+      "text": "of mainland France under drought restrictions in 2026"
+    },
+    {
+      "value": "96,000",
+      "text": "hectares burned by wildfires by late August 2026"
+    },
+    {
+      "value": "2",
+      "text": "AI models: one for the river basin, one for flash floods"
+    }
+  ],
+  "infrastructure": "Data Terra",
+  "domain": "Environmental sciences",
+  "lead": "CNRS and Université Clermont Auvergne",
+  "partners": "Ifremer",
+  "data": "IoT sensor data, long hydrological time series from Hub'Eau and satellite data",
+  "models": "LSTM models for water level prediction and anomaly detection for flash flood warnings",
+  "challenge": "There are few hydrological probes, weather models have limited spatial resolution, and the different datasets are not integrated.",
+  "goals": [
+    "Combine meteorological, hydrogeological and hydrological data for a whole river basin.",
+    "Detect anomalies in near real time in data from probes on a river and its tributaries."
+  ],
+  "outcomes": [
+    "A model of a river basin that brings the three kinds of data together.",
+    "A model that detects flash floods as the measurements arrive."
+  ]
+}
