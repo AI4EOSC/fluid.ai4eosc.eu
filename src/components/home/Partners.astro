@@ -5,12 +5,12 @@ import { home } from "../../lib/content";
 ---
 <section class="section consortium">
   <header class="stack" data-reveal>
-    <p class="label">The consortium</p>
+    <p class="label">{home.consortium.label}</p>
     <h2>{home.consortium.title}</h2>
     <p class="lead">{home.consortium.text}</p>
   </header>
   <Logos />
-  <p class="more"><a class="arrow" href="/consortium/">Meet the consortium</a></p>
+  <p class="more"><a class="arrow" href="/consortium/">{home.consortium.link}</a></p>
 </section>
 <style>
   .consortium { padding-block: calc(var(--space) * 0.45) calc(var(--space) * 0.6); }

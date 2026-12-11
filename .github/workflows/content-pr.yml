@@ -1,0 +1,32 @@
+name: Content PR
+
+# Each change made in Pages CMS goes to its own `content/...` branch and is published by merging its PR.
+on:
+  push:
+    branches: ["content/**"]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+
+# two quick saves would both try to open the pull request, and the second one would fail
+concurrency: content-pr-${{ github.ref }}
+
+jobs:
+  open-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open a pull request if there is none
+        run: |
+          open=$(gh pr list --base main --head "$GITHUB_REF_NAME" --state open --json number --jq length)
+          # A branch that was just created has no changes yet
+          changed=$(gh api "repos/$GH_REPO/compare/main...$GITHUB_REF_NAME" --jq '.files | length')
+          if [ "$open" = 0 ] && [ "$changed" != 0 ]; then
+            gh pr create --base main --head "$GITHUB_REF_NAME" \
+              --title "content: ${GITHUB_REF_NAME#content/}" \
+              --body "Changes made in Pages CMS. Merging this pull request publishes them."
+          fi

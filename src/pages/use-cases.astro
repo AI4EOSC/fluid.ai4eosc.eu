@@ -17,8 +17,8 @@ const streams = useCases.map((_, i) => {
 
   <section class="section split">
     <div class="pin stack">
-      <p class="label">What they put to the test</p>
-      <h2>Three questions for every use case</h2>
+      <p class="label">{useCasesPage.questionsHead.label}</p>
+      <h2>{useCasesPage.questionsHead.title}</h2>
     </div>
     <ol class="rows">
       {useCasesPage.questions.map((q, i) => (
@@ -34,7 +34,7 @@ const streams = useCases.map((_, i) => {
 
   <section class="section ice eight">
     <header class="stack" data-reveal>
-      <p class="label">Validation</p>
+      <p class="label">{useCasesPage.validation.label}</p>
       <h2>{useCasesPage.validation.title}</h2>
       <p class="lead">{useCasesPage.validation.text}</p>
     </header>
@@ -57,11 +57,11 @@ const streams = useCases.map((_, i) => {
       <i aria-hidden="true"></i>
     </div>
     <div class="soon stack" data-reveal>
-      <p class="label accent">Coming soon</p>
+      <p class="label accent">{useCasesPage.soon.label}</p>
       {useCasesPage.validation.note && <p>{useCasesPage.validation.note}</p>}
       <p class="actions">
-        <a class="btn" href="/contact/">Bring your own</a>
-        <a class="arrow" href="/news/">Follow the news</a>
+        <a class="btn" href={useCasesPage.soon.button.href}>{useCasesPage.soon.button.label}</a>
+        <a class="arrow" href={useCasesPage.soon.more.href}>{useCasesPage.soon.more.label}</a>
       </p>
     </div>
   </section>

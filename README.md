@@ -14,7 +14,17 @@ Design, writing and code conventions are in [GUIDELINES.md](GUIDELINES.md). Read
 
 ### With Pages CMS (no code)
 
-Sign in at [app.pagescms.org](https://app.pagescms.org) with GitHub, install the app on this repository and open it. The forms are defined in `.pages.yml`. Each save is a commit to the repository, which publishes the site again. If a change would break a page, the build stops and the published site stays as it was; the error in the Actions tab names the file and the field.
+Sign in at [app.pagescms.org](https://app.pagescms.org) with GitHub, install the app on this repository and open it. The forms are defined in `.pages.yml`.
+
+Each change gets its own branch and pull request, so it can be reviewed before it is published:
+
+1. With `main` selected, create a branch named `content/<short-description>`, for example `content/january-webinar`.
+2. Edit and save. A pull request to `main` called `content: <short-description>` is opened automatically; later saves are added to it.
+3. Wait for the build check, then merge the pull request to publish. The branch is deleted automatically.
+
+To discard a change, close the pull request and delete the branch. Saving directly on `main` publishes immediately.
+
+If a change would break a page, the build fails and the published site stays as it was; the error in the Actions tab names the file and the field.
 
 ### By hand
 
@@ -47,4 +57,10 @@ To add a field: add it to the JSON file, to its schema in `src/lib/content.ts` a
 
 ## Deployment
 
-`.github/workflows/deploy.yml` builds on every pull request and deploys on push to `main`. In the repository settings, set Pages source to "GitHub Actions" and the custom domain to `fluid.ai4eosc.eu` (`public/CNAME`).
+`.github/workflows/deploy.yml` builds on every pull request and `content/**` branch, and deploys on push to `main`. `.github/workflows/content-pr.yml` opens the pull request for each `content/**` branch.
+
+In the repository settings:
+
+- Set Pages source to "GitHub Actions" and the custom domain to `fluid.ai4eosc.eu` (`public/CNAME`).
+- Under Actions > General > Workflow permissions, enable "Allow GitHub Actions to create and approve pull requests". Without it the pull requests are not opened.
+- Under General, enable "Automatically delete head branches".

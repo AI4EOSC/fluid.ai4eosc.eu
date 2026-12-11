@@ -1,18 +1,22 @@
 ---
-import { partners, useCases } from "../lib/content";
-const countries = new Set(partners.map((p) => p.country)).size;
+import { project } from "../lib/content";
+const { figures } = project;
+// the number inside the value counts up; what is around it (€, M) stays put
+const parts = (value: string) => value.match(/^(\D*)(\d+(?:\.\d+)?)(.*)$/)?.slice(1) ?? [value, "", ""];
 ---
   <section class="section figures">
     <header class="stack">
-      <p class="label">The project</p>
-      <h2>What makes it happen</h2>
-      <p class="lead">Opening that path for European research is a joint effort over three years.</p>
+      <p class="label">{figures.label}</p>
+      <h2>{figures.title}</h2>
+      <p class="lead">{figures.text}</p>
     </header>
     <dl>
-      <div data-reveal style="--delay:0.00s"><dt class="label accent">EU contribution</dt><dd><b>€<span data-count>7.5</span>M</b>Horizon Europe Research and Innovation Action</dd></div>
-      <div data-reveal style="--delay:0.15s"><dt class="label">Months</dt><dd><b><span data-count>36</span></b>October 2026 to September 2029</dd></div>
-      <div data-reveal style="--delay:0.30s"><dt class="label">Partners</dt><dd><b><span data-count>{partners.length}</span></b>organisations in {countries} countries</dd></div>
-      <div data-reveal style="--delay:0.45s"><dt class="label">Use cases</dt><dd><b><span data-count>{useCases.length}</span></b><a class="arrow" href="/use-cases/">with Research Infrastructures</a></dd></div>
+      {figures.items.map((f, i) => {
+        const [before, number, after] = parts(f.value);
+        return (
+          <div data-reveal style={`--delay:${(i * 0.15).toFixed(2)}s`}><dt class:list={["label", { accent: i === 0 }]}>{f.label}</dt><dd><b>{before}{number && <span data-count>{number}</span>}{after}</b>{f.href ? <a class="arrow" href={f.href}>{f.text}</a> : f.text}</dd></div>
+        );
+      })}
     </dl>
   </section>
 

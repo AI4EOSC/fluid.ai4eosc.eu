@@ -33,10 +33,15 @@
     }
   ],
   "why": "Liquidity does not happen by itself. *Three things* stand in the way, and the project takes on each one.",
-  "vision": "An AI-ready EOSC, where data and models flow as freely as ideas.",
+  "vision": {
+    "label": "Where it all leads",
+    "statement": "An AI-ready EOSC, where data and models flow as freely as ideas."
+  },
   "consortium": {
+    "label": "The consortium",
     "title": "{partners} partners, one flow",
-    "text": "Research centres, universities, Research Infrastructures and companies from {countries} countries."
+    "text": "Research centres, universities, Research Infrastructures and companies from {countries} countries.",
+    "link": "Meet the consortium"
   },
   "closing": {
     "label": "Use cases",
@@ -50,5 +55,13 @@
       "label": "How the project works",
       "href": "/project/"
     }
+  },
+  "approach": {
+    "label": "Our approach",
+    "title": "Three gaps.\nThree pillars."
+  },
+  "collaborations": {
+    "label": "In collaboration with",
+    "title": "Part of a wider current"
   }
 }

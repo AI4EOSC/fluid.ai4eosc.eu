@@ -1,12 +1,13 @@
 ---
-import { flow } from "../lib/content";
+import { flow, project } from "../lib/content";
+const head = project.flowHead;
 import { flowIcons } from "../lib/icons";
 ---
   <section class="section flow">
     <header class="stack">
-      <p class="label">Data and Models Liquidity</p>
-      <h2>How research assets flow</h2>
-      <p class="lead">With those gaps closed, a dataset can travel all the way to a model that others can trust and reuse.</p>
+      <p class="label">{head.label}</p>
+      <h2>{head.title}</h2>
+      <p class="lead">{head.text}</p>
     </header>
     <ol class="steps">
       {flow.map((s, i) => (

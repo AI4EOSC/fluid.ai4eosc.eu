@@ -2,7 +2,7 @@
 // Sister initiatives as a confluence: the line from the consortium splits towards each one as you scroll,
 // and below them the threads meet again in this project.
 import { Image } from "astro:assets";
-import { collaborations } from "../lib/content";
+import { collaborations, home } from "../lib/content";
 import { withLogos } from "../lib/logos";
 const projects = await withLogos(collaborations, 30);
 // from the middle of a column at the top to the middle of the page at the bottom
@@ -14,8 +14,8 @@ const branch = (x: number) => `M50 0C50 60 ${x} 40 ${x} 100`;
 <section class="section collab">
   <div class="stem pour" aria-hidden="true"></div>
   <header class="stack" data-reveal>
-    <p class="label">In collaboration with</p>
-    <h2>Part of a wider current</h2>
+    <p class="label">{home.collaborations.label}</p>
+    <h2>{home.collaborations.title}</h2>
   </header>
   <div class="fan pour" aria-hidden="true">
     <svg class="wide" viewBox="0 0 100 100" preserveAspectRatio="none">{[12.5, 37.5, 62.5, 87.5].map((x) => <path d={branch(x)} />)}</svg>

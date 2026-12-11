@@ -187,15 +187,42 @@ content:
             type: text
             required: true
             description: Put *asterisks* around words to highlight them.
+          - name: approach
+            label: Three pillars section
+            type: object
+            required: true
+            fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: text
+                required: true
+                description: A new line breaks the title there.
           - name: vision
             label: Where it all leads
-            type: text
+            type: object
             required: true
+            fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
+              - name: statement
+                label: Big sentence
+                type: text
+                required: true
           - name: consortium
             label: Consortium section
             type: object
             required: true
             fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
               - name: title
                 label: Title
                 type: string
@@ -203,6 +230,23 @@ content:
               - name: text
                 label: Text
                 type: text
+                required: true
+              - name: link
+                label: Link to the consortium page
+                type: string
+                required: true
+          - name: collaborations
+            label: Collaborations section
+            type: object
+            required: true
+            fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
                 required: true
           - name: closing
             label: Closing block (above the footer)
@@ -304,6 +348,10 @@ content:
             type: object
             required: true
             fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
               - name: title
                 label: Title
                 type: string
@@ -313,6 +361,108 @@ content:
                 type: text
                 required: true
                 list: true
+          - name: pillarsHead
+            label: 'Three pillars: heading'
+            type: object
+            required: true
+            fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+          - name: flowHead
+            label: 'How research assets flow: heading'
+            type: object
+            required: true
+            fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+                required: true
+          - name: outcomesHead
+            label: 'Expected outcomes: heading'
+            type: object
+            required: true
+            fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+          - name: figures
+            label: Four key figures
+            type: object
+            required: true
+            fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+                required: true
+              - name: items
+                label: Figures
+                type: object
+                required: true
+                fields:
+                  - name: label
+                    label: Small heading
+                    type: string
+                    required: true
+                  - name: value
+                    label: Figure
+                    type: string
+                    required: true
+                    description: The number in it counts up on screen, e.g. 36 or €7.5M.
+                  - name: text
+                    label: What it is
+                    type: string
+                    required: true
+                  - name: href
+                    label: Link (optional)
+                    type: string
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: '{fields.label}'
+          - name: factSheet
+            label: 'Fact sheet: heading'
+            type: object
+            required: true
+            fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: button
+                label: Button to CORDIS
+                type: string
+                required: true
           - name: keyFacts
             label: 'Fact sheet: the big figures'
             type: object
@@ -441,6 +591,19 @@ content:
                   collapsible:
                     collapsed: true
                     summary: '{fields.value}'
+          - name: questionsHead
+            label: 'Three questions: heading'
+            type: object
+            required: true
+            fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
           - name: questions
             label: Three questions
             type: object
@@ -469,6 +632,10 @@ content:
             type: object
             required: true
             fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
               - name: title
                 label: Title
                 type: string
@@ -480,6 +647,41 @@ content:
               - name: note
                 label: Note under the drawing
                 type: string
+          - name: soon
+            label: Under the drawing
+            type: object
+            required: true
+            fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
+              - name: button
+                label: Button
+                type: object
+                required: true
+                fields:
+                  - name: label
+                    label: Text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Address
+                    type: string
+                    required: true
+              - name: more
+                label: Second link
+                type: object
+                required: true
+                fields:
+                  - name: label
+                    label: Text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Address
+                    type: string
+                    required: true
           - name: closing
             label: Closing block (above the footer)
             type: object
@@ -765,6 +967,32 @@ content:
                   collapsible:
                     collapsed: true
                     summary: '{fields.value}'
+          - name: logoHead
+            label: Logo section
+            type: object
+            required: true
+            fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+          - name: textsHead
+            label: 'Ready-to-paste texts: heading'
+            type: object
+            required: true
+            fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
           - name: texts
             label: Texts ready to paste
             type: object
@@ -782,6 +1010,23 @@ content:
               collapsible:
                 collapsed: true
                 summary: '{fields.title}'
+          - name: resultsHead
+            label: 'Results: heading'
+            type: object
+            required: true
+            fields:
+              - name: label
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: button
+                label: Link to CORDIS
+                type: string
+                required: true
           - name: results
             label: Deliverables and publications
             type: text
@@ -881,6 +1126,23 @@ content:
                   collapsible:
                     collapsed: true
                     summary: '{fields.value}'
+          - name: form
+            label: The form
+            type: object
+            required: true
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: button
+                label: Send button
+                type: string
+                required: true
+              - name: note
+                label: Note beside the button
+                type: string
+                required: true
           - name: topics
             label: Topics of the form
             type: string
@@ -1211,6 +1473,10 @@ content:
       - name: fullName
         label: Full name
         type: string
+        required: true
+      - name: tagline
+        label: Description in the footer
+        type: text
         required: true
       - name: grant
         label: Grant agreement number

@@ -15,5 +15,10 @@
     "Training and support",
     "Press and communication",
     "Something else"
-  ]
+  ],
+  "form": {
+    "title": "Send us a message",
+    "button": "Send message",
+    "note": "We use what you send only to answer you."
+  }
 }

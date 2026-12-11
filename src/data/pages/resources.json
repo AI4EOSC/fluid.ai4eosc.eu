@@ -40,5 +40,18 @@
       "label": "Read about the project",
       "href": "/project/"
     }
+  },
+  "logoHead": {
+    "label": "Logo",
+    "title": "Two versions, one rule: never redraw it"
+  },
+  "textsHead": {
+    "label": "Texts",
+    "title": "Ready to paste"
+  },
+  "resultsHead": {
+    "label": "Deliverables and publications",
+    "title": "Open results",
+    "button": "Project record on CORDIS"
   }
 }

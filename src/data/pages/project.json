@@ -22,6 +22,7 @@
     ]
   },
   "ambition": {
+    "label": "Ambition",
     "title": "Data and Models Liquidity",
     "paragraphs": [
       "Data, AI/ML models and solutions within the EOSC do not yet work together. We introduce the concept of Data and Models Liquidity, building on and extending the FAIR principles to address the unique demands of AI-ready data and models: structured, annotated and ready for AI/ML workflows.",
@@ -68,5 +69,51 @@
       "label": "See how they are tested",
       "href": "/use-cases/"
     }
+  },
+  "pillarsHead": {
+    "label": "Methodology",
+    "title": "Three action pillars"
+  },
+  "flowHead": {
+    "label": "Data and Models Liquidity",
+    "title": "How research assets flow",
+    "text": "With those gaps closed, a dataset can travel all the way to a model that others can trust and reuse."
+  },
+  "outcomesHead": {
+    "label": "Expected outcomes",
+    "title": "Open to the whole EOSC, beyond the project"
+  },
+  "figures": {
+    "label": "The project",
+    "title": "What makes it happen",
+    "text": "Opening that path for European research is a joint effort over three years.",
+    "items": [
+      {
+        "label": "EU contribution",
+        "value": "€7.5M",
+        "text": "Horizon Europe Research and Innovation Action"
+      },
+      {
+        "label": "Months",
+        "value": "36",
+        "text": "October 2026 to September 2029"
+      },
+      {
+        "label": "Partners",
+        "value": "{partners}",
+        "text": "organisations in {countries} countries"
+      },
+      {
+        "label": "Use cases",
+        "value": "{useCases}",
+        "text": "with Research Infrastructures",
+        "href": "/use-cases/"
+      }
+    ]
+  },
+  "factSheet": {
+    "label": "Fact sheet",
+    "title": "The project on paper",
+    "button": "See it on CORDIS"
   }
 }

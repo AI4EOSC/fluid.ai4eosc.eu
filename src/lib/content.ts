@@ -30,6 +30,8 @@ const icon = <T extends object>(set: T) => z.enum(Object.keys(set) as [keyof T &
 const link = z.object({ label: text, href: text });
 const fact = z.object({ value: text, text });
 const labelled = z.object({ title: text, text });
+// the small heading and title that open a section
+const head = z.object({ label: text, title: text });
 const closing = z.object({ label: text, title: text, text, button: link, more: optional(link) });
 const header = z.object({ label: text, title: text, lead: text, intro: text, facts: z.array(fact).default([]) });
 const page = z.object({ title: text, description: text, header, closing: optional(closing) });
@@ -42,7 +44,7 @@ function load<T extends z.ZodType>(file: string, schema: T, data: unknown): z.in
 }
 
 export const site = load("settings", z.object({
-  name: text, fullName: text, grant: text, email: z.email(), coordinator: text, institution: text, city: text,
+  name: text, fullName: text, tagline: text, grant: text, email: z.email(), coordinator: text, institution: text, city: text,
   cordis: z.url(), linkedin: z.url(), github: z.url(), youtube: z.url(),
   web3formsKey: z.string().default(""),
 }), settingsData);
@@ -74,23 +76,32 @@ export const home = filled("pages/home", z.object({
   challenge: z.object({ label: text, statement: text, text }),
   liquidity: z.array(z.object({ label: text, title: text, text })).length(4),
   why: text,
-  vision: text,
-  consortium: labelled,
+  approach: head,
+  vision: z.object({ label: text, statement: text }),
+  consortium: head.extend({ text, link: text }),
+  collaborations: head,
   closing: optional(closing),
 }), homeData);
 export const project = filled("pages/project", page.extend({
-  ambition: z.object({ title: text, paragraphs: z.array(text) }),
+  ambition: head.extend({ paragraphs: z.array(text) }),
+  pillarsHead: head,
+  flowHead: head.extend({ text }),
+  outcomesHead: head,
+  figures: head.extend({ text, items: z.array(z.object({ label: text, value: text, text, href: optional(text) })) }),
+  factSheet: head.extend({ button: text }),
   keyFacts: z.array(fact),
   facts: z.array(z.object({ label: text, value: text })),
 }), projectData);
 export const useCasesPage = filled("pages/use-cases", page.extend({
   questions: z.array(z.object({ pillar: text, title: text, text })).length(3),
-  validation: z.object({ title: text, text, note: z.string() }),
+  questionsHead: head,
+  validation: head.extend({ text, note: z.string() }),
+  soon: z.object({ label: text, button: link, more: link }),
 }), useCasesPageData);
 export const consortium = filled("pages/consortium", page, consortiumData);
 export const news = filled("pages/news", page, newsData);
-export const resources = filled("pages/resources", page.extend({ texts: z.array(labelled), results: text }), resourcesData);
-export const contact = filled("pages/contact", page.extend({ topics: z.array(text).min(1) }), contactData);
+export const resources = filled("pages/resources", page.extend({ logoHead: head, textsHead: head, texts: z.array(labelled), resultsHead: head.extend({ button: text }), results: text }), resourcesData);
+export const contact = filled("pages/contact", page.extend({ topics: z.array(text).min(1), form: z.object({ title: text, button: text, note: text }) }), contactData);
 export const notFound = filled("pages/not-found", z.object({ title: text, header }), notFoundData);
 
 // by address, for what is shared between pages: the footer's closing block and the sharing pictures

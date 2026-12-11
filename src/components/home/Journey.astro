@@ -2,14 +2,15 @@
 // One story told along a thread down the margin: the three pillars, then where they lead.
 import PillarFigure from "../PillarFigure.astro";
 import { home, pillars } from "../../lib/content";
-const vision = home.vision.split(" ");
+const vision = home.vision.statement.split(" ");
 ---
 <div class="journey">
 <i class="thread" aria-hidden="true"></i>
 <section class="section pillars" id="pillars">
   <header class="stack">
-    <p class="label">Our approach</p>
-    <h2>Three gaps.<br />Three pillars.</h2>
+    <p class="label">{home.approach.label}</p>
+    {/* a new line typed in the CMS breaks the title there */}
+    <h2 style="white-space: pre-line">{home.approach.title}</h2>
   </header>
   <ol class="list">
     {pillars.map((p, i) => (
@@ -33,7 +34,7 @@ const vision = home.vision.split(" ");
 </section>
 
 <section class="vision section">
-  <p class="label">Where it all leads</p>
+  <p class="label">{home.vision.label}</p>
   <p class="statement">
     {vision.map((w, i) => <Fragment><span style={`--i:${i}`}>{w}</span>{" "}</Fragment>)}
   </p>

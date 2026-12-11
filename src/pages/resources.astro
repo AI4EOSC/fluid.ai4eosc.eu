@@ -12,8 +12,8 @@ const logos = [
 
   <section class="section" id="kit">
     <header class="stack">
-      <p class="label">Logo</p>
-      <h2>Two versions, one rule: never redraw it</h2>
+      <p class="label">{resources.logoHead.label}</p>
+      <h2>{resources.logoHead.title}</h2>
     </header>
     <ul class="logos">
       {logos.map((l) => (
@@ -28,8 +28,8 @@ const logos = [
 
   <section class="section ice split">
     <div class="pin stack">
-      <p class="label">Texts</p>
-      <h2>Ready to paste</h2>
+      <p class="label">{resources.textsHead.label}</p>
+      <h2>{resources.textsHead.title}</h2>
     </div>
     <ul class="rows">
       {resources.texts.map((t) => (
@@ -44,12 +44,12 @@ const logos = [
 
   <section class="section split">
     <div class="pin stack">
-      <p class="label accent">Deliverables and publications</p>
-      <h2>Open results</h2>
+      <p class="label accent">{resources.resultsHead.label}</p>
+      <h2>{resources.resultsHead.title}</h2>
     </div>
     <div class="stack">
       <p class="lead">{resources.results}</p>
-      <p><a class="arrow" href={site.cordis}>Project record on CORDIS</a></p>
+      <p><a class="arrow" href={site.cordis}>{resources.resultsHead.button}</a></p>
     </div>
   </section>
 </Layout>

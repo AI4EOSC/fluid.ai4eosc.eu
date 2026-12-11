@@ -39,6 +39,7 @@
     }
   ],
   "validation": {
+    "label": "Validation",
     "title": "Eight streams, one framework",
     "text": "What each use case learns flows back into the Data and Models Liquidity framework, so it works beyond the project.",
     "note": "These descriptions are provisional. The final ones will be published here as the work gets under way."
@@ -50,6 +51,21 @@
     "button": {
       "label": "Meet the partners",
       "href": "/consortium/"
+    }
+  },
+  "questionsHead": {
+    "label": "What they put to the test",
+    "title": "Three questions for every use case"
+  },
+  "soon": {
+    "label": "Coming soon",
+    "button": {
+      "label": "Bring your own",
+      "href": "/contact/"
+    },
+    "more": {
+      "label": "Follow the news",
+      "href": "/news/"
     }
   }
 }
