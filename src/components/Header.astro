@@ -48,7 +48,6 @@ const current = (href: string) => (path.startsWith(href) ? "page" : undefined);
 <style>
   header {
     position: fixed; inset: 0 0 auto; z-index: 20;
-    view-transition-name: site-header;
     display: flex; align-items: center; justify-content: space-between; gap: 2rem;
     padding: 2rem var(--gutter);
     border-bottom: 1px solid transparent;
@@ -123,10 +122,6 @@ const current = (href: string) => (path.startsWith(href) ? "page" : undefined);
     .inline a, .toggle { color: #fff; }
     .inline a[aria-current] { color: #6fcbf2; }
   }
-  /* during a page change the header is photographed on its own, without what it blurs: made solid, or the
-     text underneath would show sharp through it */
-  :global(html:active-view-transition) header.solid { background: #fff; backdrop-filter: none; transition: none; }
-  :global(html:active-view-transition) header.solid.deep { background: var(--night); }
   /* Reading progress along the header's hairline. */
   .progress { display: none; }
   @supports (animation-timeline: scroll()) {

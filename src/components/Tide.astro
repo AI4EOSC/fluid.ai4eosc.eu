@@ -1,5 +1,5 @@
 ---
-// The water of the page transition (animated in global.css). Each sheet is 160vh tall with a wave on
+// The water of the page transition (placed in global.css). Each sheet is 160vh tall with a wave on
 // its leading and trailing edges, and at least 100vh of solid water between them.
 const sheets = [
   ["far", "M0 110C240 20 480 20 720 110S1200 200 1440 110V1490C1200 1400 960 1400 720 1490S240 1580 0 1490Z", "#bfe6fd", "#bfe6fd"],
@@ -8,7 +8,7 @@ const sheets = [
 ];
 ---
 {sheets.map(([layer, d, from, to]) => (
-  <svg class={`water ${layer}`} viewBox="0 0 1440 1600" preserveAspectRatio="none" aria-hidden="true">
+  <svg class="water" transition:persist={`water-${layer}`} viewBox="0 0 1440 1600" preserveAspectRatio="none" aria-hidden="true">
     <linearGradient id={`tide-${layer}`} x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color={from} />
       <stop offset="0.45" stop-color={to} />
@@ -19,3 +19,37 @@ const sheets = [
     <path d={d} fill={`url(#tide-${layer})`} />
   </svg>
 ))}
+<script>
+  const COVERED = 620; // ms: the last sheet is half way and the whole screen is under water
+  let water: Animation[] = [];
+  let covered: Promise<void> | null = null;
+
+  document.addEventListener("astro:before-preparation", (e) => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // a second click while the water rises keeps the same tide
+    if (!covered) {
+      water.forEach((a) => a.cancel());
+      water = [...document.querySelectorAll(".water")].map((sheet, i) =>
+        sheet.animate(
+          [{ translate: "0 100vh", visibility: "visible" }, { translate: "0 -160vh", visibility: "visible" }],
+          { duration: 1000, delay: i * 60, easing: "cubic-bezier(0.6, 0, 0.4, 1)", fill: "both" },
+        ),
+      );
+      // held there until the new page is in place, however long it takes to arrive
+      covered = new Promise((done) => setTimeout(() => { water.forEach((a) => a.pause()); done(); }, COVERED));
+    }
+    const load = e.loader;
+    const wait = covered;
+    e.loader = async () => { await Promise.all([load(), wait]); };
+  });
+  // the browser's own transition would freeze the water on a still picture
+  document.addEventListener("astro:before-swap", (e) => {
+    e.viewTransition.ready.catch(() => {}); // skipping rejects it
+    e.viewTransition.skipTransition();
+  });
+  document.addEventListener("astro:after-swap", () => {
+    if (!covered) return;
+    covered = null;
+    water.forEach((a) => a.play());
+  });
+</script>
