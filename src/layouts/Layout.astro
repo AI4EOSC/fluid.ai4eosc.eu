@@ -45,7 +45,7 @@ const og = path in ogPages || /^(news|use-cases)\/./.test(path) ? path : "home";
       // a page swap replaces the attributes of <html>
       document.addEventListener("astro:after-swap", () => document.documentElement.classList.add("js"));
     </script>
-    <ClientRouter />
+    <ClientRouter fallback="swap" />
     <script is:inline defer data-domain="fluid.ai4eosc.eu" src="https://stats.cloud.ai4eosc.eu/js/script.js"></script>
   </head>
   <body>

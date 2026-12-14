@@ -28,34 +28,10 @@
 
 @media (max-width: 40rem) { :root { --display: clamp(2.5rem, 12.5vw, 3.75rem); } }
 
-/* Page changes: the tide comes in. Three sheets of water rise one behind another and cover the screen;
-   the page changes underneath, and as the water moves on, the new one is there. Only the water moves,
-   and only by translation, which the browser can do without repainting anything. */
-::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-::view-transition-group(site-header) { animation: none; }
-::view-transition-old(site-header) { display: none; }
-::view-transition-new(site-header) { animation: none; mix-blend-mode: normal; }
+/* Page changes: the tide comes in. Three sheets of water rise one behind another over the live page, so
+   nothing on it stops moving; the page changes underneath once the screen is covered, and as the water
+   moves on, the new one is there. Tide.astro moves them, only by translation. */
 .water { position: fixed; z-index: 30; top: 0; left: 0; width: 100vw; height: 160vh; visibility: hidden; pointer-events: none; }
-.water.far { view-transition-name: water-far; }
-.water.mid { view-transition-name: water-mid; }
-.water.near { view-transition-name: water-near; }
-::view-transition-group(water-far), ::view-transition-group(water-mid), ::view-transition-group(water-near) { animation: none; }
-::view-transition-old(water-far), ::view-transition-old(water-mid), ::view-transition-old(water-near) { display: none; }
-@media (prefers-reduced-motion: no-preference) {
-  html:active-view-transition .water { visibility: visible; }
-  /* the swap happens when the last sheet is half way, with the whole screen under water */
-  ::view-transition-old(root) { animation: page-hide 1ms linear 0.62s forwards; }
-  ::view-transition-new(root) { animation: page-show 1ms linear 0.62s both; }
-  /* the header changes at that same moment, so the new page is not marked in the menu before it arrives */
-  ::view-transition-old(site-header) { display: block; mix-blend-mode: normal; animation: page-hide 1ms linear 0.62s forwards; }
-  ::view-transition-new(site-header) { animation: page-show 1ms linear 0.62s both; }
-  ::view-transition-new(water-far) { animation: water 1s cubic-bezier(0.6, 0, 0.4, 1) both; }
-  ::view-transition-new(water-mid) { animation: water 1s cubic-bezier(0.6, 0, 0.4, 1) 0.06s both; }
-  ::view-transition-new(water-near) { animation: water 1s cubic-bezier(0.6, 0, 0.4, 1) 0.12s both; }
-}
-@keyframes water { from { translate: 0 100vh; } to { translate: 0 -160vh; } }
-@keyframes page-hide { to { opacity: 0; } }
-@keyframes page-show { from { opacity: 0; } to { opacity: 1; } }
 
 @media (min-width: 62rem) {
   .rows > li:has(> .figure) { display: grid; grid-template-columns: 7.5rem 1fr; column-gap: 2.5rem; row-gap: 0.75rem; align-content: start; }
