@@ -9,13 +9,15 @@
     "name": "iMagine",
     "url": "https://www.imagine-ai.eu",
     "text": "AI image analysis for marine and aquatic science.",
-    "logo": "/src/assets/collab/imagine.png"
+    "logo": "/src/assets/collab/imagine.png",
+    "scale": 0.8
   },
   {
     "name": "AI4Life",
     "url": "https://ai4life.eurobioimaging.eu",
     "text": "AI models and tools for bioimaging in the life sciences.",
-    "logo": "/src/assets/collab/ai4life.png"
+    "logo": "/src/assets/collab/ai4life.png",
+    "scale": 0.8
   },
   {
     "name": "GenAI4Earth",
