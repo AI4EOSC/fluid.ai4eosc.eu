@@ -4,7 +4,7 @@
 import { Image } from "astro:assets";
 import { collaborations, home } from "../lib/content";
 import { withLogos } from "../lib/logos";
-const projects = await withLogos(collaborations.filter((c) => c.name !== "AI4EOSC"), 30);
+const projects = await withLogos(collaborations, 30);
 // from the middle of a column at the top to the middle of the page at the bottom
 // (a drop is a zero-length stroke with round caps, so it stays round although the drawing is stretched)
 const thread = (x: number) => `M${x} 0C${x} 60 50 40 50 100`;
@@ -45,8 +45,7 @@ const branch = (x: number) => `M50 0C50 60 ${x} 40 ${x} 100`;
       </svg>
     ))}
     <i></i>
-    <img src="/src/assets/collab/ai4eosc.png" alt="AI4EOSC" width="480" height="104" loading="lazy" />
-    <img src="/brand/logo.svg" alt="FLUID-AI4EOSC" width="368" height="48" loading="lazy" />
+    <img src="/brand/logo.svg" alt="" width="368" height="48" loading="lazy" />
   </div>
 </section>
 <style>
@@ -78,14 +77,12 @@ const branch = (x: number) => `M50 0C50 60 ${x} 40 ${x} 100`;
   .wide { display: none; }
   i { position: relative; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--pink); }
   .meet img { width: clamp(16rem, 30vw, 26rem); height: auto; margin-top: 2rem; }
-  .meet img:last-child { width: clamp(14rem, 24vw, 20rem); margin-top: 1.5rem; }
   /* logos arrive one by one, the threads pour down, then the node and the project appear */
   @media (prefers-reduced-motion: no-preference) {
     li { transition-delay: calc(var(--i) * 0.15s); }
     .meet svg { transition: clip-path 1.4s cubic-bezier(0.5, 0, 0.3, 1) 0.2s; }
     i { transition: scale 0.5s cubic-bezier(0.3, 1.8, 0.5, 1) 1.5s; }
-    .meet img:first-child { transition: opacity 0.8s ease 1.7s, translate 0.8s var(--ease) 1.7s; }
-    .meet img:last-child { transition: opacity 0.8s ease 2.3s, translate 0.8s var(--ease) 2.3s; }
+    .meet img { transition: opacity 0.8s ease 1.7s, translate 0.8s var(--ease) 1.7s; }
     .drop { transition: visibility 0s 1.6s; }
     :global(.js) .meet:not(.in) svg { clip-path: inset(0 0 100% 0); }
     :global(.js) .meet:not(.in) i { scale: 0; }
