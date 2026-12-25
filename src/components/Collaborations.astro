@@ -18,7 +18,7 @@ const branch = (x: number) => `M50 0C50 60 ${x} 40 ${x} 100`;
     <h2>{home.collaborations.title}</h2>
   </header>
   <div class="fan pour" aria-hidden="true">
-    <svg class="wide" viewBox="0 0 100 100" preserveAspectRatio="none">{[12.5, 37.5, 62.5, 87.5].map((x) => <path d={branch(x)} />)}</svg>
+    <svg class="wide" viewBox="0 0 100 100" preserveAspectRatio="none">{[10, 30, 50, 70, 90].map((x) => <path d={branch(x)} />)}</svg>
     <svg class="narrow" viewBox="0 0 100 100" preserveAspectRatio="none">{[25, 75].map((x) => <path d={branch(x)} />)}</svg>
   </div>
   <ul>
@@ -32,8 +32,8 @@ const branch = (x: number) => `M50 0C50 60 ${x} 40 ${x} 100`;
     ))}
   </ul>
   <div class="meet" data-reveal aria-hidden="true">
-    {/* four columns on wide screens, two on phones */}
-    {[["wide", [12.5, 37.5, 62.5, 87.5]], ["narrow", [25, 75]]].map(([name, xs]) => (
+    {/* five columns on wide screens, two on phones */}
+    {[["wide", [10, 30, 50, 70, 90]], ["narrow", [25, 75]]].map(([name, xs]) => (
       <svg class={name as string} viewBox="0 0 100 100" preserveAspectRatio="none">
         {(xs as number[]).map((x) => <path d={thread(x)} />)}
         {(xs as number[]).flatMap((x, i) => [0, 1].map((n) => (
@@ -93,7 +93,7 @@ const branch = (x: number) => `M50 0C50 60 ${x} 40 ${x} 100`;
   @media (prefers-reduced-motion: reduce) { .drop { display: none; } }
   @keyframes ripple { from { opacity: 0.9; } 70%, to { opacity: 0; scale: 3.5; } }
   @media (min-width: 62rem) {
-    ul { grid-template-columns: repeat(4, 1fr); }
+    ul { grid-template-columns: repeat(5, 1fr); }
     .wide { display: block; }
     .narrow { display: none; }
   }
