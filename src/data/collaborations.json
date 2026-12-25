@@ -1,9 +1,9 @@
 [
   {
-    "name": "AI4EOSC",
-    "url": "https://ai4eosc.eu",
-    "text": "The AI platform for EOSC that this project builds on and extends.",
-    "logo": "/src/assets/collab/ai4eosc.png"
+    "name": "FLUID-AI4EOSC",
+    "url": "https://fluid.ai4eosc.eu",
+    "text": "This project: making the AI4EOSC platform ready for AI science.",
+    "logo": "/src/assets/collab/fluid-ai4eosc.png"
   },
   {
     "name": "iMagine",
