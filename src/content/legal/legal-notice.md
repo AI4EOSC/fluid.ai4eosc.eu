@@ -7,7 +7,7 @@ order: 2
 
 ## Publisher
 
-This website is published by the FLUID-AI4EOSC consortium, coordinated by the Spanish National Research Council (CSIC). Contact: [aloga@ifca.es](mailto:aloga@ifca.es).
+This website is published by the FLUID-AI4EOSC consortium, coordinated by the Advanced Computing and e-Science group (CSIC). Contact: [aloga@ifca.es](mailto:aloga@ifca.es).
 
 ## Funding and disclaimer
 

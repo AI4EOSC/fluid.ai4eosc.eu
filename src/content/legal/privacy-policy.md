@@ -7,7 +7,7 @@ order: 1
 
 ## Who is responsible
 
-This is the website of the FLUID-AI4EOSC project (Horizon Europe grant agreement No. 101292610), coordinated by the Spanish National Research Council (CSIC). Questions about the project can be sent to [aloga@ifca.es](mailto:aloga@ifca.es).
+This is the website of the FLUID-AI4EOSC project (Horizon Europe grant agreement No. 101292610), coordinated by the Advanced Computing and e-Science group (CSIC). Questions about the project can be sent to [aloga@ifca.es](mailto:aloga@ifca.es).
 
 ## Contacting us
 

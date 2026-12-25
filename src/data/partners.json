@@ -1,8 +1,8 @@
 [
   {
-    "name": "Consejo Superior de Investigaciones Científicas (CSIC)",
+    "name": "Advanced Computing and e-Science group (CSIC)",
     "country": "Spain",
-    "url": "https://www.csic.es",
+    "url": "https://advancedcomputing.ifca.es",
     "logo": "/src/assets/partners/csic.png",
     "coordinator": true
   },
