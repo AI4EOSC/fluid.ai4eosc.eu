@@ -18,6 +18,12 @@
     "logo": "/src/assets/collab/ai4life.png"
   },
   {
+    "name": "GenAI4Earth",
+    "url": "https://genai4earth.earth-data.eu",
+    "text": "Trustworthy generative AI services for Earth system sciences.",
+    "logo": "/src/assets/collab/genai4earth.png"
+  },
+  {
     "name": "EOSC-ARENA",
     "url": "https://arena.ai4eosc.eu",
     "text": "A sister project bringing AI agents to the same platform.",
