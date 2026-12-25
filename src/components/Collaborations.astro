@@ -4,7 +4,7 @@
 import { Image } from "astro:assets";
 import { collaborations, home } from "../lib/content";
 import { withLogos } from "../lib/logos";
-const projects = await withLogos(collaborations, 30);
+const projects = await withLogos(collaborations.filter((c) => c.name !== "AI4EOSC"), 30);
 // from the middle of a column at the top to the middle of the page at the bottom
 // (a drop is a zero-length stroke with round caps, so it stays round although the drawing is stretched)
 const thread = (x: number) => `M${x} 0C${x} 60 50 40 50 100`;
@@ -45,7 +45,7 @@ const branch = (x: number) => `M50 0C50 60 ${x} 40 ${x} 100`;
       </svg>
     ))}
     <i></i>
-    <img src="/brand/logo.svg" alt="" width="368" height="48" loading="lazy" />
+    <img src="/src/assets/collab/ai4eosc.png" alt="AI4EOSC" loading="lazy" />
   </div>
 </section>
 <style>

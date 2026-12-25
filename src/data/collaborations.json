@@ -21,7 +21,6 @@
     "name": "EOSC-ARENA",
     "url": "https://arena.ai4eosc.eu",
     "text": "A sister project bringing AI agents to the same platform.",
-    "logo": "/src/assets/collab/eosc-arena.png",
-    "scale": 1.3
+    "logo": "/src/assets/collab/eosc-arena.png"
   }
 ]
