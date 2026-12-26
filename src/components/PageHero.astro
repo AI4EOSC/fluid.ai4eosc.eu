@@ -4,7 +4,7 @@
 import Wave from "./Wave.astro";
 import HeroArt from "./HeroArt.astro";
 import { rich } from "../lib/rich";
-interface Props { label: string; title: string; lead: string; intro: string; facts?: { value: string; text: string }[] }
+interface Props { label: string; title: string; lead?: string; intro?: string; facts?: { value: string; text: string }[] }
 const { label, title, lead, intro, facts = [] } = Astro.props;
 ---
 <div class="cover">
@@ -12,21 +12,23 @@ const { label, title, lead, intro, facts = [] } = Astro.props;
     <div class="copy stack">
       <p class="label">{label}</p>
       <h1>{title}</h1>
-      <p class="lead">{lead}</p>
+      {lead && <p class="lead">{lead}</p>}
     </div>
     <div class="drawing"><HeroArt /></div>
     <div class="sea"><Wave into="#fff" rising /></div>
   </section>
-  <section class="intro">
-    <p class="words" data-reveal set:html={rich(intro)} />
-    {facts.length > 0 && (
-      <ol class="facts">
-        {facts.map(({ value, text }, i) => (
-          <li data-reveal style={`--delay:${0.15 + i * 0.2}s`}><b>{value}</b><span>{text}</span></li>
-        ))}
-      </ol>
-    )}
-  </section>
+  {(intro || facts.length > 0) && (
+    <section class="intro">
+      {intro && <p class="words" data-reveal set:html={rich(intro)} />}
+      {facts.length > 0 && (
+        <ol class="facts">
+          {facts.map(({ value, text }, i) => (
+            <li data-reveal style={`--delay:${0.15 + i * 0.2}s`}><b>{value}</b><span>{text}</span></li>
+          ))}
+        </ol>
+      )}
+    </section>
+  )}
 </div>
 <style>
   .cover { --crest: min(clamp(10rem, 20vw, 19rem), 34svh); background: #fff; }
