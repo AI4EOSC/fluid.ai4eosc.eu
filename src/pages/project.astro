@@ -66,7 +66,12 @@ import { rich } from "../lib/rich";
       <a class="btn" href={site.cordis}>{project.factSheet.button}</a>
     </header>
     <ul class="key">
-      {project.keyFacts.map(({ value, text }) => <li data-reveal><b>{value}</b><span>{text}</span></li>)}
+      {project.keyFacts.map(({ value, text }) => (
+        <li data-reveal>
+          <b>{value === site.grant ? <a href={site.cordis}>{value}</a> : value}</b>
+          <span>{text}</span>
+        </li>
+      ))}
     </ul>
     <dl>
       {project.facts.map(({ label, value }) => <div data-reveal><dt class="label">{label}</dt><dd>{value}</dd></div>)}
@@ -86,6 +91,8 @@ import { rich } from "../lib/rich";
   .key li { display: grid; gap: 0.6rem; align-content: start; padding-top: 1.5rem; border-top: 2px solid var(--navy); }
   .key li:first-child { border-color: var(--pink); }
   .key b { font-weight: 200; font-size: clamp(2.2rem, 4.2vw, 3.75rem); line-height: 1; letter-spacing: -0.03em; color: var(--navy); }
+  .key b a { color: inherit; text-decoration: none; transition: color 0.3s; }
+  .key b a:hover { color: var(--teal); text-decoration: underline; }
   .key span { color: var(--slate); }
   dl { display: grid; gap: 0 3vw; margin: clamp(3rem, 6vw, 4rem) 0 0; }
   dl > div { display: grid; gap: 0.6rem; align-content: start; padding: 1.5rem 0; border-top: 1px solid var(--line); }

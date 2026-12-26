@@ -5,10 +5,10 @@ import PageHero from "../components/PageHero.astro";
 import { consortium, partners } from "../lib/content";
 import { withLogos } from "../lib/logos";
 const sized = await withLogos(partners, 14);
-// the country with most partners first, then alphabetically
+// alphabetically
 const countries = [...new Set(sized.map((p) => p.country))]
   .map((name) => ({ name, id: name.toLowerCase().replaceAll(" ", "-"), members: sized.filter((p) => p.country === name) }))
-  .sort((a, b) => b.members.length - a.members.length || a.name.localeCompare(b.name));
+  .sort((a, b) => a.name.localeCompare(b.name));
 ---
 <Layout title={consortium.title} description={consortium.description}>
   <PageHero {...consortium.header} />
