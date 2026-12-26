@@ -12,13 +12,16 @@ const section = Astro.url.pathname.split("/")[1];
 const next = section ? (pagesByPath as Record<string, { closing?: typeof home.closing }>)[section]?.closing : home.closing;
 const legal = await getLegal();
 
+// the footer's columns; resources get their own column because the nav nests them under their landing page
+const resourceLinks = nav.find((l) => l.href === "/resources/")?.children ?? [];
 const columns = [
-  { title: "Navigate", links: [{ href: "/", label: "Home" }, ...navFlat.slice(0, 3)] },
-  { title: "More", links: navFlat.slice(3) },
+  { title: "Navigate", links: [{ href: "/", label: "Home" }, { href: "/project/", label: "Project" }, { href: "/consortium/", label: "Consortium" }, { href: "/use-cases/", label: "Use cases" }, { href: "/ecosystem/", label: "Ecosystem" }] },
+  { title: "Resources", links: resourceLinks },
   {
-    title: "Ecosystem",
+    title: "More",
     links: [
-      { href: "/ecosystem/", label: "Ecosystem" },
+      { href: "/news/", label: "News" },
+      { href: "/contact/", label: "Contact" },
       { href: "https://ai4eosc.eu", label: "AI4EOSC Initiative" },
       { href: site.cordis, label: "CORDIS" },
     ],
@@ -48,6 +51,7 @@ const social = [
       <p class="actions">
         <a class="btn" href={next.button.href}>{next.button.label}</a>
         {next.more && <a class="arrow" href={next.more.href}>{next.more.label}</a>}
+        {next.extra && <a class="arrow" href={next.extra.href}>{next.extra.label}</a>}
       </p>
     </div>}
   </section>

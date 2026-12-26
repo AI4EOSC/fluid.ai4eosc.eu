@@ -17,7 +17,9 @@
     "title": "The dashboard",
     "text": "The platform is reached through the AI4EOSC dashboard: computing resources to develop, deploy, run inference and train the models of the marketplace, with the technical detail hidden by default.",
     "href": "https://dashboard.ai4eosc.eu",
-    "button": "Open the AI4EOSC dashboard"
+    "button": "Open the AI4EOSC dashboard",
+    "docs": "https://docs.ai4eosc.eu/en/latest/",
+    "docsButton": "Read the documentation"
   },
   "closing": {
     "label": "Resources",

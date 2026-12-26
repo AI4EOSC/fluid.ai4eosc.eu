@@ -14,7 +14,13 @@ const p = platform.platform;
     </div>
     <div class="stack">
       <p class="lead">{p.text}</p>
-      <p><a class="btn" href={p.href}>{p.button}</a></p>
+      <p class="links">
+        <a class="btn" href={p.href}>{p.button}</a>
+        <a class="arrow" href={p.docs}>{p.docsButton}</a>
+      </p>
     </div>
   </section>
 </Layout>
+<style>
+  .links { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+</style>
