@@ -1,7 +1,7 @@
 ---
 title: Privacy policy
 description: "What personal data this website processes, why, and what you can ask us to do with it."
-updated: 2026-12-10
+updated: 2026-12-26
 order: 1
 ---
 
@@ -13,7 +13,7 @@ This is the website of the FLUID-AI4EOSC project (Horizon Europe grant agreement
 
 If you write to us, by email or through the contact form, we use your name, email address, organisation (if you give it) and message only to answer you and to follow up on your enquiry. The legal basis is your consent. We delete this data once it is no longer needed for that purpose.
 
-Messages sent through the contact form are delivered to our inbox by [Web3Forms](https://web3forms.com/privacy), which processes them on our behalf.
+The contact form does not send anything by itself: it opens your email app with the message ready, and you send it from your own address.
 
 ## Visit statistics
 
