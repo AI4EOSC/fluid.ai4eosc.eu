@@ -6,14 +6,25 @@ const logos = [
   { file: "/brand/logo.svg", name: "Colour, for light backgrounds" },
   { file: "/brand/logo-neg.svg", name: "Negative, for dark backgrounds", dark: true },
 ];
+// every section has an anchor; the first is the project kit, the rest are placeholders for now
+const byId = Object.fromEntries(resources.sections.map((s) => [s.id, s]));
+const kit = byId.kit;
+const empty = resources.sections.filter((s) => s.id !== "kit");
+const deliverables = byId.deliverables;
 ---
 <Layout title={resources.title} description={resources.description}>
   <PageHero {...resources.header} />
 
+  <section class="section index" id="top">
+    <nav class="toc" aria-label="On this page">
+      {resources.sections.map((s) => <a href={`#${s.id}`} class:list={{ empty: !!s.note }}>{s.label}</a>)}
+    </nav>
+  </section>
+
   <section class="section" id="kit">
     <header class="stack">
-      <p class="label">{resources.logoHead.label}</p>
-      <h2>{resources.logoHead.title}</h2>
+      <p class="label">{kit.label}</p>
+      <h2>{kit.title}</h2>
     </header>
     <ul class="logos">
       {logos.map((l) => (
@@ -24,23 +35,34 @@ const logos = [
       ))}
     </ul>
     <p><a class="arrow" href="/brand/FLUID-AI4EOSC_logo_set.zip" download>Full logo set and icons (ZIP, 2 MB)</a></p>
+
+    <div class="texts">
+      <div class="pin stack">
+        <p class="label">{resources.textsHead.label}</p>
+        <h3>{resources.textsHead.title}</h3>
+      </div>
+      <ul class="rows">
+        {resources.texts.map((t) => (
+          <li class="stack" data-reveal>
+            <h3>{t.title}</h3>
+            <p>{t.text}</p>
+            <p><button type="button" class="copy fill" data-copy={t.text}>Copy text</button></p>
+          </li>
+        ))}
+      </ul>
+    </div>
   </section>
 
-  <section class="section ice split">
-    <div class="pin stack">
-      <p class="label">{resources.textsHead.label}</p>
-      <h2>{resources.textsHead.title}</h2>
-    </div>
-    <ul class="rows">
-      {resources.texts.map((t) => (
-        <li class="stack" data-reveal>
-          <h3>{t.title}</h3>
-          <p>{t.text}</p>
-          <p><button type="button" class="copy fill" data-copy={t.text}>Copy text</button></p>
-        </li>
-      ))}
-    </ul>
-  </section>
+  {empty.map((s, i) => (
+    <section class:list={["section", "empty", i % 2 === 1 && "ice"]} id={s.id}>
+      <header class="stack" data-reveal>
+        <p class="label accent">{s.label}</p>
+        <h2>{s.title}</h2>
+        <p class="lead">{s.note}</p>
+      </header>
+      <p class="soon">Nothing here yet — this section will fill up as the project releases its work.</p>
+    </section>
+  ))}
 
   <section class="section split">
     <div class="pin stack">
@@ -48,18 +70,29 @@ const logos = [
       <h2>{resources.resultsHead.title}</h2>
     </div>
     <div class="stack">
-      <p class="lead">{resources.results}</p>
+      <p class="lead">{resources.cordisNote}</p>
       <p><a class="arrow" href={site.cordis}>{resources.resultsHead.button}</a></p>
     </div>
   </section>
 </Layout>
 <style>
+  .toc { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .toc a { padding: 0.5rem 1rem; border: 1px solid var(--line); text-decoration: none; font-size: 0.95rem; color: var(--navy); transition: border-color 0.3s, background 0.3s; }
+  .toc a:hover { border-color: var(--teal); background: var(--ice); }
+  .toc a.empty { opacity: 0.7; border-style: dashed; }
+  #kit { scroll-margin-top: 6rem; }
   .logos { display: grid; gap: 2rem 3vw; margin: clamp(2.5rem, 6vw, 4rem) 0 2.5rem; padding: 0; list-style: none; }
   .tile { display: grid; place-items: center; min-height: clamp(10rem, 22vw, 16rem); padding: 2rem; border: 1px solid var(--line); }
   .tile.dark { background: var(--navy); border-color: var(--navy); }
   .tile img { width: min(100%, 22rem); }
   .logos p { margin-top: 0.9rem; font-size: 0.95rem; color: var(--slate); }
   @media (min-width: 48rem) { .logos { grid-template-columns: 1fr 1fr; } }
+  .texts { display: grid; gap: 2rem; margin-top: clamp(3rem, 6vw, 4rem); padding-top: clamp(2.5rem, 5vw, 3.5rem); border-top: 1px solid var(--line); }
+  @media (min-width: 48rem) { .texts { grid-template-columns: minmax(0, 18rem) 1fr; column-gap: 4vw; } }
+  .texts h3 { font-size: var(--h3); }
+  .empty { scroll-margin-top: 6rem; }
+  .empty h2 { font-size: var(--h2); }
+  .soon { margin-top: 1.5rem; padding: 1.5rem 1.75rem; border: 1px dashed var(--line); font-size: 0.95rem; color: var(--slate); }
   .copy { padding: 0.5rem 1.25rem; font: inherit; font-size: 0.95rem; color: var(--navy); background: transparent; border: 1px solid var(--navy); cursor: pointer; transition: background 0.3s, color 0.3s; }
   .copy:hover { background: var(--navy); color: #fff; }
 </style>

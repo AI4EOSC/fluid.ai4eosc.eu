@@ -113,7 +113,7 @@ export const useCasesPage = filled("pages/use-cases", page.extend({
 export const consortium = filled("pages/consortium", page, consortiumData);
 export const news = filled("pages/news", page, newsData);
 export const ecosystem = filled("pages/ecosystem", page, ecosystemData);
-export const resources = filled("pages/resources", page.extend({ logoHead: head, textsHead: head, texts: z.array(labelled), resultsHead: head.extend({ button: text }), results: text }), resourcesData);
+export const resources = filled("pages/resources", page.extend({ sections: z.array(z.object({ id: text, label: text, title: text, note: optional(text) })).min(1), logoHead: head, textsHead: head, texts: z.array(labelled), resultsHead: head.extend({ button: text }), cordisNote: text }), resourcesData);
 export const contact = filled("pages/contact", page.extend({ topics: z.array(text).min(1), form: z.object({ title: text, button: text, note: text }) }), contactData);
 export const notFound = filled("pages/not-found", z.object({ title: text, header }), notFoundData);
 

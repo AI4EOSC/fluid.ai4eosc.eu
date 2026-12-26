@@ -21,6 +21,31 @@
       }
     ]
   },
+  "sections": [
+    {
+      "id": "kit",
+      "label": "Project kit",
+      "title": "Logo and ready-made texts"
+    },
+    {
+      "id": "platform",
+      "label": "AI platform",
+      "title": "The AI platform",
+      "note": "The platforms and services that FLUID-AI4EOSC makes AI-ready will be presented here as they are released."
+    },
+    {
+      "id": "deliverables",
+      "label": "Deliverables",
+      "title": "Project deliverables",
+      "note": "The project's deliverables will be listed here as they are released. The full record is on CORDIS."
+    },
+    {
+      "id": "results",
+      "label": "Results",
+      "title": "Publications and results",
+      "note": "Publications and open results will be listed here as they are released."
+    }
+  ],
   "texts": [
     {
       "title": "Describing the project",
@@ -31,7 +56,7 @@
       "text": "FLUID-AI4EOSC (FAIR Liquidity Unifying Interoperable Data and AI) has received funding from the European Union's Horizon Europe programme under grant agreement No. {grant}."
     }
   ],
-  "results": "The project runs until September 2029. Public deliverables and publications will be listed here as they are released.",
+  "cordisNote": "The project runs until September 2029. The full record, including deliverables and publications as they are released, is on CORDIS.",
   "closing": {
     "label": "Background",
     "title": "The story behind the logo.",
@@ -50,8 +75,8 @@
     "title": "Ready to paste"
   },
   "resultsHead": {
-    "label": "Deliverables and publications",
-    "title": "Open results",
+    "label": "CORDIS",
+    "title": "Project record",
     "button": "Project record on CORDIS"
   }
 }
