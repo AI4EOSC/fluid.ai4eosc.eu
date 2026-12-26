@@ -7,6 +7,7 @@ import { withLogos } from "../lib/logos";
 // the page's cards: the collaboration row, then the wider platforms it sits on
 const projects = await withLogos([
   ...collaborations,
+  { name: "AI4SOCIAL+", url: "https://ai4socialplus.eu", text: "AI readiness for the social sciences and humanities, sharing a Competence Centre approach.", logo: "/src/assets/collab/ai4social.svg" },
   { name: "AI4EOSC", url: "https://ai4eosc.eu", text: "The AI platform for EOSC that FLUID-AI4EOSC builds on and extends.", logo: "/src/assets/brand/ai4eosc.svg" },
   { name: "EOSC", url: "https://eosc.eu", text: "The European Open Science Cloud: the data space and services all of this runs on.", logo: "/src/assets/collab/eosc.svg" },
 ], 14);
