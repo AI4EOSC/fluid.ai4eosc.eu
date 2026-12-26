@@ -19,7 +19,7 @@
     },
     {
       "title": "Acknowledging the funding",
-      "text": "FLUID-AI4EOSC (FAIR Liquidity Unifying Interoperable Data and AI) has received funding from the European Union's Horizon Europe programme under grant agreement No. {grant}."
+      "text": "FLUID-AI4EOSC (FAIR Liquidity Unifying Interoperable Data and AI) has received funding from the European Union's Horizon Europe programme under grant agreement No. {grant}. Views and opinions expressed are however those of the authors only and do not necessarily reflect those of the European Union or the European Research Executive Agency. Neither the European Union nor the granting authority can be held responsible for them."
     }
   ],
   "logoHead": { "label": "Logo", "title": "Two versions, one rule: never redraw it" },
