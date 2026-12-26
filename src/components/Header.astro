@@ -9,12 +9,26 @@ const current = (href: string) => (path.startsWith(href) ? "page" : undefined);
     <img class="neg" src="/brand/logo-neg.svg" alt="" width="368" height="48" />
   </a>
   <nav class="inline" aria-label="Main">
-    {nav.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
+    {nav.map((l) => l.children ? (
+      <div class="sub">
+        <a href={l.href} aria-current={current(l.href)} aria-haspopup="true">{l.label}</a>
+        <div class="fly">
+          {l.children.map((c) => <a href={c.href} aria-current={current(c.href)}>{c.label}</a>)}
+        </div>
+      </div>
+    ) : (
+      <a href={l.href} aria-current={current(l.href)}>{l.label}</a>
+    ))}
   </nav>
   <button class="toggle" popovertarget="menu" aria-label="Menu"><span></span><span></span><span></span></button>
   <nav id="menu" popover aria-label="Main">
     <a href="/" aria-current={path === "/" ? "page" : undefined}>Home</a>
-    {nav.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
+    {nav.map((l) => (
+      <>
+        <a href={l.href} aria-current={current(l.href)}>{l.label}</a>
+        {l.children?.map((c) => <a class="child" href={c.href} aria-current={current(c.href)}>{c.label}</a>)}
+      </>
+    ))}
   </nav>
   <div class="progress" aria-hidden="true"></div>
 </header>
@@ -62,6 +76,14 @@ const current = (href: string) => (path.startsWith(href) ? "page" : undefined);
   header.solid .logo img { width: clamp(min(185px, 50vw), 16vw, 245px); }
   .inline { display: flex; gap: clamp(1.5rem, 2.4vw, 3rem); font-size: clamp(1rem, 1.15vw, 1.15rem); }
   .inline a { position: relative; text-decoration: none; color: var(--navy); padding-bottom: 0.25rem; transition: color var(--tint); }
+  /* nested pages: the parent holds a small flyout that opens on hover and focus */
+  .sub { position: relative; display: flex; }
+  .fly { position: absolute; top: 100%; left: 50%; translate: -50% 0.4rem; display: grid; gap: 0.4rem; min-width: max-content; padding: 0.6rem 0.9rem; background: #fff; border: 1px solid var(--line); border-radius: 0.5rem; box-shadow: 0 12px 32px -22px rgb(11 42 74 / 0.5); opacity: 0; visibility: hidden; transition: opacity 0.2s, translate 0.2s var(--ease); }
+  .sub:hover .fly, .sub:focus-within .fly { opacity: 1; visibility: visible; translate: -50% 0.7rem; }
+  .fly a { position: static; text-decoration: none; color: var(--navy); white-space: nowrap; padding: 0.15rem 0; }
+  .fly a::after { display: none; }
+  .fly a[aria-current] { color: var(--ocean); }
+  header.solid .fly { background: rgb(255 255 255 / 0.95); backdrop-filter: blur(12px); }
   /* the current page sits on a small wave; hovering another link draws one under it */
   .inline a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -0.05rem; height: 7px; background: currentColor; -webkit-mask: var(--ripple) repeat-x 0 0 / 22px 7px; mask: var(--ripple) repeat-x 0 0 / 22px 7px; clip-path: inset(0 100% 0 0); transition: clip-path 0.45s var(--ease); }
   .inline a:hover::after, .inline a:focus-visible::after, .inline a[aria-current]::after { clip-path: inset(0); }
@@ -88,6 +110,7 @@ const current = (href: string) => (path.startsWith(href) ? "page" : undefined);
   @starting-style { #menu:popover-open { opacity: 0; translate: 0 -1rem; } }
   /* links arrive one after another */
   #menu a { font-size: 1.9rem; color: var(--navy); text-decoration: none; padding: 0.65rem 0; border-bottom: 1px solid var(--line); transition: opacity 0.4s, translate 0.5s var(--ease); }
+  #menu a.child { font-size: 1.5rem; padding-left: 1.25rem; }
   @starting-style { #menu:popover-open a { opacity: 0; translate: 0 1rem; } }
   #menu:popover-open a:nth-child(2) { transition-delay: 0.04s; }
   #menu:popover-open a:nth-child(3) { transition-delay: 0.08s; }
@@ -121,6 +144,9 @@ const current = (href: string) => (path.startsWith(href) ? "page" : undefined);
     .logo .neg { opacity: 1; }
     .inline a, .toggle { color: #fff; }
     .inline a[aria-current] { color: #6fcbf2; }
+    .fly { background: var(--night); border-color: rgb(191 220 234 / 0.25); }
+    .fly a { color: #fff; }
+    .fly a[aria-current] { color: #6fcbf2; }
   }
   /* Reading progress along the header's hairline. */
   .progress { display: none; }

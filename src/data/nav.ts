@@ -1,10 +1,15 @@
 // The menu. It changes only when a page is added or removed, so it lives in code.
-export const nav = [
-  { href: "/project/", label: "Project" },
+// A `children` list nests related pages under their parent (the consortium is part of the project).
+export type NavItem = { href: string; label: string; children?: { href: string; label: string }[] };
+
+export const nav: NavItem[] = [
+  { href: "/project/", label: "Project", children: [{ href: "/consortium/", label: "Consortium" }] },
   { href: "/use-cases/", label: "Use cases" },
-  { href: "/consortium/", label: "Consortium" },
   { href: "/ecosystem/", label: "Ecosystem" },
   { href: "/news/", label: "News" },
   { href: "/resources/", label: "Resources" },
   { href: "/contact/", label: "Contact" },
 ];
+
+// The flat list for the footer, which splits it into columns
+export const navFlat = nav.flatMap((l) => (l.children ? [{ href: l.href, label: l.label }, ...l.children] : [{ href: l.href, label: l.label }]));

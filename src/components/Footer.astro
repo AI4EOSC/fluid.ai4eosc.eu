@@ -1,7 +1,7 @@
 ---
 import Emblem from "./Emblem.astro";
 import Wave from "./Wave.astro";
-import { nav } from "../data/nav";
+import { nav, navFlat } from "../data/nav";
 import { home, pagesByPath, site } from "../lib/content";
 import { getLegal } from "../lib/legal";
 import { profiles } from "../lib/social";
@@ -13,8 +13,8 @@ const next = section ? (pagesByPath as Record<string, { closing?: typeof home.cl
 const legal = await getLegal();
 
 const columns = [
-  { title: "Navigate", links: [{ href: "/", label: "Home" }, ...nav.slice(0, 3)] },
-  { title: "More", links: nav.slice(3) },
+  { title: "Navigate", links: [{ href: "/", label: "Home" }, ...navFlat.slice(0, 3)] },
+  { title: "More", links: navFlat.slice(3) },
   {
     title: "Ecosystem",
     links: [
