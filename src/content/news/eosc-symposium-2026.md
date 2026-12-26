@@ -2,7 +2,7 @@
 title: "FLUID-AI4EOSC at the EOSC Symposium 2026"
 type: Event
 date: 2026-10-14
-excerpt: In Florence, from 14 to 16 October, we presented our approach to data and model liquidity and introduced the eight use cases that will pilot it, on a joint booth with EOSC-ARENA and GenAI4Earth.
+excerpt: In Florence, from 14 to 16 October, we presented our approach to Data and Models Liquidity and introduced the eight use cases that will pilot it, on a joint booth with EOSC-ARENA and GenAI4Earth.
 ---
 
 ## A shared booth in Florence
@@ -13,7 +13,7 @@ FLUID-AI4EOSC shared a booth with two other projects of the AI4EOSC ecosystem, E
 
 ## What we presented
 
-We introduced our approach to **data and model liquidity**, which aims to extend the notion of FAIR. We also presented the **eight use cases** that will pilot the developments of the project, each of them linked to a key Research Infrastructure.
+We introduced our approach to **Data and Models Liquidity**, which aims to extend the notion of FAIR. We also presented the **eight use cases** that will pilot the developments of the project, each of them linked to a key Research Infrastructure.
 
 ## One ecosystem
 
