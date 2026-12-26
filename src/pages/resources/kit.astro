@@ -1,0 +1,57 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHero from "../../components/PageHero.astro";
+import { kit } from "../../lib/content";
+const logos = [
+  { file: "/brand/logo.svg", name: "Colour, for light backgrounds" },
+  { file: "/brand/logo-neg.svg", name: "Negative, for dark backgrounds", dark: true },
+];
+---
+<Layout title={kit.title} description={kit.description}>
+  <PageHero {...kit.header} />
+
+  <section class="section" id="kit">
+    <header class="stack">
+      <p class="label">{kit.logoHead.label}</p>
+      <h2>{kit.logoHead.title}</h2>
+    </header>
+    <ul class="logos">
+      {logos.map((l) => (
+        <li data-reveal>
+          <div class:list={["tile", { dark: l.dark }]}><img src={l.file} alt={`FLUID-AI4EOSC logo. ${l.name}`} width="368" height="48" /></div>
+          <p>{l.name}. <a href={l.file} download>Download SVG</a></p>
+        </li>
+      ))}
+    </ul>
+    <p><a class="arrow" href="/brand/FLUID-AI4EOSC_logo_set.zip" download>Full logo set and icons (ZIP, 2 MB)</a></p>
+
+    <div class="texts">
+      <div class="pin stack">
+        <p class="label">{kit.textsHead.label}</p>
+        <h3>{kit.textsHead.title}</h3>
+      </div>
+      <ul class="rows">
+        {kit.texts.map((t) => (
+          <li class="stack" data-reveal>
+            <h3>{t.title}</h3>
+            <p>{t.text}</p>
+            <p><button type="button" class="copy fill" data-copy={t.text}>Copy text</button></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Layout>
+<style>
+  .logos { display: grid; gap: 2rem 3vw; margin: clamp(2.5rem, 6vw, 4rem) 0 2.5rem; padding: 0; list-style: none; }
+  .tile { display: grid; place-items: center; min-height: clamp(10rem, 22vw, 16rem); padding: 2rem; border: 1px solid var(--line); }
+  .tile.dark { background: var(--navy); border-color: var(--navy); }
+  .tile img { width: min(100%, 22rem); }
+  .logos p { margin-top: 0.9rem; font-size: 0.95rem; color: var(--slate); }
+  @media (min-width: 48rem) { .logos { grid-template-columns: 1fr 1fr; } }
+  .texts { display: grid; gap: 2rem; margin-top: clamp(3rem, 6vw, 4rem); padding-top: clamp(2.5rem, 5vw, 3.5rem); border-top: 1px solid var(--line); }
+  @media (min-width: 48rem) { .texts { grid-template-columns: minmax(0, 18rem) 1fr; column-gap: 4vw; } }
+  .texts h3 { font-size: var(--h3); }
+  .copy { padding: 0.5rem 1.25rem; font: inherit; font-size: 0.95rem; color: var(--navy); background: transparent; border: 1px solid var(--navy); cursor: pointer; transition: background 0.3s, color 0.3s; }
+  .copy:hover { background: var(--navy); color: #fff; }
+</style>

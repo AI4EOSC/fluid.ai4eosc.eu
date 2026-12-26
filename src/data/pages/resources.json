@@ -1,62 +1,52 @@
 {
   "title": "Resources",
-  "description": "Logo, project description, funding acknowledgement and results of FLUID-AI4EOSC.",
+  "description": "The project kit, the AI platform, deliverables and results of FLUID-AI4EOSC.",
   "header": {
     "label": "Resources",
-    "title": "Press and project kit",
-    "lead": "The logo, ready-made texts and, as they are released, the project's deliverables and publications.",
-    "intro": "Writing about the project? Take the *logo, the description and the grant number* from here and you are done.",
+    "title": "Everything, in one place",
+    "lead": "The press kit, the AI platform, and — as they are released — the project's deliverables and results.",
+    "intro": "Four rooms under one roof: the *press kit*, the *AI platform*, and the *deliverables and results* to come.",
     "facts": [
       {
-        "value": "Logo",
-        "text": "colour and negative, plus the full set"
+        "value": "Kit",
+        "text": "logo and ready-made texts"
       },
       {
-        "value": "Texts",
-        "text": "description and funding line, ready to paste"
+        "value": "Platform",
+        "text": "the AI platform"
       },
       {
-        "value": "{grant}",
-        "text": "grant agreement number"
+        "value": "Soon",
+        "text": "deliverables and results"
       }
     ]
   },
-  "sections": [
+  "cards": [
     {
-      "id": "kit",
-      "label": "Project kit",
-      "title": "Logo and ready-made texts"
-    },
-    {
-      "id": "platform",
+      "href": "/resources/platform/",
       "label": "AI platform",
       "title": "The AI platform",
-      "note": "The platforms and services that FLUID-AI4EOSC makes AI-ready will be presented here as they are released."
+      "text": "The EOSC AI platform that FLUID-AI4EOSC makes more liquid, and how to reach it."
     },
     {
-      "id": "deliverables",
-      "label": "Deliverables",
-      "title": "Project deliverables",
-      "note": "The project's deliverables will be listed here as they are released. The full record is on CORDIS."
-    },
-    {
-      "id": "results",
+      "href": "/resources/results/",
       "label": "Results",
       "title": "Publications and results",
-      "note": "Publications and open results will be listed here as they are released."
-    }
-  ],
-  "texts": [
-    {
-      "title": "Describing the project",
-      "text": "FLUID-AI4EOSC (FAIR Liquidity Unifying Interoperable Data and AI) is a Horizon Europe project (grant agreement {grant}) that makes the European Open Science Cloud AI-ready. Building on the FAIR principles, it adds liquidity: data, models and platforms that can be found, combined and reused quickly and easily for AI. Over 36 months (October 2026 – September 2029), {partners} partners from {countries} countries, coordinated by CSIC, work with eight use cases from Research Infrastructures."
+      "text": "Publications and open results, listed here as they are released."
     },
     {
-      "title": "Acknowledging the funding",
-      "text": "FLUID-AI4EOSC (FAIR Liquidity Unifying Interoperable Data and AI) has received funding from the European Union's Horizon Europe programme under grant agreement No. {grant}."
+      "href": "/resources/deliverables/",
+      "label": "Deliverables",
+      "title": "Project deliverables",
+      "text": "The project's deliverables, listed here as they are released."
+    },
+    {
+      "href": "/resources/kit/",
+      "label": "Press kit",
+      "title": "Logo and ready-made texts",
+      "text": "The logo, the project description and the funding acknowledgement, ready to use."
     }
   ],
-  "cordisNote": "The project runs until September 2029. The full record, including deliverables and publications as they are released, is on CORDIS.",
   "closing": {
     "label": "Background",
     "title": "The story behind the logo.",
@@ -65,18 +55,5 @@
       "label": "Read about the project",
       "href": "/project/"
     }
-  },
-  "logoHead": {
-    "label": "Logo",
-    "title": "Two versions, one rule: never redraw it"
-  },
-  "textsHead": {
-    "label": "Texts",
-    "title": "Ready to paste"
-  },
-  "resultsHead": {
-    "label": "CORDIS",
-    "title": "Project record",
-    "button": "Project record on CORDIS"
   }
 }

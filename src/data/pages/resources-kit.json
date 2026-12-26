@@ -1,0 +1,34 @@
+{
+  "title": "Press kit",
+  "description": "Logo, project description and funding acknowledgement of FLUID-AI4EOSC.",
+  "header": {
+    "label": "Resources",
+    "title": "Press and project kit",
+    "lead": "The logo, the project description and the funding acknowledgement, ready to use.",
+    "intro": "Writing about the project? Take the *logo, the description and the grant number* from here and you are done.",
+    "facts": [
+      { "value": "Logo", "text": "colour and negative, plus the full set" },
+      { "value": "Texts", "text": "description and funding line, ready to paste" },
+      { "value": "{grant}", "text": "grant agreement number" }
+    ]
+  },
+  "texts": [
+    {
+      "title": "Describing the project",
+      "text": "FLUID-AI4EOSC (FAIR Liquidity Unifying Interoperable Data and AI) is a Horizon Europe project (grant agreement {grant}) that makes the European Open Science Cloud AI-ready. Building on the FAIR principles, it adds liquidity: data, models and platforms that can be found, combined and reused quickly and easily for AI. Over 36 months (October 2026 – September 2029), {partners} partners from {countries} countries, coordinated by the Advanced Computing and e-Science group (CSIC), work with eight use cases from Research Infrastructures."
+    },
+    {
+      "title": "Acknowledging the funding",
+      "text": "FLUID-AI4EOSC (FAIR Liquidity Unifying Interoperable Data and AI) has received funding from the European Union's Horizon Europe programme under grant agreement No. {grant}."
+    }
+  ],
+  "logoHead": { "label": "Logo", "title": "Two versions, one rule: never redraw it" },
+  "textsHead": { "label": "Texts", "title": "Ready to paste" },
+  "closing": {
+    "label": "Resources",
+    "title": "More from the project.",
+    "text": "The AI platform, and the deliverables and results to come.",
+    "button": { "label": "Back to resources", "href": "/resources/" },
+    "more": { "label": "The AI platform", "href": "/resources/platform/" }
+  }
+}

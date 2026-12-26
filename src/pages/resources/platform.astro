@@ -1,0 +1,20 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHero from "../../components/PageHero.astro";
+import { platform } from "../../lib/content";
+const p = platform.platform;
+---
+<Layout title={platform.title} description={platform.description}>
+  <PageHero {...platform.header} />
+
+  <section class="section split">
+    <div class="pin stack">
+      <p class="label">{p.label}</p>
+      <h2>{p.title}</h2>
+    </div>
+    <div class="stack">
+      <p class="lead">{p.text}</p>
+      <p><a class="btn" href={p.href}>{p.button}</a></p>
+    </div>
+  </section>
+</Layout>

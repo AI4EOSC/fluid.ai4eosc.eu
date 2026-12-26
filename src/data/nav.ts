@@ -7,7 +7,12 @@ export const nav: NavItem[] = [
   { href: "/use-cases/", label: "Use cases" },
   { href: "/ecosystem/", label: "Ecosystem" },
   { href: "/news/", label: "News" },
-  { href: "/resources/", label: "Resources" },
+  { href: "/resources/", label: "Resources", children: [
+    { href: "/resources/platform/", label: "AI platform" },
+    { href: "/resources/results/", label: "Results" },
+    { href: "/resources/deliverables/", label: "Deliverables" },
+    { href: "/resources/kit/", label: "Press kit" },
+  ] },
   { href: "/contact/", label: "Contact" },
 ];
 

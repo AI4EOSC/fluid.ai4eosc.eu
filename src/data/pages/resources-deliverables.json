@@ -1,0 +1,20 @@
+{
+  "title": "Deliverables",
+  "description": "The deliverables of FLUID-AI4EOSC, listed as they are released.",
+  "header": {
+    "label": "Resources",
+    "title": "Project deliverables",
+    "lead": "The project's deliverables, listed here as they are released.",
+    "intro": "Nothing here yet. Deliverables will appear as the project releases them.",
+    "facts": []
+  },
+  "note": "The project runs until September 2029. Deliverables will be listed here as they are released; the full record is on CORDIS.",
+  "cordisButton": "Project record on CORDIS",
+  "closing": {
+    "label": "Resources",
+    "title": "More from the project.",
+    "text": "The press kit and the AI platform are ready now.",
+    "button": { "label": "Back to resources", "href": "/resources/" },
+    "more": { "label": "Press kit", "href": "/resources/kit/" }
+  }
+}

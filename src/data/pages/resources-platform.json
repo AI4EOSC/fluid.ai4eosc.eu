@@ -1,0 +1,29 @@
+{
+  "title": "AI platform",
+  "description": "The EOSC AI platform that FLUID-AI4EOSC makes more liquid, and how to reach it.",
+  "header": {
+    "label": "Resources",
+    "title": "The AI platform",
+    "lead": "FLUID-AI4EOSC works on the AI4EOSC platform: the AI and machine-learning layer of the European Open Science Cloud.",
+    "intro": "One platform, *develop, train and serve* — and FLUID-AI4EOSC makes its data and models liquid.",
+    "facts": [
+      { "value": "Develop", "text": "JupyterLab and VS Code environments" },
+      { "value": "Train", "text": "on EU e-infrastructure" },
+      { "value": "Serve", "text": "models at scale, serverless" }
+    ]
+  },
+  "platform": {
+    "label": "How to reach it",
+    "title": "The dashboard",
+    "text": "The platform is reached through the AI4EOSC dashboard: computing resources to develop, deploy, run inference and train the models of the marketplace, with the technical detail hidden by default.",
+    "href": "https://dashboard.ai4eosc.eu",
+    "button": "Open the AI4EOSC dashboard"
+  },
+  "closing": {
+    "label": "Resources",
+    "title": "More from the project.",
+    "text": "The press kit, and the deliverables and results to come.",
+    "button": { "label": "Back to resources", "href": "/resources/" },
+    "more": { "label": "Press kit", "href": "/resources/kit/" }
+  }
+}

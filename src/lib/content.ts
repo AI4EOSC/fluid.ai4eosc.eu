@@ -19,6 +19,10 @@ import consortiumData from "../data/pages/consortium.json";
 import newsData from "../data/pages/news.json";
 import ecosystemData from "../data/pages/ecosystem.json";
 import resourcesData from "../data/pages/resources.json";
+import kitData from "../data/pages/resources-kit.json";
+import platformData from "../data/pages/resources-platform.json";
+import deliverablesData from "../data/pages/resources-deliverables.json";
+import resultsData from "../data/pages/resources-results.json";
 import contactData from "../data/pages/contact.json";
 import notFoundData from "../data/pages/not-found.json";
 
@@ -113,9 +117,13 @@ export const useCasesPage = filled("pages/use-cases", page.extend({
 export const consortium = filled("pages/consortium", page, consortiumData);
 export const news = filled("pages/news", page, newsData);
 export const ecosystem = filled("pages/ecosystem", page, ecosystemData);
-export const resources = filled("pages/resources", page.extend({ sections: z.array(z.object({ id: text, label: text, title: text, note: optional(text) })).min(1), logoHead: head, textsHead: head, texts: z.array(labelled), resultsHead: head.extend({ button: text }), cordisNote: text }), resourcesData);
+export const resources = filled("pages/resources", page.extend({ cards: z.array(z.object({ href: text, label: text, title: text, text })).min(1) }), resourcesData);
+export const kit = filled("pages/resources-kit", page.extend({ textsHead: head, texts: z.array(labelled), logoHead: head }), kitData);
+export const platform = filled("pages/resources-platform", page.extend({ platform: z.object({ label: text, title: text, text, href: z.url(), button: text }) }), platformData);
+export const deliverables = filled("pages/resources-deliverables", page.extend({ note: text, cordisButton: text }), deliverablesData);
+export const results = filled("pages/resources-results", page.extend({ note: text, cordisButton: text }), resultsData);
 export const contact = filled("pages/contact", page.extend({ topics: z.array(text).min(1), form: z.object({ title: text, button: text, note: text }) }), contactData);
 export const notFound = filled("pages/not-found", z.object({ title: text, header }), notFoundData);
 
 // by address, for what is shared between pages: the footer's closing block and the sharing pictures
-export const pagesByPath = { project, "use-cases": useCasesPage, consortium, news, ecosystem, resources, contact };
+export const pagesByPath = { project, "use-cases": useCasesPage, consortium, news, ecosystem, resources, "resources/kit": kit, "resources/platform": platform, "resources/deliverables": deliverables, "resources/results": results, contact };

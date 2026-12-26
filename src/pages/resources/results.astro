@@ -1,0 +1,16 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHero from "../../components/PageHero.astro";
+import { results, site } from "../../lib/content";
+---
+<Layout title={results.title} description={results.description}>
+  <PageHero {...results.header} />
+
+  <section class="section empty">
+    <p class="soon" data-reveal>{results.note}</p>
+    <p data-reveal><a class="arrow" href={site.cordis}>{results.cordisButton}</a></p>
+  </section>
+</Layout>
+<style>
+  .soon { max-width: 46em; padding: 1.75rem 2rem; border: 1px dashed var(--line); font-size: 1.05rem; line-height: 1.6; color: var(--navy); }
+</style>
