@@ -15,7 +15,7 @@
   "texts": [
     {
       "title": "Describing the project",
-      "text": "FLUID-AI4EOSC (FAIR Liquidity Unifying Interoperable Data and AI) is a Horizon Europe project (grant agreement {grant}) that makes the European Open Science Cloud AI-ready. Building on the FAIR principles, it adds liquidity: data, models and platforms that can be found, combined and reused quickly and easily for AI. Over 36 months (October 2026 – September 2029), {partners} partners from {countries} countries, coordinated by the Advanced Computing and e-Science group (CSIC), work with eight use cases from Research Infrastructures."
+      "text": "FLUID-AI4EOSC (FAIR Liquidity Unifying Interoperable Data and AI) is a Horizon Europe project (grant agreement {grant}) that makes the European Open Science Cloud AI-ready. Building on the FAIR principles, it adds liquidity: data, models and platforms that can be found, combined and reused quickly and easily for AI. Over 36 months (October 2026 – September 2029), {partners} partners from {countries} countries, coordinated by the Advanced Computing and e-Science group (CSIC), work with {useCases} use cases from Research Infrastructures."
     },
     {
       "title": "Acknowledging the funding",

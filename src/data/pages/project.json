@@ -26,7 +26,7 @@
     "title": "Data and Models Liquidity",
     "paragraphs": [
       "Data, AI/ML models and solutions within the EOSC do not yet work together. We introduce the concept of Data and Models Liquidity, building on and extending the FAIR principles to address the unique demands of AI-ready data and models: structured, annotated and ready for AI/ML workflows.",
-      "The work extends [AI4EOSC](https://ai4eosc.eu) and is validated through [eight real-world use cases](/use-cases/) from representative Research Infrastructures."
+      "The work extends [AI4EOSC](https://ai4eosc.eu) and is validated through [{useCases} real-world use cases](/use-cases/) from representative Research Infrastructures."
     ]
   },
   "keyFacts": [
@@ -64,7 +64,7 @@
   "closing": {
     "label": "Next: use cases",
     "title": "A plan is only as good as its test.",
-    "text": "Eight use cases from Research Infrastructures show whether the three pillars hold up.",
+    "text": "{useCases} use cases from Research Infrastructures show whether the three pillars hold up.",
     "button": {
       "label": "See how they are tested",
       "href": "/use-cases/"

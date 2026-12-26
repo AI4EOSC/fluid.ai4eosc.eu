@@ -40,7 +40,7 @@
   "closing": {
     "label": "Use cases",
     "title": "See it on real science.",
-    "text": "Eight use cases from European Research Infrastructures put Data and Models Liquidity to the test.",
+    "text": "{useCases} use cases from European Research Infrastructures put Data and Models Liquidity to the test.",
     "button": {
       "label": "Explore the use cases",
       "href": "/use-cases/"

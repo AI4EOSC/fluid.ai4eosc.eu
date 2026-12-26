@@ -17,6 +17,6 @@
   {
     "icon": "flask",
     "title": "Validate",
-    "text": "Eight use cases from Research Infrastructures."
+    "text": "{useCases} use cases from Research Infrastructures."
   }
 ]

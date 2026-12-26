@@ -1,9 +1,9 @@
 {
   "title": "Use cases",
-  "description": "Eight use cases from European Research Infrastructures validate FLUID-AI4EOSC.",
+  "description": "{useCases} use cases from European Research Infrastructures validate FLUID-AI4EOSC.",
   "header": {
     "label": "Use cases",
-    "title": "Eight real tests",
+    "title": "{useCases} real tests",
     "lead": "Research Infrastructures bring their own research problems to try Data and Models Liquidity in practice.",
     "intro": "Each one starts with different data and asks the same thing: can it be *found, combined and reused* without writing everything from scratch?",
     "facts": [
@@ -40,7 +40,7 @@
   ],
   "validation": {
     "label": "Validation",
-    "title": "Eight streams, one framework",
+    "title": "{useCases} streams, one framework",
     "text": "What each use case learns flows back into the Data and Models Liquidity framework, so it works beyond the project.",
     "note": "The work is at an early stage, so plans and targets may still change."
   },
