@@ -3,23 +3,8 @@
   "description": "The project kit, the AI platform, deliverables and results of FLUID-AI4EOSC.",
   "header": {
     "label": "Resources",
-    "title": "Everything, in one place",
-    "lead": "The press kit, the AI platform, and — as they are released — the project's deliverables and results.",
-    "intro": "Four rooms under one roof: the *press kit*, the *AI platform*, and the *deliverables and results* to come.",
-    "facts": [
-      {
-        "value": "Kit",
-        "text": "logo and ready-made texts"
-      },
-      {
-        "value": "Platform",
-        "text": "the AI platform"
-      },
-      {
-        "value": "Soon",
-        "text": "deliverables and results"
-      }
-    ]
+    "title": "FLUID-AI4EOSC resources",
+    "facts": []
   },
   "cards": [
     {
@@ -46,14 +31,5 @@
       "title": "Logo and ready-made texts",
       "text": "The logo, the project description and the funding acknowledgement, ready to use."
     }
-  ],
-  "closing": {
-    "label": "Background",
-    "title": "The story behind the logo.",
-    "text": "What Data and Models Liquidity means and how the project intends to get there.",
-    "button": {
-      "label": "Read about the project",
-      "href": "/project/"
-    }
-  }
+  ]
 }
