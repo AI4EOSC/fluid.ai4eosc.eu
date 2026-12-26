@@ -48,7 +48,7 @@
     "scale": 1.12
   },
   {
-    "name": "Universitat Politècnica de València (UPV)",
+    "name": "Polytechnic University of Valencia (UPV)",
     "country": "Spain",
     "url": "https://www.upv.es",
     "logo": "/src/assets/partners/upv.png"
@@ -105,7 +105,7 @@
     "scale": 0.92
   },
   {
-    "name": "Université Clermont Auvergne (UCA)",
+    "name": "Clermont Auvergne University (UCA)",
     "country": "France",
     "url": "https://www.uca.fr",
     "logo": "/src/assets/partners/uca.png"
@@ -132,7 +132,7 @@
     "scale": 0.96
   },
   {
-    "name": "Universidad Carlos III de Madrid (UC3M)",
+    "name": "Carlos III University of Madrid (UC3M)",
     "country": "Spain",
     "url": "https://www.uc3m.es",
     "logo": "/src/assets/partners/uc3m.png"

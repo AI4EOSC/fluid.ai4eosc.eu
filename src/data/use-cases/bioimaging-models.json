@@ -24,7 +24,7 @@
     "https://www.eurobioimaging.eu"
   ],
   "domain": "Life sciences: biological and biomedical imaging",
-  "lead": "Universidad Carlos III de Madrid (UC3M)",
+  "lead": "Carlos III University of Madrid (UC3M)",
   "partners": "EMBL, Euro-BioImaging",
   "data": "Unlabelled microscopy collections from the BioImage Archive and EMBL, and annotated validation datasets",
   "models": "Self-supervised base models, models from the BioImage Model Zoo and their adapted versions",

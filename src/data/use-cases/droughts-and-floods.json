@@ -24,7 +24,7 @@
     "https://www.data-terra.org"
   ],
   "domain": "Environmental sciences",
-  "lead": "CNRS and Université Clermont Auvergne",
+  "lead": "CNRS and Clermont Auvergne University (UCA)",
   "partners": "Ifremer",
   "data": "IoT sensor data, long hydrological time series from Hub'Eau and satellite data",
   "models": "LSTM models for water level prediction and anomaly detection for flash flood warnings",
