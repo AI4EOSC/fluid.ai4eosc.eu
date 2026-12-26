@@ -36,7 +36,7 @@ const fact = z.object({ value: text, text });
 const labelled = z.object({ title: text, text });
 // the small heading and title that open a section
 const head = z.object({ label: text, title: text });
-const closing = z.object({ label: text, title: text, text, button: link, more: optional(link), extra: optional(link) });
+const closing = z.object({ label: text, title: text, text, button: link, more: optional(link) });
 const header = z.object({ label: text, title: text, lead: optional(text), intro: optional(text), facts: z.array(fact).default([]) });
 const page = z.object({ title: text, description: text, header, closing: optional(closing) });
 const partner = z.object({ name: text, country: text, url: z.url(), logo: text, scale: optional(z.coerce.number().positive()), coordinator: optional(z.boolean()) });

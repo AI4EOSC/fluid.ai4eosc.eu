@@ -38,6 +38,7 @@ const vision = home.vision.statement.split(" ");
   <p class="statement">
     {vision.map((w, i) => <Fragment><span style={`--i:${i}`}>{w}</span>{" "}</Fragment>)}
   </p>
+  <p class="to-platform" data-reveal><a class="arrow" href="/resources/platform/">Go where the models flow →</a></p>
 </section>
 <!-- the thread turns towards the centre and flows into the consortium -->
 <div class="bend" aria-hidden="true"><i></i></div>
@@ -73,6 +74,7 @@ const vision = home.vision.statement.split(" ");
 
   .vision { display: flex; flex-direction: column; gap: 2rem; }
   .statement { font-size: clamp(2rem, 4.4vw, 4.5rem); line-height: 1.08; letter-spacing: -0.03em; color: var(--navy); max-width: 14em; }
+  .to-platform { margin: 0; }
 
   /* The journey: one continuous surface, and a thread down the margin with a node at each stop.
      The thread is a single line that fills up to the middle of the screen as you scroll, bend included. */
