@@ -79,6 +79,8 @@ const current = (href: string) => (path.startsWith(href) ? "page" : undefined);
   /* nested pages: the parent holds a small flyout that opens on hover and focus */
   .sub { position: relative; display: flex; }
   .fly { position: absolute; top: 100%; left: 50%; translate: -50% 0.4rem; display: grid; gap: 0.4rem; min-width: max-content; padding: 0.6rem 0.9rem; background: #fff; border: 1px solid var(--line); border-radius: 0.5rem; box-shadow: 0 12px 32px -22px rgb(11 42 74 / 0.5); opacity: 0; visibility: hidden; transition: opacity 0.2s, translate 0.2s var(--ease); }
+  /* an invisible bridge closes the gap so the pointer can travel from the label to the panel without the flyout closing */
+  .fly::before { content: ""; position: absolute; top: -0.9rem; left: 0; right: 0; height: 0.9rem; }
   .sub:hover .fly, .sub:focus-within .fly { opacity: 1; visibility: visible; translate: -50% 0.7rem; }
   .fly a { position: static; text-decoration: none; color: var(--navy); white-space: nowrap; padding: 0.15rem 0; }
   .fly a::after { display: none; }
