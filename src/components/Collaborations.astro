@@ -4,6 +4,7 @@
 import { Image } from "astro:assets";
 import { collaborations, home } from "../lib/content";
 import { withLogos } from "../lib/logos";
+import ai4eosc from "../assets/collab/ai4eosc.png";
 const projects = await withLogos(collaborations, 30);
 // from the middle of a column at the top to the middle of the page at the bottom
 // (a drop is a zero-length stroke with round caps, so it stays round although the drawing is stretched)
@@ -45,7 +46,7 @@ const branch = (x: number) => `M50 0C50 60 ${x} 40 ${x} 100`;
       </svg>
     ))}
     <i></i>
-    <img src="/src/assets/collab/ai4eosc.png" alt="AI4EOSC" width="480" height="104" loading="lazy" />
+    <img src={ai4eosc.src} alt="AI4EOSC" width="480" height="104" loading="lazy" />
     <p class="what">EOSC AI DataLab for Science</p>
   </div>
 </section>
