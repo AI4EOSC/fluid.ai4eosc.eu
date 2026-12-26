@@ -37,12 +37,6 @@
     "label": "Where it all leads",
     "statement": "An AI-ready EOSC, where data and models flow as freely as ideas."
   },
-  "consortium": {
-    "label": "The consortium",
-    "title": "{partners} partners, one flow",
-    "text": "Research centres, universities, Research Infrastructures and companies from {countries} countries.",
-    "link": "Meet the consortium"
-  },
   "closing": {
     "label": "Use cases",
     "title": "See it on real science.",

@@ -94,7 +94,6 @@ export const home = filled("pages/home", z.object({
   why: text,
   approach: head,
   vision: z.object({ label: text, statement: text }),
-  consortium: head.extend({ text, link: text }),
   collaborations: head,
   closing: optional(closing),
 }), homeData);
