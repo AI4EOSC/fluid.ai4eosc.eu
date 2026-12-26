@@ -41,14 +41,14 @@
     "scale": 1.05
   },
   {
-    "name": "University of Amsterdam",
+    "name": "University of Amsterdam (UvA)",
     "country": "Netherlands",
     "url": "https://www.uva.nl",
     "logo": "/src/assets/partners/uva.png",
     "scale": 1.12
   },
   {
-    "name": "Universitat Politècnica de València",
+    "name": "Universitat Politècnica de València (UPV)",
     "country": "Spain",
     "url": "https://www.upv.es",
     "logo": "/src/assets/partners/upv.png"
@@ -105,7 +105,7 @@
     "scale": 0.92
   },
   {
-    "name": "Université Clermont Auvergne",
+    "name": "Université Clermont Auvergne (UCA)",
     "country": "France",
     "url": "https://www.uca.fr",
     "logo": "/src/assets/partners/uca.png"
@@ -132,7 +132,7 @@
     "scale": 0.96
   },
   {
-    "name": "Universidad Carlos III de Madrid",
+    "name": "Universidad Carlos III de Madrid (UC3M)",
     "country": "Spain",
     "url": "https://www.uc3m.es",
     "logo": "/src/assets/partners/uc3m.png"
@@ -170,7 +170,7 @@
     "logo": "/src/assets/partners/ufz.png"
   },
   {
-    "name": "Slovak University of Technology in Bratislava",
+    "name": "Slovak University of Technology in Bratislava (STUBA)",
     "country": "Slovakia",
     "url": "https://www.stuba.sk",
     "logo": "/src/assets/partners/stu.png",
