@@ -17,6 +17,7 @@ import projectData from "../data/pages/project.json";
 import useCasesPageData from "../data/pages/use-cases.json";
 import consortiumData from "../data/pages/consortium.json";
 import newsData from "../data/pages/news.json";
+import ecosystemData from "../data/pages/ecosystem.json";
 import resourcesData from "../data/pages/resources.json";
 import contactData from "../data/pages/contact.json";
 import notFoundData from "../data/pages/not-found.json";
@@ -111,9 +112,10 @@ export const useCasesPage = filled("pages/use-cases", page.extend({
 }), useCasesPageData);
 export const consortium = filled("pages/consortium", page, consortiumData);
 export const news = filled("pages/news", page, newsData);
+export const ecosystem = filled("pages/ecosystem", page, ecosystemData);
 export const resources = filled("pages/resources", page.extend({ logoHead: head, textsHead: head, texts: z.array(labelled), resultsHead: head.extend({ button: text }), results: text }), resourcesData);
 export const contact = filled("pages/contact", page.extend({ topics: z.array(text).min(1), form: z.object({ title: text, button: text, note: text }) }), contactData);
 export const notFound = filled("pages/not-found", z.object({ title: text, header }), notFoundData);
 
 // by address, for what is shared between pages: the footer's closing block and the sharing pictures
-export const pagesByPath = { project, "use-cases": useCasesPage, consortium, news, resources, contact };
+export const pagesByPath = { project, "use-cases": useCasesPage, consortium, news, ecosystem, resources, contact };

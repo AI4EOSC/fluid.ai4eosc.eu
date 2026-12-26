@@ -1,0 +1,48 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import PageHero from "../components/PageHero.astro";
+import { collaborations, ecosystem } from "../lib/content";
+import { withLogos } from "../lib/logos";
+const projects = await withLogos(collaborations, 14);
+// FLUID-AI4EOSC is the home project: it anchors the list, the rest are the ecosystem around it
+const [homeProject, ...others] = projects;
+---
+<Layout title={ecosystem.title} description={ecosystem.description}>
+  <PageHero {...ecosystem.header} />
+
+  <section class="section">
+    <ol class="cards">
+      {projects.map((p, i) => (
+        <li data-reveal style={`--delay:${(i * 0.08).toFixed(2)}s`}>
+          <a href={p.url}>
+            <span class="logo"><Image src={p.img} alt="" width={320} style={p.size} /></span>
+            <span class="what">
+              <b>{p.name}{p.name === homeProject.name && <small class="label accent">This project</small>}</b>
+              <p>{p.text}</p>
+            </span>
+            <span class="arrow">Visit</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Layout>
+<style>
+  .cards { display: grid; gap: 1.5rem; counter-reset: card; margin: 0; padding: 0; list-style: none; }
+  .cards li { position: relative; }
+  .cards a { display: grid; grid-template-columns: calc(var(--u) * 13) 1fr auto; align-items: center; gap: 1.75rem; padding: 1.75rem 1.5rem; border: 1px solid var(--line); text-decoration: none; transition: border-color 0.3s, background 0.3s; }
+  .cards a:hover { border-color: var(--teal); background: var(--ice); }
+  .cards { --u: clamp(0.68rem, 1.15vw, 1.1rem); }
+  .logo { display: flex; align-items: center; justify-content: center; height: calc(var(--u) * 6); }
+  .logo :global(img) { width: calc(var(--u) * var(--w)); height: calc(var(--u) * var(--h)); max-width: 100%; max-height: 100%; object-fit: contain; }
+  .what { min-width: 0; }
+  .what b { display: flex; align-items: baseline; gap: 0.75rem; font-weight: 400; font-size: 1.15rem; color: var(--navy); }
+  .what p { margin: 0.35rem 0 0; color: var(--slate); }
+  .arrow { color: var(--teal); white-space: nowrap; transition: translate 0.35s var(--ease); }
+  .cards a:hover .arrow { translate: 4px 0; }
+  @media (max-width: 40rem) {
+    .cards a { grid-template-columns: calc(var(--u) * 9) 1fr; }
+    .arrow { display: none; }
+  }
+</style>
